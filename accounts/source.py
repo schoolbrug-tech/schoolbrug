@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from django.conf import settings
 from django.http import HttpResponse
 
-ROOT_FILES = {'PRODUCTSTATUS.md','TESTPLAN-MOBIEL.md','LICENSE', 'DEPENDENCIES.md', 'CONTRIBUTING.md', 'SECURITY.md', 'README.md', 'requirements.txt', 'requirements-lock.txt', 'Dockerfile',
+ROOT_FILES = {'README.en.md','CONTRIBUTING.en.md','PRODUCTSTATUS.md','TESTPLAN-MOBIEL.md','LICENSE', 'DEPENDENCIES.md', 'CONTRIBUTING.md', 'SECURITY.md', 'README.md', 'requirements.txt', 'requirements-lock.txt', 'Dockerfile',
               'docker-compose.yml', '.env.example', '.dockerignore', '.gitignore', 'manage.py',
               'INSTALLATIEHANDLEIDING.md', 'BEHEERHANDLEIDING.md', 'GEBRUIKSGIDS.md', 'KWALITEIT-EN-TESTSTATUS.md'}
 SOURCE_DIRS = {'docs','.github','accounts','students','communication','absences','activities','conversations','agenda','portal','config','templates','static','deploy'}

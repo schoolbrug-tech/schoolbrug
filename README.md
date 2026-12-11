@@ -1,8 +1,31 @@
 # SchoolBrug
 
+**Nederlands** · [English](README.en.md)
+
 [Broncode](https://github.com/schoolbrug-tech/schoolbrug) · [Installatie / documentation](https://schoolbrug-tech.github.io/schoolbrug/)
 
 Zelfstandig te hosten oudercommunicatie voor scholen, onder AGPL-3.0-only. De school beheert leerlingen, groepen, ouderkoppelingen, medewerkers en gegevens zelf. De communicatiebasis vereist geen externe schooladministratie of betaalprovider.
+
+## In gewone taal
+
+SchoolBrug is een digitale schoolmap, agenda en berichtenbus bij elkaar. De school zet het op een eigen beheerde computer of server. Leraren delen nieuws en ouders lezen of reageren vanaf hun telefoon, tablet of laptop. Ouders krijgen een eigen account via school; ze hoeven geen software op een server te installeren.
+
+De school regelt een ICT-beheerder voor de installatie, updates en back-ups. Er zijn geen SchoolBrug-softwarelicentiekosten; stroom, opslag en beheer kunnen wel tijd of geld kosten. Het project is nog een pilot.
+
+**Kies je uitleg:** [Gewone taal](docs/nl/uitleg.md) · [Technische uitleg](docs/nl/techniek.md) · [Snelstart met ICT](docs/nl/snelstart.md) · [Uitgebreide installatie](docs/nl/installatie.md)
+
+## Help mee: school-ICT en ouders gezocht
+
+**Ben je ICT-beheerder op een school, leraar, of ouder met interesse in techniek? Test SchoolBrug en help mee verbeteren en verder ontwikkelen. Ook zonder programmeerervaring kun je bijdragen.**
+
+- **Ouders en leraren:** probeer de mobiele bediening, berichten, agenda en afspraken. Vertel wat onduidelijk is of niet werkt.
+- **ICT-beheerders:** test installatie, veilig bereikbare hosting, updates, back-up/herstel en meldingen.
+- **Ontwikkelaars:** verbeter code, toegankelijkheid, beveiliging en documentatie met kleine, controleerbare pull requests.
+- **Iedereen:** help de uitleg begrijpelijk te maken en vertalingen van documentatie bij te houden.
+
+[Meld een testbevinding](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=test_report.md) · [Stel een verbetering voor](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=feature_request.md) · [Zo kun je bijdragen](CONTRIBUTING.md)
+
+Test eerst met verzonnen gegevens. Zet geen leerlinggegevens, privégesprekken of geheimen in openbare meldingen. Beveiligingsproblemen meld je via de [privéroute](https://github.com/schoolbrug-tech/schoolbrug/security/advisories/new).
 
 ## Wat werkt
 
@@ -71,4 +94,4 @@ De projectcode wordt aangeboden onder AGPL-3.0-only; zie `LICENSE`. Via de voett
 
 SchoolBrug beheert de schoolomgeving zelfstandig. Gegevens en absenties blijven in de eigen installatie. Externe administratieconnectors en betalingen behoren niet tot de communicatiebasis. Microsoft-/Google-login is optioneel toekomstig gemak, geen basisvereiste.
 
-De communicatiebasis is nog niet productiegereed verklaard. Zie `PRODUCTSTATUS.md` voor de concreet ontbrekende functies en `TESTPLAN-MOBIEL.md` voor de lokale, iPhone- en Android-acceptatie. De voorbereide GitHub CI is geen bewijs dat fysieke toestellen al zijn getest. Publiceer nooit schooldata, .env, activatielinks, inlogcodes of privéuploads in de repo.
+De communicatiebasis is nog niet productiegereed verklaard. Zie `PRODUCTSTATUS.md` voor de concreet ontbrekende functies en `TESTPLAN-MOBIEL.md` voor de lokale, iPhone- en Android-acceptatie. Geslaagde automatische GitHub-tests zijn geen bewijs dat fysieke toestellen al zijn getest. Publiceer nooit schooldata, .env, activatielinks, inlogcodes of privéuploads in de repo.

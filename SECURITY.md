@@ -1,6 +1,6 @@
 # Kwetsbaarheden melden
 
-Plaats geen leerlinggegevens, sessiecookies, activatielinks, databasebestanden of pushsleutels in publieke issues. Bij publicatie op GitHub moet de repositorybeheerder Private Vulnerability Reporting activeren en een privécontactroute vastleggen. Gebruik die route voor beveiligingsproblemen; dit project bevat nog geen operationele meldservice of verzonnen contactadres.
+Plaats geen leerlinggegevens, sessiecookies, activatielinks, databasebestanden of pushsleutels in publieke issues. Private Vulnerability Reporting is ingeschakeld. Meld beveiligingsproblemen via [een privébeveiligingsmelding](https://github.com/schoolbrug-tech/schoolbrug/security/advisories/new). Dit is de meldroute voor het project; er is geen toegezegde responstijd of permanente meldkamer.
 
 Test alleen met fictieve gegevens in een eigen omgeving. De huidige pilot is geen onafhankelijke beveiligingscertificering. Voor brede schooluitrol zijn onder meer beheer-MFA, vastgelegde auditbewaartermijnen en een geteste back-up/herstelprocedure nog acceptatiepunten.
 

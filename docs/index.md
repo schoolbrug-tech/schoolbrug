@@ -7,6 +7,21 @@ lang: nl
 
 Zelfgehoste, open source communicatie tussen school en ouders. Self-hosted, open source communication between schools and parents.
 
+## Begin hier / Start here
+
+| Taal / language | Gewone taal / plain language | Technische uitleg / technical explanation |
+| --- | --- | --- |
+| Nederlands | [Wat is SchoolBrug?](nl/uitleg.md) | [Hoe werkt het technisch?](nl/techniek.md) |
+| English | [What is SchoolBrug?](en/overview.md) | [How does it work technically?](en/architecture.md) |
+
+## Help mee / Join in
+
+**School-ICT-beheerders, ouders, leraren en ontwikkelaars: test mee en help SchoolBrug verbeteren. Je hoeft niet te kunnen programmeren.** Meld onduidelijke uitleg, een testbevinding of een verbeteridee met uitsluitend fictieve gegevens. [Zo kun je bijdragen](https://github.com/schoolbrug-tech/schoolbrug/blob/main/CONTRIBUTING.md).
+
+**School IT staff, parents, teachers and developers: please test and help improve SchoolBrug. Coding is not required.** Report unclear instructions, a test finding or an improvement idea using fictional data only. [How to contribute](https://github.com/schoolbrug-tech/schoolbrug/blob/main/CONTRIBUTING.en.md).
+
+## Installatie / Installation
+
 | Taal / language | Eenvoudig / simplified | Uitgebreid / full |
 | --- | --- | --- |
 | Nederlands | [Snelstart](nl/snelstart.md) | [Installatie en beheer](nl/installatie.md) |
