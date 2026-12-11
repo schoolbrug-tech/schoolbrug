@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Documenten{% endblock %}
+{% block content %}
+<h1>Documenten</h1>
+{% for d in documenten %}
+<div class="card">
+  <h3>{{ d.titel }} <small>({{ d.get_kind_display }})</small></h3>
+  {% if d.file %}<p><a class="btn" href="{% url 'download_document' d.id %}">Document bekijken</a></p>{% else %}<p>Er is nog geen bestand toegevoegd.</p>{% endif %}
+  <p>
+    {% if d.id in geaccordeerd %}
+      <strong>✓ Geaccordeerd</strong>
+    {% else %}
+      <form method="post" action="{% url 'accorderen' d.id %}">{% csrf_token %}<button class="btn">Accorderen</button></form>
+    {% endif %}
+  </p>
+</div>
+{% empty %}
+<div class="card"><p>Geen documenten.</p></div>
+{% endfor %}
+{% endblock %}

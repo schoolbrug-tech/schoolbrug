@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'nl' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ site.description | escape }}">
+<title>{{ page.title | escape }} · SchoolBrug</title>
+<style>
+:root{color-scheme:light;--accent:#b31f54;--ink:#302330;--line:#eadfe7}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fcf9fb;font:17px/1.7 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{background:white;border-bottom:1px solid var(--line);padding:20px max(20px,calc((100vw - 980px)/2));display:flex;align-items:center;gap:20px;flex-wrap:wrap}.brand{font-size:25px;font-weight:750;text-decoration:none}.tagline{font-size:13px;color:#6b5868}main{max-width:980px;margin:32px auto;padding:32px 38px;background:white;border:1px solid var(--line);border-radius:16px;min-width:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.2}h2{font-size:25px;margin-top:42px;border-top:1px solid var(--line);padding-top:22px}h3{font-size:20px;margin-top:26px}p,li{overflow-wrap:anywhere}li{margin:7px 0}pre{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:16px;background:#f8f4f7;font-size:13px;line-height:1.6}code{font-family:ui-monospace,Consolas,monospace;font-size:.88em}p code,li code,td code{background:#f8f0f5;padding:2px 4px;border-radius:4px}table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;font-size:14px}td,th{padding:10px 12px;text-align:left;border:1px solid var(--line);vertical-align:top}th{background:#fff0f6}footer{max-width:980px;margin:24px auto;padding:0 20px 30px;color:#6b5868;font-size:12px}.skip{position:absolute;left:-10000px}.skip:focus{left:16px;top:8px;background:white;padding:8px;z-index:2}@media(max-width:700px){main{margin:16px 10px;padding:22px 18px;border-radius:12px}body{font-size:16px}header{padding:15px 20px;gap:8px 20px}h2{font-size:22px}}@media print{body{background:white;font-size:11pt}header,footer,.skip{display:none}main{border:0;margin:0;padding:0;max-width:none}pre{white-space:pre-wrap;overflow:visible}table{display:table;font-size:9pt}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Naar inhoud / Skip to content</a>
+<header><a class="brand" href="{{ page.home | default: 'index.html' }}">SchoolBrug</a><span class="tagline">Open source · zelfhosting / self-hosting</span></header>
+<main id="content">{{ content }}</main>
+<footer>AGPL-3.0-only · Documentatie / documentation: 11 december / December 2026. Pilotversie / pilot version.</footer>
+</body>
+</html>

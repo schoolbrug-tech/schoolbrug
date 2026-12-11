@@ -1,0 +1,17 @@
+title: SchoolBrug
+description: Zelfhosting / Self-hosting documentation
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+
+# Project Pages: set to /YOUR_REPOSITORY_NAME before publishing.
+# User/organisation Pages or a custom domain at its root: leave empty.
+baseurl: "/schoolbrug"

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Privacy {{ student.voornaam }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Privacyvoorkeuren — {{ student.voornaam }}</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Foto's delen:
+      <select name="foto_sharing">
+        <option value="niemand" {% if privacy.foto_sharing == 'niemand' %}selected{% endif %}>Niemand</option>
+        <option value="docenten" {% if privacy.foto_sharing == 'docenten' %}selected{% endif %}>Alleen docenten</option>
+        <option value="alle_ouders" {% if privacy.foto_sharing == 'alle_ouders' %}selected{% endif %}>Alle ouders</option>
+        <option value="publiek" {% if privacy.foto_sharing == 'publiek' %}selected{% endif %}>Publiek</option>
+      </select></label></p>
+    <p><label><input type="checkbox" name="naam_publicatie" {% if privacy.naam_publicatie %}checked{% endif %}> Naam mag gepubliceerd worden</label></p>
+    <p><label><input type="checkbox" name="email_contact" {% if privacy.email_contact %}checked{% endif %}> E-mailcontact toestaan</label></p>
+    <button class="btn" type="submit">Opslaan</button>
+  </form>
+</div>
+{% endblock %}

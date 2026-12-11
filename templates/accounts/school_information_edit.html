@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Schoolinformatie bewerken — SchoolBrug{% endblock %}{% block content %}
+<div class="page-heading"><h1>Schoolinformatie bewerken</h1></div>
+<div class="card form-card"><p class="muted">Deze gegevens zijn zichtbaar voor de ouders en medewerkers van je school.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Opslaan</button> <a class="btn btn-quiet" href="{% url 'school_information' %}">Annuleren</a></form></div>
+{% endblock %}

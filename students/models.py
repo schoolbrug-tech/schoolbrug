@@ -1,0 +1,86 @@
+"""Leerlingen, ouderkoppeling en privacyvoorkeuren.
+Functie: kind- en contactinformatie, privacyvoorkeuren beheren door ouders."""
+from django.db import models
+from django.core.exceptions import ValidationError
+from accounts.models import AppUser, LearningGroup
+from accounts.files import private_upload
+from .photos import validate_avatar
+
+
+class Student(models.Model):
+    school = models.ForeignKey('accounts.School', on_delete=models.CASCADE, related_name='leerlingen')
+    groep = models.ForeignKey(LearningGroup, on_delete=models.PROTECT, related_name='leerlingen')
+    schoolyear = models.ForeignKey('accounts.SchoolYear', on_delete=models.SET_NULL, null=True)
+    leerlingnummer = models.CharField(max_length=30, blank=True)
+    voornaam = models.CharField(max_length=100)
+    achternaam = models.CharField(max_length=100)
+    photo = models.FileField(upload_to=private_upload,validators=[validate_avatar],blank=True)
+    geboortedatum = models.DateField(null=True, blank=True)
+    medische_info = models.JSONField(default=dict, blank=True)
+    notities = models.TextField(blank=True)
+    actief = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def save(self,*args,**kwargs):
+        if self.photo and not self.photo._committed:
+            from .photos import prepare_photo
+            self.photo = prepare_photo(self.photo,avatar=True)
+        super().save(*args,**kwargs)
+
+    def clean(self):
+        super().clean()
+        if self.groep_id and self.school_id and self.groep.school_id != self.school_id:
+            raise ValidationError('Leerling en groep moeten bij dezelfde school horen.')
+
+    class Meta:
+        verbose_name = 'leerling'
+        verbose_name_plural = 'leerlingen'
+
+    def __str__(self):
+        return f'{self.voornaam} {self.achternaam} ({self.groep})'
+
+
+class StudentGuardian(models.Model):
+    """Koppeling leerling-ouder: meerdere ouders per kind, meerdere kinderen per ouder."""
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='verzorgers')
+    guardian = models.ForeignKey(AppUser, on_delete=models.CASCADE, related_name='kinderen')
+    is_primary = models.BooleanField(default=False)
+    mag_afwezig_melden = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def clean(self):
+        super().clean()
+        if self.student_id and self.guardian_id and self.student.school_id != self.guardian.school_id:
+            raise ValidationError('Leerling en ouder moeten bij dezelfde school horen.')
+
+    class Meta:
+        unique_together = [('student', 'guardian')]
+        verbose_name = 'ouderkoppeling'
+
+    def __str__(self):
+        return f'{self.guardian} ↔ {self.student}'
+
+
+class PrivacyPreference(models.Model):
+    """Wat ouders zelf instellen (privacyvoorkeuren)."""
+    NIEEMAND = 'niemand'
+    DOCENTEN = 'docenten'
+    Alle_OUDERS = 'alle_ouders'
+    PUBLIC = 'publiek'
+    VISIBILITY_CHOICES = [
+        (NIEEMAND, 'Niemand'),
+        (DOCENTEN, 'Alleen docenten'),
+        (Alle_OUDERS, 'Alle ouders'),
+        (PUBLIC, 'Publiek'),
+    ]
+
+    student = models.OneToOneField(Student, on_delete=models.CASCADE, related_name='privacy')
+    foto_sharing = models.CharField(max_length=20, choices=VISIBILITY_CHOICES, default=NIEEMAND)
+    naam_publicatie = models.BooleanField(default=False)
+    email_contact = models.BooleanField(default=True)
+    gps_locatie = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'Privacy {self.student}'

@@ -1,0 +1,90 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment: &app_environment
+      WEBPUSH_PRIVATE_KEY: ${WEBPUSH_PRIVATE_KEY:-}
+      WEBPUSH_PUBLIC_KEY: ${WEBPUSH_PUBLIC_KEY:-}
+      WEBPUSH_SUBJECT: ${WEBPUSH_SUBJECT:-}
+      DB_ENGINE: postgres
+      DB_NAME: schoolbrug
+      DB_USER: schoolbrug
+      DB_PASSWORD: ${DB_PASSWORD:?Stel DB_PASSWORD in .env in}
+      DB_HOST: db
+      DJANGO_DEBUG: "0"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Stel DJANGO_SECRET_KEY in .env in}
+      DJANGO_ALLOWED_HOSTS: ${SCHOOLBRUG_HOST:?Stel SCHOOLBRUG_HOST in .env in}
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://${SCHOOLBRUG_HOST}
+      DJANGO_TRUST_PROXY: "1"
+      LIBRETRANSLATE_URL: ${LIBRETRANSLATE_URL:-}
+      EMAIL_HOST: ${EMAIL_HOST:-localhost}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-schoolbrug@localhost}
+    volumes:
+      - media:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "deploy/healthcheck.py"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 60s
+    command: sh -c "python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 60"
+  push-worker:
+    build: .
+    profiles: [push]
+    restart: unless-stopped
+    environment: *app_environment
+    command: python manage.py send_push --loop
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: schoolbrug
+      POSTGRES_USER: schoolbrug
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Stel DB_PASSWORD in .env in}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U schoolbrug"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SCHOOLBRUG_HOST: ${SCHOOLBRUG_HOST:?Stel SCHOOLBRUG_HOST in .env in}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+  translate:
+    image: libretranslate/libretranslate:v1.10.0
+    profiles: [translate]
+    restart: unless-stopped
+    environment:
+      LT_LOAD_ONLY: nl,en,ar,pl,tr
+    volumes:
+      - translation_data:/home/libretranslate/.local
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:
+  translation_data:

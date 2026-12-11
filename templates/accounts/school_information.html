@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Schoolinformatie — SchoolBrug{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Onze school</p><h1>Schoolinformatie</h1></div>{% if can_manage_school %}<a class="btn" href="{% url 'school_information_edit' %}">Gegevens bewerken</a>{% endif %}</div>
+<nav class="section-tabs" aria-label="Schoolinformatie"><a href="?tab=algemeen" {% if tab == 'algemeen' %}class="selected" aria-current="page"{% endif %}>Algemeen</a><a href="?tab=openingstijden" {% if tab == 'openingstijden' %}class="selected" aria-current="page"{% endif %}>Openingstijden</a><a href="?tab=contact" {% if tab == 'contact' %}class="selected" aria-current="page"{% endif %}>Contact</a></nav>
+<section class="card school-information">
+{% if tab == 'algemeen' %}
+{% if school.logo %}<img class="school-profile-logo" src="{% url 'school_logo' %}" alt="Logo van {{ school.naam }}">{% endif %}<h2>{{ school.naam }}</h2>
+{% if school.algemene_informatie %}{{ school.algemene_informatie|linebreaks }}{% else %}<p class="muted">De school heeft nog geen algemene informatie ingevuld.</p>{% endif %}
+{% elif tab == 'openingstijden' %}<h2>Openingstijden</h2>{% if school.openingstijden %}{{ school.openingstijden|linebreaks }}{% else %}<p class="muted">De school heeft de openingstijden nog niet ingevuld.</p>{% endif %}
+{% else %}<h2>Contact met {{ school.naam }}</h2>
+{% if school.adres or school.postcode or school.plaats %}<h3>Adres</h3>{{ school.adres|linebreaks }}<p>{{ school.postcode }} {{ school.plaats }}</p>{% endif %}
+{% if school.telefoon %}<h3>Telefoon</h3><p>{{ school.telefoon }}</p>{% endif %}
+{% if school.contact_email %}<h3>E-mail</h3><p><a class="text-link" href="mailto:{{ school.contact_email }}">{{ school.contact_email }}</a></p>{% endif %}
+{% if school.website %}<h3>Website</h3><p><a class="text-link" href="{{ school.website }}" rel="noopener noreferrer">{{ school.website }}</a></p>{% endif %}
+{% if not school.adres and not school.postcode and not school.plaats and not school.telefoon and not school.contact_email and not school.website %}<p class="muted">De school heeft nog geen contactgegevens ingevuld.</p>{% endif %}
+{% endif %}</section>
+{% endblock %}

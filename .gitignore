@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+db.sqlite3
+.venv/
+staticfiles/
+
+.env
+.env.*
+!.env.example
+media/
+*.sqlite3
+
+# Generated documentation output
+docs/_site/
+docs/.jekyll-cache/
+docs/.jekyll-metadata
+docs/.sass-cache/

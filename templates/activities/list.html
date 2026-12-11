@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Activiteiten{% endblock %}
+{% block content %}
+<h1>Activiteiten</h1>
+{% for a in activiteiten %}
+<div class="card">
+  <h3>{{ a.titel }}{% if a.groep %} — {{ a.groep.naam }}{% endif %}</h3>
+  <p>{{ a.beschrijving }}</p>
+  <small>{{ a.start_tijd|date:"d-m-Y H:i" }}{% if a.locatie %} · {{ a.locatie }}{% endif %}</small>
+  <p>
+    {% for s in a.eligible_children %}
+    {% if s.id in a.signed_children %}
+      <form method="post" action="{% url 'activity_afmelden' a.id s.id %}">{% csrf_token %}<button class="btn">Afmelden {{ s.voornaam }}</button></form>
+    {% else %}
+      <form method="post" action="{% url 'activity_aanmelden' a.id s.id %}">{% csrf_token %}<button class="btn">Aanmelden {{ s.voornaam }}</button></form>
+    {% endif %}
+    {% endfor %}
+    {% if is_staff %}<a class="btn" href="{% url 'activity_roster' a.id %}">Roster (CSV)</a>{% endif %}
+  </p>
+</div>
+{% for vr in a.vrijwilligersvragen.all %}
+<div class="card">
+  <p><strong>Vrijwilliger gevraagd:</strong> {{ vr.get_need_type_display }} ({{ vr.aantal }})</p>
+  <form method="post" action="{% url 'vrijwilligers_reageren' vr.id %}">{% csrf_token %}
+    <select name="toezegging"><option value="ja">Ja</option><option value="nee">Nee</option><option value="misschien">Misschien</option></select>
+    <input type="text" name="opmerking" placeholder="Opmerking">
+    <button class="btn" type="submit">Reageer</button>
+  </form>
+</div>
+{% endfor %}
+{% empty %}
+<div class="card"><p>Nog geen activiteiten.</p></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Gesprekstijdvakken{% endblock %}
+{% block content %}
+<h1>Oudergesprekken</h1>{% if 'manage_meetings' in portal_actions %}<p><a class="btn" href="{% url 'availability' %}">Beschikbaarheid per week instellen</a></p>{% endif %}
+{% for b in eigen_boekingen %}<div class="card"><strong>Geboekt: {{ b.student.voornaam }} — {{ b.slot }}</strong>
+<form method="post" action="{% url 'gesprek_annuleren' b.id %}">{% csrf_token %}<button class="btn">Annuleren</button></form></div>{% endfor %}
+{% for slot in slotjes %}
+<div class="card">
+  <h3>{{ slot.groep.naam }} · {{ slot.mentor.get_full_name }} — {{ slot.datum }} {{ slot.start_tijd|time:"H:i" }}–{{ slot.eind_tijd|time:"H:i" }}</h3>
+  {% if slot.occupied %}<p>Dit tijdvak is bezet.</p>{% endif %}
+  <p>
+    {% for kind in kinderen %}
+    {% if kind.groep == slot.groep and not slot.occupied %}
+    <form method="post" action="{% url 'gesprek_boeken' slot.id kind.id %}">{% csrf_token %}<button class="btn">Boek {{ kind.voornaam }}</button></form>
+    {% endif %}
+    {% endfor %}
+    {% if is_staff %}<a class="btn" href="{% url 'gesprek_rooster' slot.id %}">Rooster</a>{% endif %}
+  </p>
+</div>
+{% empty %}
+<div class="card"><p>Nog geen tijdvakken gepland.</p></div>
+{% endfor %}
+{% endblock %}

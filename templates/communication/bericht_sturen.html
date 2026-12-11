@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Bericht sturen{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Bericht over {{ student.voornaam }}</h2>
+  <form method="post">{% csrf_token %}
+    <p><textarea name="body" rows="4" style="width:100%" placeholder="Je bericht…"></textarea></p>
+    <button class="btn" type="submit">Versturen naar mentor</button>
+  </form>
+</div>
+{% endblock %}

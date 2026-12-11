@@ -1,0 +1,7 @@
+{$SCHOOLBRUG_HOST} {
+    request_body {
+        max_size 100MB
+    }
+    encode zstd gzip
+    reverse_proxy web:8000
+}

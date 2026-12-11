@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<h1>Kind- en contactinformatie</h1>
+{% for s in leerlingen %}<div class="card"><h2>{{ s.voornaam }} {{ s.achternaam }} — {{ s.groep }}</h2>
+{% if 'view_medical' in portal_actions %}<p>Medische informatie: {{ s.medische_info }}</p>{% endif %}<p><a class="text-link" href="{% url 'student_profile' s.id %}">Leerlingprofiel bekijken →</a></p>
+{% for link in s.verzorgers.all %}<p>{{ link.guardian }} — {{ link.guardian.telefoon }} — {{ link.guardian.email }}</p>{% endfor %}
+<p>Foto's: {{ s.privacy.get_foto_sharing_display|default:'Geen toestemming vastgelegd' }}</p></div>{% endfor %}{% endblock %}

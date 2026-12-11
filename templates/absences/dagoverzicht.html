@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Dagoverzicht absenties{% endblock %}
+{% block content %}<p><a class="btn" href="{% url 'absence_staff_create' %}">Absentie toevoegen</a></p>
+<h1>Absenties {{ vandaag }}</h1>
+<div class="card table-wrap">
+  <table>
+    <tr><th>Leerling</th><th>Groep</th><th>Type</th><th>Status</th><th></th></tr>
+    {% for a in absenties %}
+    <tr>
+      <td>{{ a.student.voornaam }} {{ a.student.achternaam }}</td>
+      <td>{{ a.student.groep.naam }}</td>
+      <td>{{ a.get_type_display }}</td>
+      <td>{{ a.get_status_display }}</td>
+      <td><form method="post" action="{% url 'absence_bevestigen' a.id %}">{% csrf_token %}<button class="btn" type="submit">Bevestig</button></form><a href="{% url 'absence_staff_edit' a.id %}">Bewerken</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Geen absenties gemeld vandaag.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

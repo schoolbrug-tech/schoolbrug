@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}SchoolBrug op je telefoon{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">School altijd dichtbij</p><h1>SchoolBrug op je telefoon</h1></div></div>
+<section class="card install-intro"><p>Voeg SchoolBrug toe aan je beginscherm. Je opent de app dan met één tik op het SchoolBrug-icoon.</p>
+<p id="pwa-install-status" role="status" aria-live="polite"></p>
+<button id="pwa-install" class="btn" type="button" hidden>SchoolBrug installeren</button>
+<div id="pwa-install-help">
+<p class="install-device-picker"><button class="btn btn-quiet" type="button" data-install-device="android" aria-pressed="false">Android</button> <button class="btn btn-quiet" type="button" data-install-device="ios" aria-pressed="false">iPhone / iPad</button> <button class="btn btn-quiet" type="button" data-install-device="desktop" aria-pressed="false">Computer</button></p>
+<section data-install-help="android"><h2>Op Android</h2><ol class="install-steps"><li>Open deze link in <strong>Chrome</strong>. Kom je uit een e-mail- of berichtenapp? Kies daar eerst ‘Openen in browser’.</li><li>Tik op <strong>SchoolBrug installeren</strong> als de knop hierboven verschijnt. Anders: tik op het Chrome-menu <strong>⋮</strong> en kies <strong>Toevoegen aan startscherm → Installeren</strong>.</li><li>Bevestig de installatie. Het SchoolBrug-icoon komt op je telefoon.</li></ol></section>
+<section data-install-help="ios"><h2>Op iPhone of iPad</h2><ol class="install-steps"><li>Open deze link in <strong>Safari</strong>.</li><li>Tik op <strong>Deel</strong> <svg class="icon install-share" viewBox="0 0 24 24" aria-label="Vierkant met pijl omhoog"><path d="M8 9H4v12h16V9h-4M12 15V2m-4 4 4-4 4 4"/></svg>. Staat Deel niet in beeld? Open eerst het menu <strong>…</strong>.</li><li>Kies <strong>Zet op beginscherm</strong>. Laat <strong>Open als webapp</strong> aan staan als je die optie ziet en tik op <strong>Voeg toe</strong>.</li></ol><p class="muted">Apple laat websites deze stappen niet automatisch uitvoeren.</p></section>
+<section data-install-help="desktop"><h2>Op je computer</h2><p>Je kunt SchoolBrug gewoon in je browser gebruiken. In Chrome of Edge kun je ook het installatie-icoon in de adresbalk of de optie ‘Deze site installeren als app’ in het browsermenu kiezen.</p></section>
+</div>
+<p><a class="btn btn-secondary" href="{% url 'home' %}">SchoolBrug openen</a></p><p class="muted">Log daarna in met je eigen account. Voor meldingen open je SchoolBrug via het nieuwe icoon en kies je Instellingen → Meldingen inschakelen.</p>
+<noscript><p>Gebruik de stappen voor jouw telefoon hierboven. De installatieknop heeft JavaScript nodig.</p></noscript>
+</section>{% endblock %}
