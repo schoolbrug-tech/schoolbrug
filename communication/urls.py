@@ -1,8 +1,11 @@
 from django.urls import path
 
 from . import views, parent_chat_admin, followup_views, questionnaire_views
+from .push_test import test_notification
 
 urlpatterns = [
+    path('push/test/', test_notification, name='push_test'),
+    path('formulieren/', questionnaire_views.form_list, name='questionnaire_list'),
     path('formulieren/nieuw/',questionnaire_views.create,name='questionnaire_create'),
     path('formulieren/<int:form_id>/',questionnaire_views.answer,name='questionnaire_answer'),
     path('formulieren/<int:form_id>/resultaten/',questionnaire_views.results,name='questionnaire_results'),

@@ -41,6 +41,14 @@ class School(models.Model):
         super().save(*args, **kwargs)
 
 
+class InstallationSetup(models.Model):
+    """One server-authorized claim; a consumed key cannot reopen installation."""
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    token_digest = models.CharField(max_length=64, blank=True)
+    expires_at = models.DateTimeField()
+    school = models.ForeignKey(School, null=True, blank=True, on_delete=models.PROTECT)
+
+
 class SchoolYear(models.Model):
     school = models.ForeignKey(School, on_delete=models.CASCADE, related_name='jaren')
     label = models.CharField(max_length=20)  # bv. 2026-2027

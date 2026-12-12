@@ -8,7 +8,7 @@ lang: en
 
 [Documentation](../index.md) · [Simplified version](quickstart.md) · [Nederlands](../nl/installatie.md)
 
-For the IT administrator. Checked against the source code on **11 December 2026**. This guide describes the standard `docker-compose.yml`, not the customised local PWA test using ports 8080/8443 and a temporary certificate authority. It does not certify or demonstrate a fresh installation at a real school. The application interface is currently Dutch; Dutch interface labels are retained below.
+For the IT administrator. Checked against the source code on **12 December 2026**. This guide describes the standard `docker-compose.yml`, not the customised local PWA test using ports 8080/8443 and a temporary certificate authority. It does not certify or demonstrate a fresh installation at a real school. The application interface is currently Dutch; Dutch interface labels are retained below.
 
 ## 1. Components
 
@@ -140,40 +140,28 @@ Expect `{"status": "ok"}` and no certificate warning. Do not use `curl -k` to hi
 
 ## 6. Create the school and administrator
 
-```bash
-docker compose exec web python manage.py setup_school --school "My school" --username beheerder --email administrator@school.example
-```
-
-The password is requested twice interactively and validated. It does not appear on the command line. Existing usernames are not overwritten. No demo accounts are created. Do not run `seed_demo` or `seed_fase2` on the school installation.
-
-Sign in and configure:
-
-1. **Schoolinformatie → Gegevens bewerken:** name, school logo (JPEG/PNG, maximum 2 MB), general information, opening hours and contact details. The logo appears beside the school name; the existing school icon remains on desktop.
-2. **Administration `/admin/`:** school year with correct dates, groups, staff and pupils.
-3. **Role assignments:** assign each teacher to the intended groups. Use staff capability settings. Do not give teachers general superuser access.
-4. **Leerlingen en ouders importeren** or **Ouder registreren / kind koppelen:** verify links to the correct children.
-5. Configure the optional class parent chat if desired. It uses a configured school year and excludes teachers.
-
-The global Django administration interface is for trusted instance administrators only. Use the ordinary portal for daily communication. The standard deployment described here is one independent school installation.
-
-## Activate parents
-
-The web import supports Excel/CSV with a preview. Required columns: `voornaam,achternaam,groep,ouder_email`. Optional: `leerlingnummer,ouder_voornaam,ouder_achternaam`. Keep these Dutch column names. Use a stable pupil number and repeat a pupil on another row for an additional guardian. Check the preview before saving.
-
-The existing command-line import accepts CSV:
+The IT administrator first authorises setup on the server:
 
 ```bash
-docker compose cp leerlingen.csv web:/tmp/leerlingen.csv
-docker compose exec web python manage.py import_leerlingen --csv /tmp/leerlingen.csv --school "My school"
+docker compose exec web python manage.py begin_setup
 ```
 
-Prefer the web preview for the first import. New accounts do not receive a shared default password. Look up the generated username and create a personal activation link:
+Open `https://parents.school.example/accounts/setup/`. Enter the displayed one-time setup key, school name, administrator name, email address and a strong password. The key expires after 24 hours, is stored as a hash, and is consumed when the administrator is created. Do not share it with parents or teachers. An empty installation cannot be claimed without server authorisation. An existing school cannot be reclaimed through this wizard.
 
-```bash
-docker compose exec web python manage.py activation_link USERNAME --base-url https://parents.school.example
-```
+Sign in using the email address and password. Continue with **School inrichten** (school setup):
 
-Replace `USERNAME` with the intended parent's username. This command displays a link but does not send email. Share it privately with that parent only. The parent uses it to set a password. Never publish activation links on GitHub or in public documentation.
+1. School details: logo, opening hours and contact information.
+2. School year and groups: check the dates and assign groups to the appropriate year. This enables annual parent chats; it does not automate year rollover.
+3. Staff: enter email addresses, assign groups and select individual capabilities. Teachers do not receive technical administrator privileges.
+4. Import pupils and parents: review the Excel/CSV preview before applying it. The school verifies each guardian's authority and child links.
+5. Invite accounts: send each person a private activation email. Recipients choose their own password and then sign in using their registered email. Imported parent accounts are included.
+6. Extra email code: send a verification code to the administrator and enter it before enabling email challenges for all school accounts. All active accounts need a checked email address; configure and test SMTP first.
+
+Existing administrators can also use this setup dashboard. Open **School inrichten en beheren** from the administrator portal, Settings (including mobile), or `/accounts/inrichten/`. Use the ordinary portal for daily work. The technical `/admin/` is reserved for trusted instance administrators. One installation serves one school. The first administrator is a technical superuser; create teachers through the Staff screen.
+
+No demo accounts are created. Do not run `seed_demo` or `seed_fase2` on a school installation. The existing interactive `setup_school` command remains an alternative for experienced administrators; use one of the two setup routes.
+
+Google/Microsoft sign-in, SMS login and passkeys are not implemented. A phone number is a contact detail, not proof of authority. Email codes provide an extra check, not phishing-resistant MFA. No external identity provider is required for standalone operation.
 
 ## 7. Check email
 
@@ -298,3 +286,14 @@ Check health, sign-in, media and notifications. Startup applies migrations autom
 - [PWA installation and platform differences](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
 - [Apple: add a website as an app](https://support.apple.com/en-gb/guide/iphone/iphea86e5236/27/ios/27)
 - [GitHub Pages is static hosting](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+
+## v0.10 checks
+
+- Administrator onboarding: `/accounts/inrichten/`; first empty installation: `begin_setup` and `/accounts/setup/`.
+- PostgreSQL remains the production database. Test settings explicitly disable proxy trust; production trusts only the isolated proxy appending the actual client IP as the last X-Forwarded-For element.
+- New migrations cover one-time setup authorisation and recognisable attachment metadata. Back up first and preserve volumes and `.env`.
+- Replaced pupil profile photos are removed from active storage after a successful database commit if no pupil still references them. Historical backups have their own retention policy and are not erased by this change.
+- `deploy/back-up.sh` delegates to `deploy/backup.py`. It checks the PostgreSQL archive structure and writes SHA-256 checksums for the dump and media. This does not replace a real restore exercise. Previous backups are never automatically removed.
+- Settings → Testmelding sturen sends a generic self-test only to the current registered device. Provider acceptance does not prove receipt: inspect the physical phone, also with the PWA closed.
+- Activation and login emails require real SMTP delivery. The local PWA test uses console email and does not prove mailbox delivery. Do not enable mandatory email codes there without configuring working SMTP first.
+- Per-purpose consent, full school-year rollover, strong administrator MFA, privacy processes and independent security review remain release criteria.

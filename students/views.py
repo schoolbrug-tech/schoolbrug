@@ -70,7 +70,7 @@ def edit_student_photo(request,student_id):
             return data
     form=PhotoForm(request.POST if request.method=='POST' else None,request.FILES or None)
     if request.method=='POST' and form.is_valid():
-        # Old files are retained for controlled maintenance/back-up retention, not immediately purged.
+        # Student.save removes a replaced photo only after a successful database commit.
         student.photo='' if form.cleaned_data['remove'] else form.cleaned_data['photo']
         student.save(update_fields=['photo','updated_at'])
         return redirect('student_profile',student_id=student.pk)

@@ -53,22 +53,19 @@ Wait for the web and database containers to become healthy. The first build can 
 
 ## 5. Create the administrator
 
-Replace the school name and email address:
+Ask the IT administrator to run on the server:
 
 ```bash
-docker compose exec web python manage.py setup_school --school "My school" --username beheerder --email administrator@yourschool.org
+docker compose exec web python manage.py begin_setup
 ```
 
-Choose a strong password when prompted. Open the school's HTTPS address and sign in. `Welkom123` belongs exclusively to the local demonstration.
+Open your school's HTTPS address followed by `/accounts/setup/`. Enter the one-time key, school name, administrator name, email address and a strong password. The key expires after 24 hours and is consumed when used.
 
 ## 6. Set up the school
 
-1. Use **Schoolinformatie → Gegevens bewerken** to enter the logo, opening hours and contact details.
-2. Use `/admin/` for groups, the school year and staff. Assign teachers to their classes using role assignments.
-3. Use **Leerlingen en ouders importeren** for Excel/CSV, or **Ouder registreren / kind koppelen**. Check parent-child relationships before granting access.
-4. Generate a personal activation link for each parent as described in the [full guide](installation.md#activate-parents).
+Sign in with your email and password. Follow **School inrichten**: school details → school year and groups → teachers and capabilities → import pupils/parents → activation emails → extra email code.
 
-The application interface is currently Dutch. These English instructions are not an English translation of the app.
+Each teacher or parent receives a private activation link and chooses a password. Verify guardian-child links before inviting anyone. Configure SMTP first. Enter a received verification code before making extra login codes mandatory. Existing administrators can open the same dashboard through Settings → School inrichten en beheren.
 
 ## 7. Test with fictional accounts
 

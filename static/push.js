@@ -3,12 +3,15 @@
   const registration = await navigator.serviceWorker.register('/service-worker.js');
   const enable = document.querySelector('#push-enable');
   const disable = document.querySelector('#push-disable');
+  const test = document.querySelector('#push-test');
   const status = document.querySelector('#push-status');
   if (!enable || !('PushManager' in window)) return;
   const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
   const send = async (url, data) => {
     const response = await fetch(url, {method: 'POST', headers: {'Content-Type':'application/json', 'X-CSRFToken':csrf}, body:JSON.stringify(data)});
-    if (!response.ok) throw new Error('Registratie mislukt. Schakel eerdere meldingen uit of probeer opnieuw.');
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || 'Registratie mislukt. Schakel eerdere meldingen uit of probeer opnieuw.');
+    return result;
   };
   enable.onclick = async () => {
     try {
@@ -29,5 +32,15 @@
       if (subscription) {await send('/berichten/push/stoppen/', subscription.toJSON()); await subscription.unsubscribe();}
       status.textContent = 'Meldingen zijn uitgeschakeld.';
     } catch(error) {status.textContent = error.message;}
+  };
+  if (test) test.onclick = async () => {
+    test.disabled = true;
+    try {
+      const subscription = await registration.pushManager.getSubscription();
+      if (!subscription) throw new Error('Schakel meldingen eerst in op dit apparaat.');
+      const result = await send('/berichten/push/test/', {endpoint: subscription.endpoint});
+      status.textContent = result.message;
+    } catch (error) {status.textContent = error.message;}
+    finally {test.disabled = false;}
   };
 })().catch(() => {});

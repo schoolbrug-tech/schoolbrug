@@ -29,9 +29,9 @@ def validate_upload(file):
         raise ValidationError('Kies een geldig PDF-, JPEG-, PNG-, MP4- of WebM-bestand.')
 
 
-def private_response(file, inline=False):
+def private_response(file, inline=False, filename=None):
     try:
-        response = FileResponse(file.open('rb'), as_attachment=not inline, filename=Path(file.name).name)
+        response = FileResponse(file.open('rb'), as_attachment=not inline, filename=filename or Path(file.name).name)
     except FileNotFoundError:
         raise Http404('Bestand niet gevonden.')
     response['Cache-Control'] = 'private, no-store'

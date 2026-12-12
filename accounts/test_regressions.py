@@ -1,4 +1,4 @@
-from datetime import time
+from datetime import time, timedelta
 
 from django.test import TestCase, Client
 from django.urls import reverse
@@ -35,7 +35,7 @@ class BoundaryTests(TestCase):
         self.foreign_activity = Activity.objects.create(school=self.other, groep=self.foreign_group,
                                                         titel='GEHEIM', start_tijd=timezone.now())
         self.slot = ConversationSlot.objects.create(groep=self.group, mentor=self.teacher,
-            datum=timezone.localdate(), start_tijd=time(15), eind_tijd=time(15, 10))
+            datum=timezone.localdate()+timedelta(days=1), start_tijd=time(15), eind_tijd=time(15, 10))
         self.client.force_login(self.parent)
 
     def test_activity_list_hides_foreign_school(self):

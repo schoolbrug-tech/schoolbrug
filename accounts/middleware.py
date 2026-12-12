@@ -28,7 +28,7 @@ def consume_bucket(identifier, limit):
 def client_address(request):
     value = request.META.get('REMOTE_ADDR','unknown')
     # Only enable forwarded headers behind the private, trusted Compose proxy.
-    if settings.SECURE_PROXY_SSL_HEADER:
+    if getattr(settings, 'SECURE_PROXY_SSL_HEADER', None):
         value = request.META.get('HTTP_X_FORWARDED_FOR',value).split(',')[-1].strip()
     try: return str(ipaddress.ip_address(value))
     except ValueError: return 'unknown'

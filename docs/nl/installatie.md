@@ -8,7 +8,7 @@ lang: nl
 
 [Documentatie](../index.md) · [Eenvoudige versie](snelstart.md) · [English](../en/installation.md)
 
-Voor de ICT-beheerder. Gecontroleerd tegen de broncode op **11 december 2026**. Dit document beschrijft de standaard `docker-compose.yml`, niet de aangepaste lokale PWA-test met poorten 8080/8443 en een tijdelijke certificaatautoriteit. Een nieuwe installatie bij een echte school is hiermee nog niet uitgevoerd of goedgekeurd.
+Voor de ICT-beheerder. Gecontroleerd tegen de broncode op **12 december 2026**. Dit document beschrijft de standaard `docker-compose.yml`, niet de aangepaste lokale PWA-test met poorten 8080/8443 en een tijdelijke certificaatautoriteit. Een nieuwe installatie bij een echte school is hiermee nog niet uitgevoerd of goedgekeurd.
 
 ## 1. Wat je installeert
 
@@ -140,40 +140,28 @@ Verwacht `{"status": "ok"}` en geen certificaatwaarschuwing. Gebruik geen `curl 
 
 ## 6. School en beheerder aanmaken
 
-```bash
-docker compose exec web python manage.py setup_school --school "Mijn school" --username beheerder --email beheerder@school.example
-```
-
-Het wachtwoord wordt twee keer interactief gevraagd en gevalideerd. Er staat geen wachtwoord in de commandoregel. Een bestaande gebruikersnaam wordt niet overschreven. Er worden geen demoaccounts aangemaakt. Voer `seed_demo` en `seed_fase2` niet uit op de schoolinstallatie.
-
-Meld aan en richt in:
-
-1. **Schoolinformatie → Gegevens bewerken:** naam, eigen logo (JPEG/PNG, maximaal 2 MB), algemene tekst, openingstijden en contact. Het logo verschijnt naast de schoolnaam; het bestaande schoolicoon blijft op desktop staan.
-2. **Beheeromgeving `/admin/`:** schooljaar met juiste datums, groepen, medewerkers en leerlingen.
-3. **Roltoewijzingen:** koppel elke leraar aan de bedoelde groepen. Gebruik de per-functierechten van medewerkers. Geef leraren geen algemene superuserrechten.
-4. **Leerlingen en ouders importeren** of **Ouder registreren / kind koppelen:** controleer de verbindingen met de juiste kinderen.
-5. Configureer de vrijwillige klasouderchat indien gewenst. Deze gebruikt een ingericht schooljaar en bevat geen leraren.
-
-De globale Django-beheeromgeving is alleen voor vertrouwde instantiebeheerders. Gebruik het gewone portaal voor dagelijkse communicatie. De standaardopstelling in deze handleiding is één zelfstandige schoolinstallatie.
-
-## Ouders activeren
-
-De webimport ondersteunt Excel/CSV met controle vooraf. Verplichte kolommen: `voornaam,achternaam,groep,ouder_email`. Optioneel: `leerlingnummer,ouder_voornaam,ouder_achternaam`. Gebruik een stabiel leerlingnummer en herhaal de leerling op een extra rij voor een tweede verzorger. Controleer het voorbeeld voordat je opslaat.
-
-De bestaande commandoregelimport accepteert CSV:
+De ICT-beheerder opent eenmalig de installatie op de server:
 
 ```bash
-docker compose cp leerlingen.csv web:/tmp/leerlingen.csv
-docker compose exec web python manage.py import_leerlingen --csv /tmp/leerlingen.csv --school "Mijn school"
+docker compose exec web python manage.py begin_setup
 ```
 
-Gebruik voor de eerste import bij voorkeur de webversie met voorbeeld. Nieuwe accounts krijgen geen gezamenlijk standaardwachtwoord. Zoek de aangemaakte gebruikersnaam op en genereer een persoonlijke activatielink:
+Open daarna `https://ouders.school.example/accounts/setup/`. Vul de getoonde installatiesleutel, schoolnaam, naam van de beheerder, e-mailadres en een eigen sterk wachtwoord in. De sleutel is 24 uur geldig, wordt gehasht opgeslagen en vervalt zodra de beheerder is aangemaakt. Deel hem niet met ouders of leraren. Een lege installatie kan zonder deze serverautorisatie niet worden geclaimd. Een bestaande schoolinstallatie wordt hiermee niet heropend.
 
-```bash
-docker compose exec web python manage.py activation_link GEBRUIKERSNAAM --base-url https://ouders.school.example
-```
+Meld aan met het opgegeven e-mailadres en wachtwoord. Je gaat verder naar **School inrichten**:
 
-Vervang `GEBRUIKERSNAAM` door de bedoelde ouder. Dit commando toont een link, maar verstuurt geen mail. Deel hem privé met uitsluitend die ouder. De ouder stelt daarmee zelf een wachtwoord in. Publiceer activatielinks nooit op GitHub of in openbare documentatie.
+1. Schoolgegevens: logo, openingstijden en contactgegevens.
+2. Schooljaar en groepen: datums controleren, groepen aan het juiste schooljaar koppelen. Dit maakt de jaarlijkse ouderchat mogelijk. Dit is nog geen automatische schooljaarovergang.
+3. Medewerkers: e-mailadres, toegewezen groepen en de afzonderlijke functie-vinkjes. Leraren worden geen technische beheerders.
+4. Leerlingen en ouders importeren: Excel/CSV eerst controleren in het importvoorbeeld. De school controleert de bevoegdheid van elke ouder en de kindkoppelingen.
+5. Accounts uitnodigen: stuur per account een persoonlijke activatiemail. De ontvanger stelt zelf een wachtwoord in en logt daarna in met het geregistreerde e-mailadres. Ook geïmporteerde ouderaccounts staan hier.
+6. Extra e-mailcode: stuur eerst een controlecode naar de beheerder en vul deze in. Pas daarna wordt de code bij aanmelden verplicht voor alle schoolaccounts. Alle actieve accounts moeten vooraf een gecontroleerd e-mailadres hebben; configureer en test SMTP eerst.
+
+De inrichting blijft bereikbaar via **School inrichten en beheren** op het beheerdersscherm, via Instellingen (ook mobiel) en via `/accounts/inrichten/`. Bestaande beheerders kunnen deze stappen ook gebruiken. Dagelijks werk gebeurt in het portaal; de technische `/admin/` blijft voor de vertrouwde instantiebeheerder. Eén installatie bedient één school. Het eerste beheerdersaccount heeft technische superuserrechten; maak leraren uitsluitend via Medewerkers aan.
+
+Er worden geen demoaccounts aangemaakt. Voer `seed_demo` en `seed_fase2` niet uit op de schoolinstallatie. Het bestaande interactieve commando `setup_school` blijft beschikbaar voor ervaren beheerders als alternatief voor de browserwizard; gebruik één van beide routes.
+
+Google/Microsoft-login, sms-login en passkeys zijn niet geïmplementeerd. Het telefoonnummer is een contactgegeven, geen toegangsbewijs. E-mailcodes zijn een extra controle en geen phishingbestendige MFA. Configureer geen verplichte externe identiteitsdienst om de zelfstandige installatie te laten werken.
 
 ## 7. Mail controleren
 
@@ -298,3 +286,14 @@ Controleer healthcheck, aanmelden, media en meldingen. Migraties draaien automat
 - [PWA-installatie en platformverschillen](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
 - [Apple: website als app toevoegen](https://support.apple.com/en-gb/guide/iphone/iphea86e5236/27/ios/27)
 - [GitHub Pages is statische hosting](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+
+## Controles bij v0.10
+
+- Beheerderinrichting: `/accounts/inrichten/`; eerste lege installatie: `begin_setup` en `/accounts/setup/`.
+- PostgreSQL blijft de productiedatabase. Testinstellingen schakelen proxyvertrouwen expliciet uit; productie vertrouwt alleen de afgeschermde proxy die het echte client-IP als laatste X-Forwarded-For-element toevoegt.
+- Nieuwe migraties: eenmalige installatieautorisatie en herkenbare bijlaggegevens. Maak vooraf een back-up; behoud de volumes en `.env`.
+- Oude leerlingprofielfoto's worden na een geslaagde databasecommit uit de actieve opslag verwijderd als ze nergens meer als leerlingfoto worden gebruikt. Back-ups hebben een afzonderlijk bewaarbeleid; de wijziging wist geen historische back-ups.
+- `deploy/back-up.sh` verwijst voortaan naar `deploy/backup.py`. Dit controleert het PostgreSQL-archiefformaat en schrijft SHA-256-controlesommen voor dump en media. Dit vervangt geen echte herstelproef. Oude back-ups worden niet automatisch verwijderd.
+- Instellingen → Meldingen op dit apparaat → Testmelding sturen test uitsluitend het huidige, aangemelde apparaat. De melding bevat geen leerlinggegevens. Een geaccepteerde pushaanvraag bewijst geen ontvangst: controleer het fysieke toestel, ook wanneer de PWA gesloten is.
+- Activatiemails en inlogcodes vereisen echte SMTP-bezorging. De lokale PWA-test gebruikt consolemail; die bewijst geen ontvangst in een mailbox. Schakel daar geen verplichte e-mailcodes in zonder eerst werkende SMTP in te richten.
+- Stel bewaarbeleid en privacyprocessen afzonderlijk vast. Per-doeltoestemmingen, volledige jaarovergang, sterke beheer-MFA en onafhankelijke beveiligingsreview blijven open releasecriteria.

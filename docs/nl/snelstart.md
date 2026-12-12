@@ -53,20 +53,19 @@ Wacht tot de web- en databasecontainer gezond zijn. De eerste build kan enkele m
 
 ## 5. Maak de beheerder
 
-Vervang schoolnaam en e-mailadres door die van de school:
+Laat de ICT-beheerder op de server uitvoeren:
 
 ```bash
-docker compose exec web python manage.py setup_school --school "Mijn school" --username beheerder --email beheerder@jouwschool.nl
+docker compose exec web python manage.py begin_setup
 ```
 
-Kies zelf een sterk wachtwoord wanneer daarom wordt gevraagd. Open het eigen HTTPS-adres en meld aan. `Welkom123` hoort uitsluitend bij de lokale demo.
+Open het eigen HTTPS-adres met `/accounts/setup/` erachter. Vul de eenmalige sleutel, schoolnaam, beheerdersnaam, e-mailadres en een zelfgekozen sterk wachtwoord in. De sleutel werkt 24 uur en wordt na gebruik ongeldig.
 
 ## 6. Richt de school in
 
-1. Vul via **Schoolinformatie → Gegevens bewerken** het logo, openingstijden en contactgegevens in.
-2. Gebruik de beheeromgeving `/admin/` voor groepen, schooljaar en medewerkers. Koppel leraren via roltoewijzingen aan hun klas.
-3. Gebruik **Leerlingen en ouders importeren** voor Excel/CSV, of **Ouder registreren / kind koppelen**. Controleer de ouder-kindverbindingen voordat je toegang geeft.
-4. Maak voor een ouder een persoonlijke activatielink. Hoe dit werkt staat in de [uitgebreide handleiding](installatie.md#ouders-activeren).
+Meld aan met je e-mailadres en wachtwoord. Volg **School inrichten**: schoolgegevens → schooljaar en groepen → leraren en rechten → leerlingen/ouders importeren → activatiemails → extra e-mailcode.
+
+Iedere leraar of ouder krijgt een persoonlijke activatielink en kiest zelf een wachtwoord. Controleer de ouder-kindkoppelingen vóór uitnodigen. Configureer eerst SMTP. Voor extra inlogcodes moet je zelf een ontvangen controlecode invoeren; dan pas worden ze verplicht. De wizard werkt ook voor bestaande beheerders via Instellingen → School inrichten en beheren.
 
 ## 7. Test met enkele fictieve accounts
 

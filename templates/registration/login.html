@@ -2,10 +2,10 @@
 {% block title %}Inloggen — SchoolBrug{% endblock %}
 {% block content %}
 <div class="card">
-  <h2>Inloggen</h2>
+  <h1>Inloggen</h1>
   <form method="post">{% csrf_token %}
     {{ form.as_p }}
     <button class="btn" type="submit">Inloggen</button>
   </form><p><a href="{% url 'password_reset' %}">Wachtwoord vergeten?</a></p>
-</div>
+<p><a href="{% url 'first_setup' %}">Nieuwe schoolinstallatie inrichten</a></p></div>
 {% endblock %}

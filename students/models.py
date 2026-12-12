@@ -23,10 +23,26 @@ class Student(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def save(self,*args,**kwargs):
+        from django.db import transaction
+        old_name = None
+        writing_photo = kwargs.get('update_fields') is None or 'photo' in kwargs['update_fields']
+        if self.pk and writing_photo:
+            old_name = type(self).objects.filter(pk=self.pk).values_list('photo', flat=True).first()
         if self.photo and not self.photo._committed:
             from .photos import prepare_photo
             self.photo = prepare_photo(self.photo,avatar=True)
         super().save(*args,**kwargs)
+        if old_name and old_name != self.photo.name:
+            storage = self._meta.get_field('photo').storage
+            def remove_replaced_photo():
+                # Defer deletion until commit; a rollback must retain the current photo.
+                if not type(self).objects.filter(photo=old_name).exists():
+                    try:
+                        storage.delete(old_name)
+                    except OSError:
+                        import logging
+                        logging.getLogger(__name__).exception('Oude leerlingfoto kon niet worden verwijderd.')
+            transaction.on_commit(remove_replaced_photo)
 
     def clean(self):
         super().clean()

@@ -14,7 +14,10 @@ from .questionnaires import QuestionnaireForm,QuestionSet,AnswerForm,publish,sub
 
 
 def scoped_form(user,form_id):
-    return get_object_or_404(SchoolForm.objects.select_related('thread'),pk=form_id,thread__in=user_threads(user))
+    forms = SchoolForm.objects.select_related('thread').filter(thread__school=user.school)
+    if user.role != 'beheerder' and not user.is_superuser:
+        forms = forms.filter(thread__in=user_threads(user))
+    return get_object_or_404(forms, pk=form_id)
 
 
 @login_required
@@ -96,12 +99,15 @@ def export(request,form_id):
     questionnaire=scoped_form(request.user,form_id)
     questions,rows,_=results_data(request.user,questionnaire)
     response=HttpResponse(content_type='text/csv; charset=utf-8')
-    response['Content-Disposition']='attachment; filename=schoolbrug-antwoorden.csv'
+    from django.utils.text import slugify
+    from django.utils import timezone
+    name = slugify(questionnaire.thread.title)[:70] or 'formulier'
+    response['Content-Disposition']=f'attachment; filename={name}-{timezone.localdate():%Y-%m-%d}.csv'
     response['Cache-Control']='private, no-store'
     response.write('\ufeff');writer=csv.writer(response)
     writer.writerow([safe_cell(value) for value in ['Ouder/verzorger','Ingediend op']+[q.prompt for q in questions]])
     for row in rows:
-        values=[row['member'].user.get_full_name(),row['submission'].updated_at.isoformat() if row['submission'] else 'Nog niet gereageerd']+row['answers']
+        values=[row['member'].user.get_full_name(),timezone.localtime(row['submission'].updated_at).strftime('%d-%m-%Y %H:%M') if row['submission'] else 'Nog niet gereageerd']+row['answers']
         writer.writerow([safe_cell(value) for value in values])
     return response
 
@@ -116,3 +122,14 @@ def close(request,form_id):
         locked=SchoolForm.objects.select_for_update().get(pk=questionnaire.pk)
         locked.closed=True;locked.save(update_fields=['closed'])
     return redirect('questionnaire_results',form_id=questionnaire.pk)
+
+
+@login_required
+@portal_permission('communicate_groups')
+def form_list(request):
+    from django.core.paginator import Paginator
+    forms = SchoolForm.objects.filter(thread__school=request.user.school).select_related('thread')
+    if request.user.role != 'beheerder' and not request.user.is_superuser:
+        forms = forms.filter(thread__in=user_threads(request.user))
+    return render(request, 'communication/questionnaire_list.html', {
+        'page': Paginator(forms.order_by('-pk'), 30).get_page(request.GET.get('page'))})

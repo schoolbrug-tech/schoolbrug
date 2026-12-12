@@ -17,4 +17,8 @@ Zie [GitHub Pages publiceren](docs/github-pages.md) voor de documentatiesite. De
 
 Maak voor een update een geteste back-up en behoud `.env` en Docker-volumes. Oude dubbele gespreksboekingen kunnen een migratie blokkeren; los dit gecontroleerd op. Historische absenties blijven bij de uitbreiding met einddata eendaagse meldingen; nieuwe ziekmeldingen kunnen doorlopen. Privacyvoorkeuren worden niet stilzwijgend als toestemming ingevuld. De nieuwe leesstatus en schoolinformatie gebruiken eigen database-migraties, die bij starten worden toegepast.
 
-Gebruik voor de standaard Compose-inrichting `deploy/backup.py` en de herstelprocedure in de uitgebreide handleiding. `deploy/back-up.sh` is een historische helper.
+Gebruik voor de standaard Compose-inrichting `deploy/backup.py` en de herstelprocedure in de uitgebreide handleiding. `deploy/back-up.sh` verwijst naar hetzelfde Python-script.
+
+## Eerste installatie via de browser
+
+Voer op de server `docker compose exec web python manage.py begin_setup` uit en open `/accounts/setup/`. Gebruik de eenmalige sleutel om school en beheerder met e-mailadres aan te maken. Meld aan en volg de inrichting voor schoolgegevens, schooljaar/groepen, lerarenrechten, import en activatiemails. Zie de uitgebreide NL/EN-handleidingen hierboven. Bestaande beheerders openen `/accounts/inrichten/`.

@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.db.models import Max, Exists, OuterRef
+from django.db.models import Max, Exists, OuterRef, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -118,13 +118,18 @@ def opstellen(request):
                 recipients = AppUser.objects.filter(school=request.user.school, role__in=['ouder', 'verzorger'], is_active=True, actief=True, kinderen__student__actief=True, kinderen__student__school=request.user.school).distinct()
                 if data['group']:
                     recipients = recipients.filter(kinderen__student__groep=data['group'], kinderen__student__actief=True).distinct()
+                else:
+                    recipients = AppUser.objects.filter(school=request.user.school, is_active=True, actief=True).filter(
+                        Q(pk__in=recipients.values('pk')) | Q(role__in=['leerkracht','mentor','leiding','beheerder'])).distinct()
             MessageRecipient.objects.bulk_create([MessageRecipient(thread=thread, user=u) for u in recipients])
             MessageRecipient.objects.get_or_create(thread=thread, user=request.user, defaults={'read_at': timezone.now()})
             bericht = Message.objects.create(thread=thread, sender=request.user, body=data['body'])
             enqueue(bericht)
             save_attachments(bericht, data['file'])
+        count = thread.ontvangers.exclude(user=request.user).count()
+        messages.success(request, f'Bericht geplaatst voor {count} ontvangers. Pushbezorging volgt de meldingsinstellingen.')
         return redirect('thread_detail', thread_id=thread.pk)
-    return render(request, 'shared/form.html', {'form': form, 'title': 'Nieuw bericht of mededeling'})
+    return render(request, 'shared/form.html', {'form': form, 'title': 'Nieuw bericht of mededeling', 'submit_label': 'Bericht publiceren'})
 
 @login_required
 def download_media(request, media_id):
@@ -133,7 +138,7 @@ def download_media(request, media_id):
     media = get_object_or_404(MediaFile.objects.filter(thread__in=user_threads(request.user)).exclude(file=''), pk=media_id)
     from pathlib import Path
     inline = request.GET.get('preview') == '1' and Path(media.file.name).suffix.lower() in ('.jpg','.jpeg','.png','.mp4','.webm')
-    return private_response(media.file, inline=inline)
+    return private_response(media.file, inline=inline, filename=media.original_name or None)
 
 
 @login_required
@@ -221,10 +226,15 @@ def group_feed(request, group_id):
     group=get_object_or_404(groups_for(request.user),pk=group_id)
     from .class_chats import ensure_annual_chat
     parent_chat=ensure_annual_chat(group,request.user) if not is_staff(request.user) else None
-    threads=user_threads(request.user).filter(groep=group).exclude(kind='ouderchat').annotate(last_message=Max('berichten__sent_at')).order_by('-last_message')
+    from django.db.models import Subquery
+    latest = Message.objects.filter(thread_id=OuterRef('pk')).order_by('-sent_at', '-pk')
+    threads=list(user_threads(request.user).filter(groep=group).exclude(kind='ouderchat').annotate(
+        last_message=Max('berichten__sent_at'), preview_id=Subquery(latest.values('pk')[:1]),
+        unread=Exists(MessageRecipient.objects.filter(thread_id=OuterRef('pk'), user=request.user, read_at=None))
+    ).order_by('-last_message'))
+    previews = Message.objects.select_related('sender').in_bulk([t.preview_id for t in threads if t.preview_id])
     for thread in threads:
-        thread.preview=thread.berichten.select_related('sender').last()
-        thread.unread=thread.ontvangers.filter(user=request.user,read_at=None).exists()
+        thread.preview=previews.get(thread.preview_id)
     pupils=[]
     if is_staff(request.user) and can(request.user,'view_pupils'):
         from accounts.access import students_for_staff

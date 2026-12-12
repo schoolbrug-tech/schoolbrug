@@ -48,3 +48,15 @@ SchoolBrug is een **pilotversie**, geen onafhankelijk goedgekeurde productieoplo
 SchoolBrug is a **pilot**, not an independently approved production system. There are no SchoolBrug software licence fees; hosting, electricity, internet, storage, backups and administration can still cost money. Payments and external school-administration connectors are out of scope. Translation is disabled for now. The existing PC test uses temporary local certificates; those are not part of a normal public deployment for parents.
 
 [Deze documentatie publiceren op GitHub Pages / Publishing this documentation](github-pages.md)
+
+## v0.10 bekijken / See v0.10
+
+Schoolportaal / School portal — fictieve gegevens / fictional data:
+
+![SchoolBrug desktop](assets/screenshots/desktop.jpg)
+
+Mobiele browserweergave / Mobile browser viewport (390 × 844):
+
+<img src="assets/screenshots/mobile.jpg" alt="SchoolBrug mobile parent portal" width="300">
+
+De nieuwe browserwizard begeleidt de school bij de eerste beheerder, schoolgegevens, groepen, lerarenrechten en activatiemails. / The new browser wizard guides the school through administrator creation, school details, groups, teacher capabilities and activation emails.

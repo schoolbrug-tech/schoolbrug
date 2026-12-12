@@ -1,53 +1,104 @@
-# SchoolBrug
+# SchoolBrug v0.10
 
 **Nederlands** · [English](README.en.md)
 
-[Broncode](https://github.com/schoolbrug-tech/schoolbrug) · [Installatie / documentation](https://schoolbrug-tech.github.io/schoolbrug/)
+**Open source communicatie tussen school en thuis, op de eigen server van de school.**
 
-Zelfstandig te hosten oudercommunicatie voor scholen, onder AGPL-3.0-only. De school beheert leerlingen, groepen, ouderkoppelingen, medewerkers en gegevens zelf. De communicatiebasis vereist geen externe schooladministratie of betaalprovider.
+[Installatie en uitleg](https://schoolbrug-tech.github.io/schoolbrug/) · [Releases](https://github.com/schoolbrug-tech/schoolbrug/releases) · [Testbevinding melden](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=test_report.md) · [Bijdragen](CONTRIBUTING.md)
 
-## In gewone taal
+SchoolBrug brengt de berichtenbus, schoolagenda en informatie over je kind samen. Leraren delen nieuws en activiteiten. Ouders lezen, reageren, melden hun kind afwezig en boeken een oudergesprek. Dat kan op een laptop, tablet of telefoon.
 
-SchoolBrug is een digitale schoolmap, agenda en berichtenbus bij elkaar. De school zet het op een eigen beheerde computer of server. Leraren delen nieuws en ouders lezen of reageren vanaf hun telefoon, tablet of laptop. Ouders krijgen een eigen account via school; ze hoeven geen software op een server te installeren.
+De school beheert accounts, groepen, ouder-kindkoppelingen en gegevens zelf. Er is geen verplichte externe schooladministratie, betaalprovider of centrale SchoolBrug-cloud. De software is **AGPL-3.0-only**, zonder SchoolBrug-abonnement of softwarelicentiekosten. Hosting, stroom, opslag, e-mail en onderhoud kunnen wel geld of tijd kosten.
 
-De school regelt een ICT-beheerder voor de installatie, updates en back-ups. Er zijn geen SchoolBrug-softwarelicentiekosten; stroom, opslag en beheer kunnen wel tijd of geld kosten. Het project is nog een pilot.
+**Status: v0.10 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
 
-**Kies je uitleg:** [Gewone taal](docs/nl/uitleg.md) · [Technische uitleg](docs/nl/techniek.md) · [Snelstart met ICT](docs/nl/snelstart.md) · [Uitgebreide installatie](docs/nl/installatie.md)
+## Zo ziet het eruit
+
+Het schoolportaal op een computer:
+
+![SchoolBrug schoolportaal met groepen, oudercontact en acties voor leraren](docs/assets/screenshots/desktop.jpg)
+
+Het ouderportaal op een mobiele schermbreedte:
+
+<img src="docs/assets/screenshots/mobile.jpg" alt="Mobiele SchoolBrug-interface met school, klas, kind en navigatie" width="300">
+
+Dit zijn screenshots van de werkende v0.10-webinterface met uitsluitend fictieve gegevens. De mobiele afbeelding is een browserweergave op 390 × 844; het is geen native app en geen bewijs van pushbezorging op een telefoon.
+
+## Wat kun je ermee?
+
+| Voor school en leraren | Voor ouders en verzorgers |
+| --- | --- |
+| Nieuws delen met de hele school, een klas of een ouder | Nieuws lezen en persoonlijk contact met school |
+| Foto's, video's en PDF's delen | Bijlagen bekijken en downloaden |
+| Urgente ontvangstbevestigingen en gerichte herinneringen | Zelf bevestigen dat een belangrijk bericht is ontvangen |
+| Polls/formulieren met sluitmoment, resultaten en CSV-export | Antwoorden invullen en vóór het sluitmoment wijzigen |
+| Agenda, activiteiten en vrijwilligersvragen beheren | Kalender in lijst- of maandweergave en een persoonlijke iCal-link |
+| Beschikbaarheid over meerdere weken voor oudergesprekken | Een beschikbaar tijdvak boeken of annuleren |
+| Absenties bekijken en verwerken | Absentie, doorlopende ziekte en herstel melden |
+| Leerlingen en ouderkoppelingen via Excel/CSV importeren | Alleen toegang tot de gekoppelde kinderen |
+| Leraren koppelen aan groepen en functies afzonderlijk toestaan | Vrijwillige klasouderchat per schooljaar, zonder leraar |
+| Eigen schoollogo, openingstijden en contactgegevens invullen | Schoolinformatie centraal terugvinden |
+
+Ongelezen berichten en nieuwe agenda-items hebben tellers. Gesprekken kunnen worden gearchiveerd of gedempt. Browserpush ondersteunt stiltemodus en een testmelding naar het eigen apparaat. Toegang tot bestanden en leerlingprofielen wordt op school, groep en ouder-kindkoppeling gecontroleerd.
+
+## Nieuw in v0.10: begeleide schoolinrichting
+
+Na het starten van de server laat de ICT-beheerder één keer uitvoeren:
+
+```bash
+docker compose exec web python manage.py begin_setup
+```
+
+Open `https://<eigen-schooladres>/accounts/setup/` en vul de eenmalige sleutel in. Maak de school en beheerder aan met een **e-mailadres en zelfgekozen wachtwoord**. Een willekeurige bezoeker kan de installatie zonder sleutel niet claimen. De sleutel verloopt na 24 uur en wordt na gebruik ongeldig.
+
+Na aanmelden begeleidt **School inrichten** je door:
+
+1. Schoolgegevens, logo en openingstijden.
+2. Schooljaar en groepen.
+3. Leraren, hun groepen en de rechten per functie.
+4. Leerlingen en ouders importeren, met een controlevoorbeeld.
+5. Persoonlijke activatiemails: iedereen kiest zelf een wachtwoord.
+6. Optionele extra e-mailcode bij inloggen, pas ingeschakeld nadat de beheerder een ontvangen controlecode invoert.
+
+Bestaande beheerders gebruiken dezelfde inrichting via Instellingen → **School inrichten en beheren**. Er worden bij een normale installatie geen demoaccounts aangemaakt. Het eerste beheerdersaccount is de vertrouwde technische instantiebeheerder; leraren krijgen die rechten niet.
+
+Verder zijn onder andere verlopen boekingen geblokkeerd, tijdvakken per week gefilterd, schoolbrede berichten voor medewerkers zichtbaar gemaakt, beheerrechten op eigen-schoolformulieren verbeterd en bijlagen herkenbaar gemaakt. Zie [wijzigingen](CHANGELOG.md).
+
+## Installeren: eenvoudig of technisch
+
+| Uitleg | Nederlands | English |
+| --- | --- | --- |
+| Wat is SchoolBrug, in gewone taal? | [Eenvoudige uitleg](docs/nl/uitleg.md) | [Overview](docs/en/overview.md) |
+| Starten met hulp van school-ICT | [Snelstart](docs/nl/snelstart.md) | [Quick start](docs/en/quickstart.md) |
+| Server, domein, SMTP, updates en herstel | [Volledige installatie](docs/nl/installatie.md) | [Full installation](docs/en/installation.md) |
+| Hoe de software is opgebouwd | [Technische uitleg](docs/nl/techniek.md) | [Architecture](docs/en/architecture.md) |
+
+De standaardopstelling gebruikt Docker Compose, PostgreSQL, Django/Gunicorn en Caddy met HTTPS. Gebruik een eigen subdomein, bijvoorbeeld `ouders.school.example`. Een directe installatie onder `/schoolbrug/` op een bestaande website is nog niet ondersteund; een link of doorverwijzing kan wel. GitHub Pages host alleen deze openbare uitleg.
+
+Een ICT-beheerder moet bereikbaarheid van buiten de school, e-mail, updates en herstelbare back-ups regelen. Een pc die slaapt of alleen op school-wifi bereikbaar is, is onvoldoende voor ouders thuis. Configureer echte SMTP voor activatie, wachtwoordherstel en inlogcodes. Gebruik PostgreSQL voor gelijktijdig schoolgebruik; SQLite is voor lokale demonstratie.
+
+## Op de telefoon
+
+SchoolBrug is een **PWA**: een website die je als icoon op het beginscherm kunt zetten. Ouders openen het schooladres met `/installeren/` erachter en krijgen uitleg voor hun toestel. Android kan een installatieknop aanbieden; op iPhone gebeurt toevoegen via Safari → Deel → Zet op beginscherm. De gebruiker bevestigt de installatie zelf.
+
+Er zijn nog geen native iOS-/Android-apps. Push vraagt HTTPS, ingestelde pushsleutels, een draaiende pushworker en toestemming op het toestel. Controleer fysieke ontvangst met **Instellingen → Testmelding sturen**, ook met de PWA gesloten. SchoolBrug zet privéberichten en leerlinggegevens niet in een offline cache.
 
 ## Help mee: school-ICT en ouders gezocht
 
-**Ben je ICT-beheerder op een school, leraar, of ouder met interesse in techniek? Test SchoolBrug en help mee verbeteren en verder ontwikkelen. Ook zonder programmeerervaring kun je bijdragen.**
+**Ben je ICT-beheerder op een school, leraar, ouder met programmeerervaring of iemand die goed ziet waar bediening eenvoudiger kan? Test mee en help SchoolBrug verder ontwikkelen. Ook zonder programmeerervaring kun je bijdragen.**
 
-- **Ouders en leraren:** probeer de mobiele bediening, berichten, agenda en afspraken. Vertel wat onduidelijk is of niet werkt.
-- **ICT-beheerders:** test installatie, veilig bereikbare hosting, updates, back-up/herstel en meldingen.
-- **Ontwikkelaars:** verbeter code, toegankelijkheid, beveiliging en documentatie met kleine, controleerbare pull requests.
-- **Iedereen:** help de uitleg begrijpelijk te maken en vertalingen van documentatie bij te houden.
+- **Ouders en leraren:** test aanmelden, berichten, agenda en afspraken op echte telefoons en laptops. Beschrijf waar je vastloopt.
+- **ICT-beheerders:** probeer een schone installatie, upgrade, SMTP, push en een echte back-up/herstelproef.
+- **Ontwikkelaars:** lever kleine, controleerbare verbeteringen aan functies, beveiliging, toegankelijkheid, tests of uitleg.
+- **Iedereen:** help de Nederlandse en Engelse uitleg begrijpelijk en actueel houden.
 
-[Meld een testbevinding](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=test_report.md) · [Stel een verbetering voor](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=feature_request.md) · [Zo kun je bijdragen](CONTRIBUTING.md)
+[Meld een testbevinding](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=test_report.md) · [Stel een verbetering voor](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=feature_request.md) · [Lees hoe je bijdraagt](CONTRIBUTING.md)
 
-Test eerst met verzonnen gegevens. Zet geen leerlinggegevens, privégesprekken of geheimen in openbare meldingen. Beveiligingsproblemen meld je via de [privéroute](https://github.com/schoolbrug-tech/schoolbrug/security/advisories/new).
+Gebruik verzonnen gegevens. Plaats geen echte leerlinggegevens, privégesprekken, tokens, activatielinks of wachtwoorden in openbare meldingen. Beveiligingsproblemen gaan via de [privéroute](https://github.com/schoolbrug-tech/schoolbrug/security/advisories/new).
 
-## Wat werkt
+## Ontwikkelen en testen
 
-- Schoolbrede en groepsmededelingen, nieuwsbrieven, persoonlijke berichten en groepsgesprekken.
-- Foto-, video- en documentbijlagen; gecontroleerde downloads, fotoweergave en videoafspelen binnen gesprekken.
-- Ongelezentellers, leesstatus voor medewerkers, archiveren, meldingen dempen en reacties pauzeren/gesprekken afsluiten.
-- Absenties door ouders en medewerkers, doorlopende ziekmeldingen, beter melden, privacyvoorkeuren en contactgegevens.
-- Activiteiten, vrijwilligersvragen, gespreksboekingen en annuleringen met capaciteitscontrole.
-- Persoonlijke agenda met activiteiten en eigen gesprekken; intrekbare iCal-link en handmatige ICS-import met controle vooraf.
-- Ouderchat per ingericht schooljaar (uit / alleen ouders, zonder leerkrachten), per-functierechten voor medewerkers, afgeschermde leerlingprofielen en optionele foto.
-- Excel/CSV-import van leerlingen, groepen en ouderkoppelingen, met voorbeeld, controle en expliciete bevestiging.
-- Webpush met dagelijkse stiltemodus; vertalen staat voorlopig uit.
-- Beschikbaarheid over meerdere ISO-weken met automatische gespreksindeling, controle vooraf en overlapbewaking.
-- Gecontroleerde ouderregistratie/kindkoppeling, aanmelden met unieke e-mail of gebruikersnaam en optionele extra e-mailcode.
-- Databasegestuurde inlogbegrenzing, basis-auditregistratie, Content Security Policy en healthcheck.
-- Groepsleerlingen en direct oudercontact; urgente berichten met expliciete bevestiging en gerichte handmatige herinneringen.
-- Polls en formulieren met sluitmoment, eigen antwoorden, resultaten en CSV-export.
-- Nieuwe lichte GUI met roze accenten, groepskleuren, zijbalk en mobiele ondernavigatie.
-
-Dit is een verbeterde pilotversie. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd. Zie `KWALITEIT-EN-TESTSTATUS.md` voor tests en resterende verschillen. De oudere `STAP-*`-documenten zijn historische projectnotities.
-
-## Lokale demonstratie (PowerShell, Python 3.12+)
+Lokale demonstratie met PowerShell en Python 3.12:
 
 ```powershell
 python -m venv .venv
@@ -59,39 +110,17 @@ $env:DJANGO_DEBUG='1'
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
-Open `http://127.0.0.1:8000/`. Alleen in deze fictieve demo: `beheerder / Welkom123` of `ouder1 / Welkom123`. Een herhaalde seed overschrijft bestaande wachtwoorden niet. Gebruik geen echte leerlinggegevens in een demo met deze accounts.
-
-## Installatiehandleidingen / Installation guides
-
-| Taal / language | Eenvoudig / simplified | Uitgebreid / full |
-| --- | --- | --- |
-| Nederlands | [Snelstart](docs/nl/snelstart.md) | [Installatie en beheer](docs/nl/installatie.md) |
-| English | [Quick start](docs/en/quickstart.md) | [Installation and administration](docs/en/installation.md) |
-
-[Documentatiestartpagina](docs/index.md) · [Publiceren op GitHub Pages](docs/github-pages.md)
-
-## Zelfhosting
-
-De standaardopstelling gebruikt een eigen subdomein van de school. Een direct subpad zoals `/schoolbrug/` is nog niet ondersteund; de schoolwebsite kan wel daarnaar linken of doorverwijzen. GitHub Pages is alleen voor de openbare documentatie, niet voor de schoolapp/database.
-
-Volg `INSTALLATIEHANDLEIDING.md`. Productie gebruikt PostgreSQL, Gunicorn, WhiteNoise en Caddy met HTTPS. Er worden geen demoaccounts aangemaakt. Geheime instellingen staan in een eigen `.env`; database en privébijlagen staan in blijvende Docker-volumes. Begin met een beperkte pilot en controleer back-up/herstel en bereikbaarheid van buiten de school.
-
-## Tests
+Demoaccounts zoals `beheerder / Welkom123` zijn uitsluitend voor lokale fictieve tests. Gebruik ze niet op een schoolserver en stel deze ontwikkelserver niet publiek beschikbaar.
 
 ```powershell
-$env:DJANGO_DEBUG='1'
-.\.venv\Scripts\python.exe manage.py test
+.\.venv\Scripts\python.exe manage.py test --settings=config.test_settings
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-De vier gelijktijdigheidstests draaien alleen op PostgreSQL; SQLite is geschikt voor lokale demonstraties. Voor HTTP-testclients met productievariabelen bestaat `config.test_settings`.
+Voor v0.10 zijn lokaal **201 tests geslaagd op PostgreSQL**; op SQLite zijn vier PostgreSQL-specifieke tests overgeslagen. Daarnaast is de eerste-installatieflow via echte HTTP-formulieren getest. Dit bewijst geen fysieke pushontvangst, echte SMTP-aflevering of volledige toegankelijkheid. Zie [teststatus](KWALITEIT-EN-TESTSTATUS.md) en [mobiel testplan](TESTPLAN-MOBIEL.md).
 
-## Open source
+## Wat staat nog open?
 
-De projectcode wordt aangeboden onder AGPL-3.0-only; zie `LICENSE`. Via de voettekst kan de geïnstalleerde broncode worden gedownload, zonder `.env`, databases, uploads of Git-historie. Afhankelijkheden hebben hun eigen licenties. Er zijn geen SchoolBrug-softwarelicentiekosten; elektriciteit, internet, opslag, back-ups, domeinnaam en beheer kunnen wel kosten geven.
+Een compleet toestemmingsregister per gebruiksdoel, volledige schooljaarovergang en archivering, bewaarbeleid/privacyprocessen, sterkere beheer-MFA en onafhankelijke beveiligingsreview. E-mailcodes zijn geen phishingbestendige MFA. Google/Microsoft-login, sms-login, automatische vertaling en native apps zijn nog niet gebouwd. Betalingen vallen buiten de communicatiebasis.
 
-## Zelfstandig en verder testen
-
-SchoolBrug beheert de schoolomgeving zelfstandig. Gegevens en absenties blijven in de eigen installatie. Externe administratieconnectors en betalingen behoren niet tot de communicatiebasis. Microsoft-/Google-login is optioneel toekomstig gemak, geen basisvereiste.
-
-De communicatiebasis is nog niet productiegereed verklaard. Zie `PRODUCTSTATUS.md` voor de concreet ontbrekende functies en `TESTPLAN-MOBIEL.md` voor de lokale, iPhone- en Android-acceptatie. Geslaagde automatische GitHub-tests zijn geen bewijs dat fysieke toestellen al zijn getest. Publiceer nooit schooldata, .env, activatielinks, inlogcodes of privéuploads in de repo.
+Zie [productstatus](PRODUCTSTATUS.md). De projectcode is AGPL-3.0-only; afhankelijkheden behouden hun eigen licenties. Zie [LICENSE](LICENSE), [DEPENDENCIES.md](DEPENDENCIES.md) en [SECURITY.md](SECURITY.md). De broncodedownload in de app bevat geen lokale configuratie, database, uploads of Git-geschiedenis.

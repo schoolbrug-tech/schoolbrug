@@ -4,7 +4,7 @@
 <h1>Oudergesprekken</h1>{% if 'manage_meetings' in portal_actions %}<p><a class="btn" href="{% url 'availability' %}">Beschikbaarheid per week instellen</a></p>{% endif %}
 {% for b in eigen_boekingen %}<div class="card"><strong>Geboekt: {{ b.student.voornaam }} — {{ b.slot }}</strong>
 <form method="post" action="{% url 'gesprek_annuleren' b.id %}">{% csrf_token %}<button class="btn">Annuleren</button></form></div>{% endfor %}
-{% for slot in slotjes %}
+<form method="get" class="card"><label for="week">Week kiezen</label><select name="week" id="week">{% for week in weeks %}<option value="{{ week|date:'Y-m-d' }}" {% if week == selected_week %}selected{% endif %}>Week van {{ week|date:'d-m-Y' }}</option>{% endfor %}</select><button class="btn">Week tonen</button></form>{% for slot in slotjes %}
 <div class="card">
   <h3>{{ slot.groep.naam }} · {{ slot.mentor.get_full_name }} — {{ slot.datum }} {{ slot.start_tijd|time:"H:i" }}–{{ slot.eind_tijd|time:"H:i" }}</h3>
   {% if slot.occupied %}<p>Dit tijdvak is bezet.</p>{% endif %}
@@ -18,6 +18,6 @@
   </p>
 </div>
 {% empty %}
-<div class="card"><p>Nog geen tijdvakken gepland.</p></div>
+<div class="card"><p>Geen toekomstige tijdvakken in deze week.</p></div>
 {% endfor %}
 {% endblock %}

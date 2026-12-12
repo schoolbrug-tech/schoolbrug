@@ -83,6 +83,8 @@ class MediaFile(models.Model):
     kind = models.CharField(max_length=20, choices=KIND_CHOICES, default=FOTO)
     file = models.FileField(upload_to=private_upload, validators=[validate_upload], blank=True)
     message = models.ForeignKey(Message, on_delete=models.CASCADE, null=True, blank=True, related_name='attachments')
+    original_name = models.CharField(max_length=255, blank=True)
+    byte_size = models.PositiveBigIntegerField(default=0)
     storage_key = models.CharField(max_length=500, blank=True)
     mime_type = models.CharField(max_length=100, blank=True)
     created_by = models.ForeignKey(AppUser, on_delete=models.SET_NULL, null=True, blank=True)
@@ -90,10 +92,18 @@ class MediaFile(models.Model):
 
     def save(self,*args,**kwargs):
         from pathlib import Path
+        if self.file and not self.file._committed:
+            name = Path(self.file.name.replace('\\', '/')).name
+            self.original_name = ''.join(c for c in name if c.isprintable())[:255]
         if self.file and not self.file._committed and Path(self.file.name).suffix.lower() in ('.jpg','.jpeg','.png'):
             from students.photos import prepare_photo
             self.file=prepare_photo(self.file)
             self.kind=self.FOTO
+            self.original_name=Path(self.original_name).stem + '.jpg'
+        if self.file and not self.file._committed:
+            types = {'.pdf':'application/pdf','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.mp4':'video/mp4','.webm':'video/webm'}
+            self.mime_type=types.get(Path(self.file.name).suffix.lower(),'application/octet-stream')
+            self.byte_size=self.file.size
         super().save(*args,**kwargs)
 
     def __str__(self):

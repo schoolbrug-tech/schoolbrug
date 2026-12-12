@@ -42,9 +42,9 @@ class ComposeForm(forms.Form):
     group = forms.ModelChoiceField(queryset=None, required=False, label='Groep (leeg = hele school)')
     student = forms.ModelChoiceField(queryset=Student.objects.none(),required=False,label='Leerling bij persoonlijk bericht',help_text='Selecteer een leerling om diens gekoppelde verzorgers te bereiken. Kies eventueel één persoonlijke ontvanger om alleen die verzorger te benaderen.')
     recipient = forms.ModelChoiceField(queryset=None, required=False, label='Persoonlijke ontvanger')
-    recipients = forms.ModelMultipleChoiceField(queryset=None, required=False, label='Deelnemers aan groepsgesprek', help_text='Kies meerdere deelnemers met Ctrl of Command. Bij een geselecteerde groep nemen alle ouders uit die groep deel.')
+    recipients = forms.ModelMultipleChoiceField(queryset=None, required=False, label='Deelnemers aan groepsgesprek', widget=forms.CheckboxSelectMultiple, help_text='Alleen voor een groepsgesprek: vink deelnemers aan. Bij een geselecteerde groep nemen alle ouders uit die groep deel. Mededelingen gaan automatisch naar de ouders van de gekozen groep.')
     body = forms.CharField(max_length=20000, widget=forms.Textarea(attrs={'rows':6}), label='Bericht')
-    file = MultiFileField(required=False, validators=[validate_upload], label='Foto, video of document')
+    file = MultiFileField(required=False, validators=[validate_upload], label='Bijlagen (PDF, JPEG, PNG, MP4 of WebM)')
     media_checked = forms.BooleanField(required=False,label='Bij foto/video: ik heb doelgroep en beeldafspraken gecontroleerd, of er staan geen personen in beeld.')
     def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)

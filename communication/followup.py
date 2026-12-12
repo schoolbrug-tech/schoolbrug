@@ -12,13 +12,27 @@ from .models import MessageThread,MessageRecipient,MessageReminder,PendingPush
 def require_manager(user,thread):
     if not is_staff(user):raise PermissionDenied
     require_action(user,'communicate_personal' if thread.kind=='bericht' else 'communicate_groups')
-    if not user_threads(user).filter(pk=thread.pk).exists():raise PermissionDenied
+    admin_form = (user.role == 'beheerder' or user.is_superuser) and user.school_id == thread.school_id and hasattr(thread, 'school_form')
+    if not admin_form and not user_threads(user).filter(pk=thread.pk).exists():raise PermissionDenied
+
+
+def user_threads_for_members(thread):
+    from accounts.models import AppUser
+    from students.models import StudentGuardian
+    links = StudentGuardian.objects.filter(student__actief=True, student__school=thread.school,
+        student__groep__school=thread.school, guardian__school=thread.school)
+    if thread.student_id:
+        links = links.filter(student_id=thread.student_id)
+    if thread.groep_id:
+        links = links.filter(student__groep_id=thread.groep_id)
+    return AppUser.objects.filter(pk__in=links.values('guardian_id')).values('pk')
 
 
 def eligible_members(thread):
     members=thread.ontvangers.filter(user__school=thread.school,user__role__in=['ouder','verzorger'],
         user__is_active=True,user__actief=True).exclude(user=thread.created_by).select_related('user__school')
-    return [member for member in members if user_threads(member.user).filter(pk=thread.pk).exists()]
+    eligible_ids = user_threads_for_members(thread)
+    return list(members.filter(user_id__in=eligible_ids))
 
 
 def pending(member,purpose):

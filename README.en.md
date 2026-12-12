@@ -1,69 +1,126 @@
-# SchoolBrug
+# SchoolBrug v0.10
 
-[ Nederlands ](README.md) · **English**
+[Nederlands](README.md) · **English**
 
-[Source code](https://github.com/schoolbrug-tech/schoolbrug) · [Documentation](https://schoolbrug-tech.github.io/schoolbrug/)
+**Open source communication between school and home, hosted on the school's own server.**
 
-Open source school-parent communication that schools can host themselves, licensed under AGPL-3.0-only. Schools manage their own pupils, classes, guardian relationships, staff and data. The communication platform does not require an external school-administration service or payment provider.
+[Documentation](https://schoolbrug-tech.github.io/schoolbrug/) · [Releases](https://github.com/schoolbrug-tech/schoolbrug/releases) · [Report a test finding](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=test_report.md) · [Contribute](CONTRIBUTING.en.md)
 
-## In plain language
+SchoolBrug brings school messages, the calendar and information about your child together. Teachers share news and activities. Parents read, respond, report absences and book parent-teacher meetings from a laptop, tablet or phone.
 
-SchoolBrug combines a digital school folder, calendar and message box. The school runs it on a computer or server it manages. Teachers share news; parents read and reply on phones, tablets or laptops. The school provides each parent with an account. Parents do not install server software.
+The school manages accounts, groups, guardian-child links and data. There is no mandatory external school administration system, payment provider or central SchoolBrug cloud. The software is **AGPL-3.0-only**, with no SchoolBrug subscription or software licence fees. Hosting, electricity, storage, email and maintenance can still cost time or money.
 
-An IT administrator handles setup, updates and backups. There are no SchoolBrug software licence fees; electricity, storage and administration can still cost time or money. The project is still a pilot. The application interface is currently Dutch; this English documentation does not change the app language.
+**Status: v0.10 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
 
-**Choose your explanation:** [Plain language](docs/en/overview.md) · [Technical explanation](docs/en/architecture.md) · [Quick start with IT](docs/en/quickstart.md) · [Full installation](docs/en/installation.md)
+## See the interface
 
-## Help us: school IT staff and parents wanted
+The school portal on a computer:
 
-**Are you a school IT administrator, teacher, parent interested in technology, or developer? Please test SchoolBrug and help improve and develop it. You can contribute without writing code.**
+![SchoolBrug desktop portal showing groups, parent contact and teacher actions](docs/assets/screenshots/desktop.jpg)
 
-- **Parents and teachers:** try mobile navigation, messages, the calendar and appointments. Explain what is unclear or broken.
-- **IT administrators:** test installation, secure reachability, upgrades, backup/recovery and notifications.
-- **Developers:** improve code, accessibility, security and documentation through small, reviewable pull requests.
-- **Everyone:** improve clear instructions and documentation translations.
+The parent portal at a mobile screen width:
 
-[Report a test finding](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=test_report.md) · [Suggest an improvement](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=feature_request.md) · [How to contribute](CONTRIBUTING.en.md)
+<img src="docs/assets/screenshots/mobile.jpg" alt="Mobile SchoolBrug interface showing school, group, child and navigation" width="300">
 
-Start with fictional data. Do not put pupil details, private conversations or secrets in public reports. Report security problems through the [private route](https://github.com/schoolbrug-tech/schoolbrug/security/advisories/new).
+These are screenshots of the working v0.10 web interface using fictional data only. The mobile image uses a 390 × 844 browser viewport. It is not a native app screenshot and does not demonstrate notification delivery to a phone. The application interface is currently Dutch.
 
-## Available features
+## What can it do?
 
-- School-wide and class announcements, newsletters, personal messages and group conversations.
-- Photos, videos and document attachments with authorised downloads.
-- Unread indicators, read state, muting, archiving, pausing replies and closing conversations.
-- Absence reports, ongoing illness and recovery reports.
-- Activities, volunteer requests and appointment booking with capacity checks.
-- Calendar list/month views, personal revocable iCal feed and manual ICS import.
-- Parent-only class chats per configured school year, staff capability settings and private pupil profiles.
-- Excel/CSV pupil and guardian imports with a preview.
-- Optional browser push with quiet hours, parent activation and optional additional email login codes.
-- Urgent acknowledgements, targeted manual reminders, polls and forms.
-- School logo, opening hours, contact details and installation help for mobile devices.
+| For schools and teachers | For parents and guardians |
+| --- | --- |
+| Publish school-wide, group or individual messages | Read school news and contact staff privately |
+| Share photos, videos and PDFs | View and download authorised attachments |
+| Request urgent acknowledgements and send targeted reminders | Explicitly acknowledge important messages |
+| Publish polls/forms with deadlines, results and CSV export | Submit answers and edit them before the deadline |
+| Manage events and volunteer requests | Use list/month calendar views and a private iCal feed |
+| Offer meeting availability across multiple weeks | Book or cancel an available appointment |
+| Review and process absences | Report absence, ongoing illness and recovery |
+| Import pupils and guardian links using Excel/CSV | Access only linked children |
+| Assign teachers to groups and select individual capabilities | Join optional annual parent-only class chats |
+| Configure the school's logo, hours and contact details | Find school information in one place |
 
-Translation and native mobile apps are not currently available. Payments are outside the communication scope. The software has not been independently security-reviewed or approved for broad production use.
+Unread messages and new calendar items have counters. Conversations can be archived or muted. Browser push includes quiet hours and a test notification to the current device. File and pupil access is checked against school, group and guardian-child links.
 
-## Installation guides
+## New in v0.10: guided school setup
 
-| Language | Simplified | Full |
+After starting the server, the IT administrator runs once:
+
+```bash
+docker compose exec web python manage.py begin_setup
+```
+
+Open `https://<your-school-host>/accounts/setup/` and enter the one-time key. Create the school and first administrator using an **email address and a password of your choice**. An arbitrary visitor cannot claim the installation without the server-issued key. The key expires after 24 hours and is consumed on use.
+
+After signing in, **School inrichten** guides the administrator through:
+
+1. School information, logo and opening hours.
+2. School year and groups.
+3. Teachers, their groups and capabilities.
+4. Pupil/parent imports with a preview before applying changes.
+5. Private activation emails: everyone sets their own password.
+6. Optional additional email login codes, enabled only after the administrator enters a received verification code.
+
+Existing administrators can use the same dashboard through Settings → **School inrichten en beheren**. A normal installation creates no demonstration accounts. The first administrator is the trusted technical instance administrator; teachers do not receive those privileges.
+
+Other changes include rejecting expired bookings, filtering appointment slots by week, delivering school-wide announcements to staff, giving school administrators access to their own school's forms, and recognisable attachment names. See the [changelog](CHANGELOG.md).
+
+## Installation: simple or technical
+
+| Guide | Nederlands | English |
 | --- | --- | --- |
-| Nederlands | [Snelstart](docs/nl/snelstart.md) | [Installatie en beheer](docs/nl/installatie.md) |
-| English | [Quick start](docs/en/quickstart.md) | [Installation and administration](docs/en/installation.md) |
+| What SchoolBrug does, in plain language | [Eenvoudige uitleg](docs/nl/uitleg.md) | [Overview](docs/en/overview.md) |
+| Getting started with school IT | [Snelstart](docs/nl/snelstart.md) | [Quick start](docs/en/quickstart.md) |
+| Server, domain, SMTP, updates and recovery | [Volledige installatie](docs/nl/installatie.md) | [Full installation](docs/en/installation.md) |
+| How the software works | [Technische uitleg](docs/nl/techniek.md) | [Architecture](docs/en/architecture.md) |
 
-Production uses PostgreSQL, Gunicorn, WhiteNoise and Caddy with HTTPS. Use a dedicated subdomain; direct subpath deployment is not supported yet. GitHub Pages hosts public documentation only, not the school application or data.
+The standard deployment uses Docker Compose, PostgreSQL, Django/Gunicorn and Caddy with HTTPS. Use a dedicated subdomain such as `parents.school.example`. Direct deployment under `/schoolbrug/` on an existing website is not yet supported; linking or redirecting to the subdomain is possible. GitHub Pages hosts public documentation only.
 
-A normal installation creates no demonstration accounts. Keep secrets in a private `.env`; database and uploads persist in Docker volumes. Begin with a limited pilot and test recovery and access from outside school.
+An IT administrator must arrange external reachability, email delivery, updates and recoverable backups. A sleeping PC or a server reachable only on school Wi-Fi is not enough for parents at home. Configure real SMTP for activation, password recovery and login codes. PostgreSQL is the production database; SQLite is for local demonstrations.
 
-## Local demonstration
+## On a phone
 
-The Dutch [README](README.md) contains PowerShell demonstration commands. Use Python 3.12 and the pinned dependencies. `beheerder / Welkom123` and similar demonstration credentials are for fictional local tests only. Never use them for real school accounts.
+SchoolBrug is a **PWA**: a website that can be added to the home screen. Parents open their school's address followed by `/installeren/` for device-specific instructions. Android may offer an installation button; on iPhone, use Safari → Share → Add to Home Screen. Users still confirm installation themselves.
 
-## Tests
+Native iOS/Android apps are not available. Push requires HTTPS, configured push keys, a running worker and device permission. Check physical receipt using **Settings → Testmelding sturen**, including with the PWA closed. Private messages and pupil information are not stored in an offline cache.
 
-Run `python manage.py test` and `python manage.py makemigrations --check --dry-run` with `DJANGO_DEBUG=1`. GitHub Actions checks SQLite and PostgreSQL. Four concurrency tests require PostgreSQL and are skipped on SQLite. Successful automated checks do not prove physical device acceptance, email delivery or deployment readiness.
+## Help build it: school IT staff and parents wanted
 
-## Open source and project status
+**Are you a school IT administrator, teacher, parent with coding experience, or someone who can spot confusing controls? Help test and improve SchoolBrug. You can contribute without writing code.**
 
-The project code is AGPL-3.0-only; see [LICENSE](LICENSE). Dependencies retain their own licences. The application's source download excludes local configuration, databases, uploads and Git history.
+- **Parents and teachers:** try login, messages, the calendar and appointments on real phones and laptops. Explain where you get stuck.
+- **IT administrators:** test a clean installation, upgrades, SMTP, push and a real backup/restore exercise.
+- **Developers:** submit small, reviewable improvements to features, security, accessibility, tests or documentation.
+- **Everyone:** help keep the Dutch and English documentation clear and current.
 
-Further work includes detailed consent records, full school-year rollover, retention, stronger administrator MFA and independent security review. See the [product status](PRODUCTSTATUS.md) and [mobile test plan](TESTPLAN-MOBIEL.md), currently in Dutch. Keep public contributions free of real school data and credentials.
+[Report a test finding](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=test_report.md) · [Suggest an improvement](https://github.com/schoolbrug-tech/schoolbrug/issues/new?template=feature_request.md) · [Contribution guide](CONTRIBUTING.en.md)
+
+Use fictional data. Never put real pupil data, private conversations, tokens, activation links or passwords in public reports. Report security issues through the [private route](https://github.com/schoolbrug-tech/schoolbrug/security/advisories/new).
+
+## Development and tests
+
+Local demonstration using PowerShell and Python 3.12:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+$env:DJANGO_DEBUG='1'
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py seed_fase2
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+Demonstration credentials such as `beheerder / Welkom123` are for fictional local tests only. Never use them on a school server or expose this development server publicly.
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test --settings=config.test_settings
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+```
+
+For v0.10, **201 tests passed locally on PostgreSQL**. SQLite skips four PostgreSQL-specific tests. Initial setup was also exercised through real HTTP forms. These checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [test status](KWALITEIT-EN-TESTSTATUS.md) and [mobile test plan](TESTPLAN-MOBIEL.md), currently in Dutch.
+
+## What remains?
+
+Complete per-purpose consent records, school-year rollover and archiving, retention/privacy processes, stronger administrator MFA and independent security review. Email codes are not phishing-resistant MFA. Google/Microsoft sign-in, SMS login, automatic translation and native apps are not implemented. Payments are outside the communication scope.
+
+See the [product status](PRODUCTSTATUS.md). Project code is AGPL-3.0-only; dependencies retain their own licences. See [LICENSE](LICENSE), [DEPENDENCIES.md](DEPENDENCIES.md) and [SECURITY.md](SECURITY.md). The in-app source download excludes local configuration, databases, uploads and Git history.
