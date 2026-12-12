@@ -1,5 +1,19 @@
 # Wijzigingen / Changelog
 
+## v0.15 — 2026-12-12
+
+- Installer/updater kiest de nieuwste gepubliceerde genummerde release (inclusief pilots), slaat actuele gezonde installaties over en bewaart configuratie en schoolgegevens. / Installer/updater selects the latest published numbered release (including pilots), skips healthy current deployments and retains configuration and school data.
+- Back-up vóór codewijzigingen en migraties, alleen veilige Git-fast-forwards, geen reset/downgrade of overschrijven van eigen code; status pas na gezonde start. / Backup before code/migration changes, fast-forward Git updates only, no resets/downgrades or overwriting local edits; deployment state is saved after healthy startup.
+- Ontbrekende hulpmiddelen optioneel via pakketbeheer; bestaande geschikte hulpmiddelen blijven behouden. / Optional missing-tool installation through native package managers; suitable existing tools are retained.
+- Volledige v0.10→v0.15-proef met fictieve leerling, ouderkoppeling en privé-PDF; back-up hersteld; tweede run slaat installatie over. / Full v0.10→v0.15 exercise preserving a fictional pupil, guardian link and private PDF; backup restored; a second run skips deployment.
+
+
+- Kinddossier per leerling met resultaten, documenten en foto's; gecontroleerde invoer per klas. / Per-child records with results, documents/photos and reviewed class entry.
+- Nieuwe expliciete lerarenrechten; actuele controle op kind-/groep-/schooltoegang bij iedere download. / Separate opt-in teacher capabilities and current child/group/school checks on every download.
+- Resultaten corrigeren, onderdelen intrekken/herstellen; PDF/JPEG/PNG tot 10 MB. / Correct results and withdraw/restore visibility; PDF/JPEG/PNG up to 10 MB.
+- Platformonafhankelijke Python-installatiehulp voor Git + Docker Compose, zonder bestaande configuratie te overschrijven. / Cross-platform Python helper for Git + Docker Compose that preserves existing configuration.
+- Installatielink alleen bij lege, vrijgegeven installatie; tussenruimte en beheerknoppen verbeterd. / Setup link only on an empty authorised installation; improved dashboard spacing and buttons.
+
 ## v0.10 — 2026-12-12
 
 ### Nederlands

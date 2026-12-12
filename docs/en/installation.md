@@ -10,6 +10,10 @@ lang: en
 
 For the IT administrator. Checked against the source code on **12 December 2026**. This guide describes the standard `docker-compose.yml`, not the customised local PWA test using ports 8080/8443 and a temporary certificate authority. It does not certify or demonstrate a fresh installation at a real school. The application interface is currently Dutch; Dutch interface labels are retained below.
 
+## Short route in v0.15
+
+With Git and Python 3.10+ available, clone the repository and run `python3 install.py --install-tools` (`py install.py --install-tools` on Windows). Run `python3 install.py` again in the same directory for updates. Current healthy installations are skipped; changes are backed up first. See [Git installation and updates](git-installation.md) for behaviour, options and OS requirements. The manual route below remains available. For an extracted release ZIP, deliberately use `python3 install.py --local`.
+
 ## 1. Components
 
 | Component | Purpose | Publicly reachable? |
@@ -297,3 +301,5 @@ Check health, sign-in, media and notifications. Startup applies migrations autom
 - Settings → Testmelding sturen sends a generic self-test only to the current registered device. Provider acceptance does not prove receipt: inspect the physical phone, also with the PWA closed.
 - Activation and login emails require real SMTP delivery. The local PWA test uses console email and does not prove mailbox delivery. Do not enable mandatory email codes there without configuring working SMTP first.
 - Per-purpose consent, full school-year rollover, strong administrator MFA, privacy processes and independent security review remain release criteria.
+
+See also [Child records and results](child-record.md).

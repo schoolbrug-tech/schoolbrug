@@ -49,7 +49,7 @@ SchoolBrug is a **pilot**, not an independently approved production system. Ther
 
 [Deze documentatie publiceren op GitHub Pages / Publishing this documentation](github-pages.md)
 
-## v0.10 bekijken / See v0.10
+## v0.15 bekijken / See v0.15
 
 Schoolportaal / School portal — fictieve gegevens / fictional data:
 
@@ -60,3 +60,8 @@ Mobiele browserweergave / Mobile browser viewport (390 × 844):
 <img src="assets/screenshots/mobile.jpg" alt="SchoolBrug mobile parent portal" width="300">
 
 De nieuwe browserwizard begeleidt de school bij de eerste beheerder, schoolgegevens, groepen, lerarenrechten en activatiemails. / The new browser wizard guides the school through administrator creation, school details, groups, teacher capabilities and activation emails.
+
+## Nieuw in v0.15 / New in v0.15
+
+- [Kinddossier](nl/kinddossier.md) / [Child records](en/child-record.md)
+- [Installeren met Git](nl/git-installatie.md) / [Install with Git](en/git-installation.md)

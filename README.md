@@ -1,4 +1,4 @@
-# SchoolBrug v0.10
+# SchoolBrug v0.15
 
 **Nederlands** · [English](README.en.md)
 
@@ -10,7 +10,29 @@ SchoolBrug brengt de berichtenbus, schoolagenda en informatie over je kind samen
 
 De school beheert accounts, groepen, ouder-kindkoppelingen en gegevens zelf. Er is geen verplichte externe schooladministratie, betaalprovider of centrale SchoolBrug-cloud. De software is **AGPL-3.0-only**, zonder SchoolBrug-abonnement of softwarelicentiekosten. Hosting, stroom, opslag, e-mail en onderhoud kunnen wel geld of tijd kosten.
 
-**Status: v0.10 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
+**Status: v0.15 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
+
+## Installeren en bijwerken
+
+Met Git en Python 3.10+ beschikbaar:
+
+```bash
+git clone https://github.com/schoolbrug-tech/schoolbrug.git
+cd schoolbrug
+python3 install.py --install-tools
+```
+
+Op Windows: gebruik `py install.py --install-tools`. De hulp kan ontbrekende Git/Docker-hulpmiddelen via WinGet, Homebrew of ondersteunde Debian/Ubuntu-pakketten installeren. Bestaande geschikte hulpmiddelen worden niet opnieuw geïnstalleerd. Pakketbeheer, beheerdersrechten, Docker Desktop/virtualisatie en eventuele OS-bevestigingen moeten beschikbaar zijn; het script installeert Python niet.
+
+Voor een bestaande Git-installatie voer je in dezelfde map opnieuw `python3 install.py` uit. De hulp kiest de nieuwste gepubliceerde genummerde SchoolBrug-release, **inclusief pilotreleases**, maakt vóór een wijziging een back-up en voert code-update en migraties uit. Een al actuele, gezonde installatie wordt overgeslagen. Eigen codewijzigingen en een onveilige downgrade worden niet overschreven. `.env`, accounts, database en privébestanden blijven behouden. De standaard back-upmap staat naast de broncodemap; bewaar ook een kopie buiten de server.
+
+Alleen controleren: `python3 install.py --check`. Een gecontroleerd ZIP-bestand of lokale ontwikkelversie starten: `python3 install.py --local`. Containerimages binnen de ingestelde versies bewust vernieuwen: `python3 install.py --refresh-images`. De app gebruikt vastgelegde afhankelijkheden; het script werkt niet het hele besturingssysteem bij.
+
+DNS, domein/HTTPS, SMTP, push en externe back-ups blijven afzonderlijk in te richten. Zie [snelle Git-installatie en updates](docs/nl/git-installatie.md) en de [volledige handleiding](docs/nl/installatie.md).
+
+## Resultaten en kinddossiers
+
+Een eigen dossier per kind bevat resultaten (cijfers of beschrijvingen), documenten en foto's. Leraren kunnen één resultaat toevoegen of na een controlevoorbeeld de resultaten van een klas invoeren. Ouders zien uitsluitend hun gekoppelde kind. De nieuwe dossierrechten staan standaard uit voor leraren; de beheerder schakelt ze per medewerker en eigen groepen in. Uploads: PDF/JPEG/PNG, maximaal 10 MB per bestand. Zie [Kinddossier](docs/nl/kinddossier.md).
 
 ## Zo ziet het eruit
 
@@ -18,11 +40,11 @@ Het schoolportaal op een computer:
 
 ![SchoolBrug schoolportaal met groepen, oudercontact en acties voor leraren](docs/assets/screenshots/desktop.jpg)
 
-Het ouderportaal op een mobiele schermbreedte:
+Het kinddossier voor ouders op een mobiele schermbreedte:
 
 <img src="docs/assets/screenshots/mobile.jpg" alt="Mobiele SchoolBrug-interface met school, klas, kind en navigatie" width="300">
 
-Dit zijn screenshots van de werkende v0.10-webinterface met uitsluitend fictieve gegevens. De mobiele afbeelding is een browserweergave op 390 × 844; het is geen native app en geen bewijs van pushbezorging op een telefoon.
+Dit zijn screenshots van de werkende v0.15-webinterface met uitsluitend fictieve gegevens. De mobiele afbeelding is een browserweergave op 390 × 844; het is geen native app en geen bewijs van pushbezorging op een telefoon.
 
 ## Wat kun je ermee?
 
@@ -41,9 +63,9 @@ Dit zijn screenshots van de werkende v0.10-webinterface met uitsluitend fictieve
 
 Ongelezen berichten en nieuwe agenda-items hebben tellers. Gesprekken kunnen worden gearchiveerd of gedempt. Browserpush ondersteunt stiltemodus en een testmelding naar het eigen apparaat. Toegang tot bestanden en leerlingprofielen wordt op school, groep en ouder-kindkoppeling gecontroleerd.
 
-## Nieuw in v0.10: begeleide schoolinrichting
+## School inrichten na installatie
 
-Na het starten van de server laat de ICT-beheerder één keer uitvoeren:
+De installatiehulp toont de eenmalige sleutel. Bij een handmatige installatie laat de ICT-beheerder na het starten van de server één keer uitvoeren:
 
 ```bash
 docker compose exec web python manage.py begin_setup
@@ -117,7 +139,7 @@ Demoaccounts zoals `beheerder / Welkom123` zijn uitsluitend voor lokale fictieve
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-Voor v0.10 zijn lokaal **201 tests geslaagd op PostgreSQL**; op SQLite zijn vier PostgreSQL-specifieke tests overgeslagen. Daarnaast is de eerste-installatieflow via echte HTTP-formulieren getest. Dit bewijst geen fysieke pushontvangst, echte SMTP-aflevering of volledige toegankelijkheid. Zie [teststatus](KWALITEIT-EN-TESTSTATUS.md) en [mobiel testplan](TESTPLAN-MOBIEL.md).
+Voor v0.15 zijn lokaal **237 tests geslaagd op PostgreSQL**; op SQLite zijn vier PostgreSQL-specifieke tests overgeslagen. Daarnaast is de eerste-installatieflow via echte HTTP-formulieren getest. Dit bewijst geen fysieke pushontvangst, echte SMTP-aflevering of volledige toegankelijkheid. Zie [teststatus](KWALITEIT-EN-TESTSTATUS.md) en [mobiel testplan](TESTPLAN-MOBIEL.md).
 
 ## Wat staat nog open?
 

@@ -86,3 +86,9 @@ python3 deploy/backup.py /protected/external/backups
 Replace the path with an existing protected backup location. SchoolBrug is briefly unavailable during backup. Keep `.env` and the matching source version safe and separate. Practise recovery before inviting real parents.
 
 **Ready for a limited pilot does not mean ready for a broad rollout.** Review the remaining security, privacy and administration work with the school. See the [full guide](installation.md).
+
+## Installatiehulp / Installer
+
+[Guided Git installation](git-installation.md): after installing Git, Python and Docker, run `python3 install.py --install-tools` (`py install.py --install-tools` on Windows).
+
+For updates in the same Git directory, run `python3 install.py`. It selects the latest published numbered release (including pilots), skips healthy current deployments and backs up before changes. Use `--local` for a ZIP. See the Git guide for details.

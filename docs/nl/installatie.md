@@ -10,6 +10,10 @@ lang: nl
 
 Voor de ICT-beheerder. Gecontroleerd tegen de broncode op **12 december 2026**. Dit document beschrijft de standaard `docker-compose.yml`, niet de aangepaste lokale PWA-test met poorten 8080/8443 en een tijdelijke certificaatautoriteit. Een nieuwe installatie bij een echte school is hiermee nog niet uitgevoerd of goedgekeurd.
 
+## Korte route in v0.15
+
+Met Git en Python 3.10+ beschikbaar: clone de repository en voer `python3 install.py --install-tools` uit (Windows: `py install.py --install-tools`). Voer voor latere updates `python3 install.py` opnieuw uit in dezelfde map. Actuele gezonde installaties worden overgeslagen; een wijziging krijgt eerst een back-up. Zie [Git-installatie en updates](git-installatie.md) voor de werking, opties en OS-voorwaarden. De onderstaande handmatige route blijft beschikbaar. Voor een uitgepakte release-ZIP gebruik je bewust `python3 install.py --local`.
+
 ## 1. Wat je installeert
 
 | Onderdeel | Taak | Publiek bereikbaar? |
@@ -66,7 +70,7 @@ git clone https://github.com/schoolbrug-tech/schoolbrug.git
 cd schoolbrug
 ```
 
-Gebruik een beoordeelde versie en open de map met `manage.py`, `Dockerfile` en `docker-compose.yml`. De huidige publicatie is een pilot, nog geen stabiele genummerde release.
+Gebruik een beoordeelde versie en open de map met `manage.py`, `Dockerfile` en `docker-compose.yml`. v0.15 is een genummerde pilotrelease; nog geen goedkeuring voor brede productie-uitrol.
 
 Deze commando’s gebruiken Linux/Bash en worden vanuit die projectmap uitgevoerd:
 
@@ -297,3 +301,5 @@ Controleer healthcheck, aanmelden, media en meldingen. Migraties draaien automat
 - Instellingen → Meldingen op dit apparaat → Testmelding sturen test uitsluitend het huidige, aangemelde apparaat. De melding bevat geen leerlinggegevens. Een geaccepteerde pushaanvraag bewijst geen ontvangst: controleer het fysieke toestel, ook wanneer de PWA gesloten is.
 - Activatiemails en inlogcodes vereisen echte SMTP-bezorging. De lokale PWA-test gebruikt consolemail; die bewijst geen ontvangst in een mailbox. Schakel daar geen verplichte e-mailcodes in zonder eerst werkende SMTP in te richten.
 - Stel bewaarbeleid en privacyprocessen afzonderlijk vast. Per-doeltoestemmingen, volledige jaarovergang, sterke beheer-MFA en onafhankelijke beveiligingsreview blijven open releasecriteria.
+
+Zie ook [Kinddossier en resultaten](kinddossier.md).

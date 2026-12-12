@@ -28,6 +28,23 @@ class FirstInstallationTests(TestCase):
         self.assertContains(self.client.get(reverse('first_setup')), 'begin_setup', status_code=403)
         self.assertFalse(AppUser.objects.exists())
 
+    def test_login_setup_link_requires_live_server_authorization_and_empty_installation(self):
+        login = reverse('login')
+        label = 'Nieuwe schoolinstallatie inrichten'
+        self.assertNotContains(self.client.get(login), label)
+        self.prepare()
+        self.assertContains(self.client.get(login), label)
+        InstallationSetup.objects.update(expires_at=timezone.now()-timedelta(seconds=1))
+        self.assertNotContains(self.client.get(login), label)
+        self.prepare()
+        School.objects.create(naam='Ingericht')
+        self.assertNotContains(self.client.get(login), label)
+
+    def test_login_setup_link_hidden_after_first_admin_created(self):
+        token = self.prepare()
+        self.client.post(reverse('first_setup'), self.data(token))
+        self.assertNotContains(self.client.get(reverse('login')), 'Nieuwe schoolinstallatie inrichten')
+
     def test_key_is_hashed_rotates_and_expires(self):
         first = self.prepare()
         self.assertEqual(InstallationSetup.objects.get().token_digest, key_digest(first))

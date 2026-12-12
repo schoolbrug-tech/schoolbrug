@@ -13,9 +13,13 @@ PORTAL_ACTIONS = {
     'manage_pupils': 'Leerlingprofielfoto’s wijzigen (vereist ook profielinzage)',
     'view_pupils': 'Leerlingprofielen en contactinformatie bekijken',
     'share_documents': 'Vertrouwelijke documenten delen',
+    'view_dossiers': 'Kinddossiers en resultaten bekijken (eigen groepen)',
+    'manage_results': 'Resultaten in kinddossiers toevoegen en wijzigen (eigen groepen)',
+    'manage_dossier_files': 'Documenten en foto’s in kinddossiers toevoegen (eigen groepen)',
 }
 
-def default_portal_permissions(): return [action for action in PORTAL_ACTIONS if action not in ('view_medical','manage_pupils')]
+def default_portal_permissions(): return [action for action in PORTAL_ACTIONS if action not in (
+    'view_medical','manage_pupils','view_dossiers','manage_results','manage_dossier_files')]
 
 def allowed_actions(user):
     if not user.is_authenticated: return set()

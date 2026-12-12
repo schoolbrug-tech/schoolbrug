@@ -1,4 +1,4 @@
-# SchoolBrug v0.10
+# SchoolBrug v0.15
 
 [Nederlands](README.md) · **English**
 
@@ -10,7 +10,29 @@ SchoolBrug brings school messages, the calendar and information about your child
 
 The school manages accounts, groups, guardian-child links and data. There is no mandatory external school administration system, payment provider or central SchoolBrug cloud. The software is **AGPL-3.0-only**, with no SchoolBrug subscription or software licence fees. Hosting, electricity, storage, email and maintenance can still cost time or money.
 
-**Status: v0.10 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
+**Status: v0.15 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
+
+## Install and update
+
+With Git and Python 3.10+ available:
+
+```bash
+git clone https://github.com/schoolbrug-tech/schoolbrug.git
+cd schoolbrug
+python3 install.py --install-tools
+```
+
+On Windows, use `py install.py --install-tools`. The helper can install missing Git/Docker tools through WinGet, Homebrew or supported Debian/Ubuntu packages. Suitable existing tools are not reinstalled. Package management, administrator access, Docker Desktop/virtualisation and any OS confirmations must be available; Python itself is not installed by the script.
+
+For an existing Git installation, run `python3 install.py` again in the same directory. It selects the latest published numbered SchoolBrug release, **including pilot releases**, backs up before changes, and applies the source update and migrations. An already current, healthy installation is skipped. Local source edits and unsafe downgrades are not overwritten. `.env`, accounts, the database and private files are preserved. The default backup directory is next to the checkout; also keep a copy off the server.
+
+Prerequisites only: `python3 install.py --check`. Deploy a reviewed ZIP or local development checkout: `python3 install.py --local`. Deliberately refresh images within their configured versions: `python3 install.py --refresh-images`. Application dependencies remain pinned; the helper does not update the whole operating system.
+
+DNS, hostname/HTTPS, SMTP, push and off-server backups still need configuration. See [Git installation and updates](docs/en/git-installation.md) and the [full guide](docs/en/installation.md).
+
+## Results and child records
+
+Each child's record has results (grades or descriptions), documents and photos. Teachers can add individual results or review and publish class entries. Parents see only their linked child. The new teacher capabilities are off by default; administrators enable them per staff member within assigned groups. Uploads: PDF/JPEG/PNG up to 10 MB per file. See [child records](docs/en/child-record.md).
 
 ## See the interface
 
@@ -18,11 +40,11 @@ The school portal on a computer:
 
 ![SchoolBrug desktop portal showing groups, parent contact and teacher actions](docs/assets/screenshots/desktop.jpg)
 
-The parent portal at a mobile screen width:
+The child record for parents at a mobile screen width:
 
 <img src="docs/assets/screenshots/mobile.jpg" alt="Mobile SchoolBrug interface showing school, group, child and navigation" width="300">
 
-These are screenshots of the working v0.10 web interface using fictional data only. The mobile image uses a 390 × 844 browser viewport. It is not a native app screenshot and does not demonstrate notification delivery to a phone. The application interface is currently Dutch.
+These are screenshots of the working v0.15 web interface using fictional data only. The mobile image uses a 390 × 844 browser viewport. It is not a native app screenshot and does not demonstrate notification delivery to a phone. The application interface is currently Dutch.
 
 ## What can it do?
 
@@ -41,9 +63,9 @@ These are screenshots of the working v0.10 web interface using fictional data on
 
 Unread messages and new calendar items have counters. Conversations can be archived or muted. Browser push includes quiet hours and a test notification to the current device. File and pupil access is checked against school, group and guardian-child links.
 
-## New in v0.10: guided school setup
+## School setup after installation
 
-After starting the server, the IT administrator runs once:
+The installer displays the one-time key. For a manual installation, the IT administrator runs once after starting the server:
 
 ```bash
 docker compose exec web python manage.py begin_setup
@@ -117,7 +139,7 @@ Demonstration credentials such as `beheerder / Welkom123` are for fictional loca
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-For v0.10, **201 tests passed locally on PostgreSQL**. SQLite skips four PostgreSQL-specific tests. Initial setup was also exercised through real HTTP forms. These checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [test status](KWALITEIT-EN-TESTSTATUS.md) and [mobile test plan](TESTPLAN-MOBIEL.md), currently in Dutch.
+For v0.15, **237 tests passed locally on PostgreSQL**. SQLite skips four PostgreSQL-specific tests. Initial setup was also exercised through real HTTP forms. These checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [test status](KWALITEIT-EN-TESTSTATUS.md) and [mobile test plan](TESTPLAN-MOBIEL.md), currently in Dutch.
 
 ## What remains?
 

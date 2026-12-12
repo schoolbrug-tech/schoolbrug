@@ -67,3 +67,7 @@ Herinneren gebeurt handmatig. Alleen actieve, bevoegde ouders zonder bevestiging
 - Instellingen → Meldingen op dit apparaat → Testmelding sturen test uitsluitend het huidige, aangemelde apparaat. De melding bevat geen leerlinggegevens. Een geaccepteerde pushaanvraag bewijst geen ontvangst: controleer het fysieke toestel, ook wanneer de PWA gesloten is.
 - Activatiemails en inlogcodes vereisen echte SMTP-bezorging. De lokale PWA-test gebruikt consolemail; die bewijst geen ontvangst in een mailbox. Schakel daar geen verplichte e-mailcodes in zonder eerst werkende SMTP in te richten.
 - Stel bewaarbeleid en privacyprocessen afzonderlijk vast. Per-doeltoestemmingen, volledige jaarovergang, sterke beheer-MFA en onafhankelijke beveiligingsreview blijven open releasecriteria.
+
+## v0.15: installatie en updates
+
+Zie [Git-installatie](docs/nl/git-installatie.md) / [Git installation](docs/en/git-installation.md). De hulp controleert de nieuwste genummerde gepubliceerde release, inclusief pilots. Alleen ontbrekende hulpmiddelen worden met de expliciete optie --install-tools via pakketbeheer geïnstalleerd. Actuele gezonde installaties worden overgeslagen; wijzigingen worden vooraf geback-upt. Back-ups bevatten ook configuration.env: behandel de volledige back-up als geheim. Eigen broncodewijzigingen, downgrades en mislukte back-ups blokkeren een update. Bij migratiefouten is een bewuste herstelprocedure nodig. De code en dossiers van de school blijven behouden.

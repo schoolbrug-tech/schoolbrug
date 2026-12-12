@@ -22,3 +22,7 @@ Gebruik voor de standaard Compose-inrichting `deploy/backup.py` en de herstelpro
 ## Eerste installatie via de browser
 
 Voer op de server `docker compose exec web python manage.py begin_setup` uit en open `/accounts/setup/`. Gebruik de eenmalige sleutel om school en beheerder met e-mailadres aan te maken. Meld aan en volg de inrichting voor schoolgegevens, schooljaar/groepen, lerarenrechten, import en activatiemails. Zie de uitgebreide NL/EN-handleidingen hierboven. Bestaande beheerders openen `/accounts/inrichten/`.
+
+## v0.15: installatie en updates
+
+Zie [Git-installatie](docs/nl/git-installatie.md) / [Git installation](docs/en/git-installation.md). De hulp controleert de nieuwste genummerde gepubliceerde release, inclusief pilots. Alleen ontbrekende hulpmiddelen worden met de expliciete optie --install-tools via pakketbeheer geïnstalleerd. Actuele gezonde installaties worden overgeslagen; wijzigingen worden vooraf geback-upt. Back-ups bevatten ook configuration.env: behandel de volledige back-up als geheim. Eigen broncodewijzigingen, downgrades en mislukte back-ups blokkeren een update. Bij migratiefouten is een bewuste herstelprocedure nodig. De code en dossiers van de school blijven behouden.

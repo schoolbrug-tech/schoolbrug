@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from accounts.models import AppUser, LearningGroup
 from accounts.files import private_upload
 from .photos import validate_avatar
+from .dossier_models import StudentResult, DossierFile
 
 
 class Student(models.Model):

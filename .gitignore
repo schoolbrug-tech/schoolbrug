@@ -15,3 +15,8 @@ docs/_site/
 docs/.jekyll-cache/
 docs/.jekyll-metadata
 docs/.sass-cache/
+
+# Local installer state and lock; never publish or copy into images.
+.schoolbrug-installation.json
+.schoolbrug-installation.json.tmp
+.schoolbrug-update.lock

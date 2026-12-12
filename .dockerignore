@@ -8,3 +8,8 @@ __pycache__
 *.sqlite3
 media
 staticfiles
+
+# Local installer state and lock; never publish or copy into images.
+.schoolbrug-installation.json
+.schoolbrug-installation.json.tmp
+.schoolbrug-update.lock

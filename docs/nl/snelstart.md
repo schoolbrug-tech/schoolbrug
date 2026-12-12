@@ -86,3 +86,9 @@ python3 deploy/backup.py /beveiligde/externe/backups
 Vervang het pad door een bestaande, beveiligde back-uplocatie. SchoolBrug is tijdens de back-up kort niet beschikbaar. Bewaar ook `.env` en de bijbehorende broncodeversie veilig en apart. Laat herstel oefenen vóórdat je echte ouders uitnodigt.
 
 **Klaar voor een beperkte pilot, niet automatisch voor brede uitrol.** Bespreek de nog openstaande beveiligings-, privacy- en beheerpunten met de school. Zie de [uitgebreide handleiding](installatie.md).
+
+## Installatiehulp / Installer
+
+[Begeleide Git-installatie](git-installatie.md): na Git, Python en Docker volstaat `python3 install.py --install-tools` (Windows: `py install.py --install-tools`).
+
+Voor updates in dezelfde Git-map: `python3 install.py`. De hulp haalt de nieuwste gepubliceerde genummerde release op (inclusief pilots), slaat actuele gezonde installaties over en maakt vóór een wijziging een back-up. Een ZIP start je met `--local`. Zie de Git-installatiehandleiding voor details.

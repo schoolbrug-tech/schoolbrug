@@ -32,6 +32,16 @@ class SchoolLoginView(LoginView):
     template_name='registration/login.html'
     authentication_form=SchoolAuthenticationForm
     redirect_authenticated_user=True
+    def get_context_data(self, **kwargs):
+        from .models import InstallationSetup, School
+        context = super().get_context_data(**kwargs)
+        context['show_first_setup'] = (
+            not School.objects.exists() and not AppUser.objects.exists()
+            and InstallationSetup.objects.filter(pk=1, school__isnull=True,
+                expires_at__gt=timezone.now()).exclude(token_digest='').exists()
+        )
+        return context
+
     def form_valid(self,form):
         user=form.get_user()
         if not user.school.login_email_code_required:return super().form_valid(form)
