@@ -1,5 +1,18 @@
 # Testplan pc, iPhone en Android
 
+## Aanvullende acceptatie v0.175
+
+- Open bij ieder gekoppeld kind de juiste tabs; controleer dat andere kinderen en uitgeschakelde onderdelen niet toegankelijk zijn.
+- Markeer alles gelezen en controleer dat een gevraagde ontvangstbevestiging en een onbeantwoord formulier open blijven.
+- Plaats en verwijder een bedankje. Open een lange mededeling en controleer datumverdelers en bijlagen in een gesprek.
+- Download een kleine gefilterde ZIP uit de bibliotheek. Controleer inhoud en privacy; trek een koppeling in en herhaal de download.
+- Wijzig alleen de eigen accountfoto. Controleer dat een ouder geen leerlingfoto kan aanpassen.
+- Zet persoonlijke herinneringen bewust aan, controleer apparaatpush en stiltemodus, zet ze daarna weer uit als ze niet gewenst zijn.
+- Stel op een fictief account een app-pincode in, wacht de inactiviteitstijd af en controleer een tweede sessie en directe privédownload. Test herstel met het wachtwoord. Reeds geopende tekst wordt niet automatisch verborgen.
+- Stuur uitsluitend anonieme testfeedback naar school. Dien een fictief accountverzoek in en controleer de afzonderlijke schoolbeoordeling.
+- Alleen met eigen schoolproviderregistratie: Google/Microsoft-aanmelding voor een vooraf gecontroleerd gekoppeld account, afwijzing van een onbekend account en behoud van verplichte e-mailcodes.
+
+
 Gebruik uitsluitend fictieve leerlingen/ouders. Een localhost-link op de pc verwijst op een telefoon naar de telefoon zelf. Voor toestellen is een bereikbaar adres van de pc/server nodig, met passend ALLOWED_HOSTS, netwerktoegang en voor PWA/push vertrouwd HTTPS. Een gewone HTTP-link op het wifi-netwerk bewijst geen pushwerking. Er is nog geen publieke tunnel of internetpoort geopend.
 
 ## Pc: voor iedere release

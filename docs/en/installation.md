@@ -303,3 +303,8 @@ Check health, sign-in, media and notifications. Startup applies migrations autom
 - Per-purpose consent, full school-year rollover, strong administrator MFA, privacy processes and independent security review remain release criteria.
 
 See also [Child records and results](child-record.md).
+
+
+## v0.175
+
+[Convenience, accounts and optional external sign-in](comfort-v0175.md)

@@ -49,7 +49,7 @@ SchoolBrug is a **pilot**, not an independently approved production system. Ther
 
 [Deze documentatie publiceren op GitHub Pages / Publishing this documentation](github-pages.md)
 
-## v0.15 bekijken / See v0.15
+## v0.175 bekijken / See v0.175
 
 Schoolportaal / School portal — fictieve gegevens / fictional data:
 
@@ -76,3 +76,8 @@ De nieuwe browserwizard begeleidt de school bij de eerste beheerder, schoolgegev
 ## Nieuw in v0.17 / New in v0.17
 
 - [Uitgebreid portaal](nl/portaal-v017.md) / [Expanded portal](en/portal-v017.md)
+
+
+## Nieuw in v0.175 / New in v0.175
+
+- [Gemak, hulp en eigen account](nl/gemak-v0175.md) / [Convenience, help and your account](en/comfort-v0175.md)

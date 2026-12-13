@@ -209,3 +209,11 @@ class MessageCorrection(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     class Meta:
         ordering=['-created_at','-pk']
+
+
+class MessageReaction(models.Model):
+    message=models.ForeignKey(Message,on_delete=models.CASCADE,related_name='thanks')
+    user=models.ForeignKey(AppUser,on_delete=models.CASCADE)
+    created_at=models.DateTimeField(auto_now_add=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['message','user'],name='one_thanks_per_user_message')]

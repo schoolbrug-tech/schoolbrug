@@ -72,6 +72,11 @@ def instellingen(request):
                            for key in ['quiet_start', 'quiet_end']}
         user.theme=form.cleaned_data.get('theme') or user.theme
         user.notification_options={name:form.cleaned_data[name] for name in ('news','chats','agenda')}
+        from datetime import timedelta
+        frequency=form.cleaned_data.get('personal_reminder_minutes',0)
+        if frequency!=user.personal_reminder_minutes:
+            user.personal_reminder_minutes=frequency
+            user.next_personal_reminder_at=timezone.now()+timedelta(minutes=frequency) if frequency else None
         user.save()
         from .models import GroupNotificationPreference
         for group in groups_for(user):

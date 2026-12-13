@@ -28,7 +28,7 @@ De planning volgt de gekozen prioriteiten. Nieuwe normale of lage uitbreidingen 
 - Licht/donker/systeem en hoog contrast/toegankelijkheid.
 - Mededelingen corrigeren met een herkenbare wijzigingsaanduiding.
 
-## v0.175 — laag / low, nog niet geïmplementeerd
+## v0.175 — laag / low, geïmplementeerd
 
 - Alles gelezen zonder expliciete ontvangstbevestigingen over te nemen.
 - Optionele persoonlijke herinneringen/samenvatting voor ongelezen berichten en passende frequentie.
@@ -36,7 +36,7 @@ De planning volgt de gekozen prioriteiten. Nieuwe normale of lage uitbreidingen 
 - Waarderingsreacties en lange berichten inklappen.
 - Compactere gesprekspresentatie, datumverdelers en duidelijkere leesstatus.
 - Eigen accountfoto en wachtwoord tonen/verbergen.
-- Optionele externe Microsoft/Google-aanmelding en onderzoek naar extra appvergrendeling.
+- Optionele externe Microsoft/Google-aanmelding met vooraf gecontroleerde accountkoppeling en extra appvergrendeling met pincode.
 - Wat is nieuw, hulp en privacybewuste feedback.
 - Aanvraagroute voor accountsluiting/verwijdering, met afzonderlijke bewaarbeoordeling van schoolgegevens.
 

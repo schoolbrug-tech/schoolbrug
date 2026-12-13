@@ -57,23 +57,28 @@ def child_conversation(request,student_id):
     return render(request,'shared/form.html',{'form':form,'title':'Nieuw kindgesprek — '+student.voornaam})
 
 
-@login_required
-@never_cache
-def library(request,group_id):
+def library_selection(user,group_id,params):
     from accounts.models import LearningGroup
     from accounts.year_archive import archive_threads
-    group=get_object_or_404(LearningGroup.objects.filter(school=request.user.school).filter(Q(pk__in=groups_for(request.user))|Q(pk__in=archive_threads(request.user).values('groep_id'))),pk=group_id)
-    media=MediaFile.objects.filter(thread__in=user_threads(request.user)).filter(Q(thread__groep=group)|Q(thread__activity__groepen=group)).exclude(file='').select_related('thread').distinct()
-    if request.GET.get('year','').isdigit():media=media.filter(thread__schoolyear_id=int(request.GET['year']))
-    kind=request.GET.get('kind','')
+    group=get_object_or_404(LearningGroup.objects.filter(school=user.school).filter(Q(pk__in=groups_for(user))|Q(pk__in=archive_threads(user).values('groep_id'))),pk=group_id)
+    media=MediaFile.objects.filter(thread__in=user_threads(user)).filter(Q(thread__groep=group)|Q(thread__activity__groepen=group)).exclude(file='').select_related('thread').distinct()
+    if params.get('year','').isdigit():media=media.filter(thread__schoolyear_id=int(params['year']))
+    kind=params.get('kind','')
     if kind in ('foto','video','document'):media=media.filter(kind=kind)
     for key,lookup in [('from','created_at__date__gte'),('until','created_at__date__lte')]:
         from datetime import date
-        try:value=date.fromisoformat(request.GET.get(key,''))
+        try:value=date.fromisoformat(params.get(key,''))
         except ValueError:continue
         media=media.filter(**{lookup:value})
+    return group,media
+
+
+@login_required
+@never_cache
+def library(request,group_id):
+    group,media=library_selection(request.user,group_id,request.GET)
     params=request.GET.copy();params.pop('page',None)
-    return render(request,'communication/library.html',{'preserved_filters':params.urlencode(),'group':group,'page':Paginator(media.order_by('-created_at','-pk'),24).get_page(request.GET.get('page')),'kind':kind})
+    return render(request,'communication/library.html',{'preserved_filters':params.urlencode(),'group':group,'page':Paginator(media.order_by('-created_at','-pk'),24).get_page(request.GET.get('page'))})
 
 
 @login_required

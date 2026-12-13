@@ -14,7 +14,7 @@ SchoolBrug is een zelfstandige open-source pilot onder AGPL-3.0-only. De communi
 | Ouderchat per schooljaar | Hoort erbij, zonder leraar | Nu beschikbaar bij ingericht schooljaar en actuele ouder-kindkoppeling |
 | Ouders registreren | Hoort erbij | Nu beschikbaar: schoolcontrole, expliciete kindkoppeling en persoonlijke activatielink |
 | Extra e-mailcode | Optioneel extra obstakel na wachtwoord | Nu beschikbaar, standaard uit, SMTP moet eerst getest worden; geen phishingbestendige MFA |
-| Microsoft-/Google-login | Optioneel gemak, nooit verplicht voor ouders | Nog niet gebouwd |
+| Microsoft-/Google-login | Optioneel gemak, nooit verplicht voor ouders | v0.175: codeflow met PKCE en vooraf door school gekoppeld issuer/subject; standaard uit. Echte schoolprovideracceptatie nog vereist. |
 | Externe administratieconnectors | Geen voorwaarde voor dit zelfstandige pakket | Niet gebouwd; geen onderdeel van de communicatiebasis |
 
 
@@ -86,3 +86,8 @@ De [Git-installatiehulp](docs/nl/git-installatie.md) controleert Docker/Compose 
 ## v0.15: installatie en updates
 
 Zie [Git-installatie](docs/nl/git-installatie.md) / [Git installation](docs/en/git-installation.md). De hulp controleert de nieuwste genummerde gepubliceerde release, inclusief pilots. Alleen ontbrekende hulpmiddelen worden met de expliciete optie --install-tools via pakketbeheer geïnstalleerd. Actuele gezonde installaties worden overgeslagen; wijzigingen worden vooraf geback-upt. Back-ups bevatten ook configuration.env: behandel de volledige back-up als geheim. Eigen broncodewijzigingen, downgrades en mislukte back-ups blokkeren een update. Bij migratiefouten is een bewuste herstelprocedure nodig. De code en dossiers van de school blijven behouden.
+
+
+## v0.175 — gemak en accounts
+
+Zie [Gemak, hulp en eigen account](docs/nl/gemak-v0175.md) voor de volledige actuele status. Alle lage-prioriteitsonderdelen uit de roadmap zijn verwerkt, inclusief optionele externe aanmelding en app-pincode. De protocoltests vervangen geen echte schoolprovider- of mobiele acceptatie. Accountsluiting is een beoordeeld verzoek, geen automatisch wissen van gedeelde schoolgegevens.

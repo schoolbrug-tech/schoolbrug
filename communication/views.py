@@ -68,8 +68,12 @@ def thread_detail(request, thread_id):
                 thread.ontvangers.exclude(user=request.user).update(read_at=None, archived=False)
                 enqueue(bericht)
             return redirect('thread_detail', thread_id=thread.pk)
+    from .models import MessageReaction
+    liked=set(MessageReaction.objects.filter(message__thread=thread,user=request.user).values_list('message_id',flat=True))
+    conversation=list(thread.berichten.select_related('sender').prefetch_related('attachments','thanks'))
+    for item in conversation:item.viewer_liked=item.pk in liked
     return render(request, 'communication/thread.html', {'thread': thread,
-        'berichten': thread.berichten.select_related('sender').prefetch_related('attachments'), 'can_reply': can_reply, 'form': form, 'membership': thread.ontvangers.get(user=request.user)})
+        'berichten': conversation, 'can_reply': can_reply, 'form': form, 'membership': thread.ontvangers.get(user=request.user)})
 
 @login_required
 def bericht_sturen(request, student_id):

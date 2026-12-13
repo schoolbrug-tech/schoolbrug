@@ -1,4 +1,4 @@
-# SchoolBrug v0.17
+# SchoolBrug v0.175
 
 **Nederlands** · [English](README.en.md)
 
@@ -10,7 +10,7 @@ SchoolBrug brengt de berichtenbus, schoolagenda en informatie over je kind samen
 
 De school beheert accounts, groepen, ouder-kindkoppelingen en gegevens zelf. Er is geen verplichte externe schooladministratie, betaalprovider of centrale SchoolBrug-cloud. De software is **AGPL-3.0-only**, zonder SchoolBrug-abonnement of softwarelicentiekosten. Hosting, stroom, opslag, e-mail en onderhoud kunnen wel geld of tijd kosten.
 
-**Status: v0.17 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
+**Status: v0.175 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
 
 ## Installeren en bijwerken
 
@@ -40,11 +40,11 @@ Het schoolportaal op een computer:
 
 ![SchoolBrug schoolportaal met groepen, oudercontact en acties voor leraren](docs/assets/screenshots/desktop.jpg)
 
-Het kinddossier voor ouders op een mobiele schermbreedte:
+Het kindportaal voor ouders op een mobiele schermbreedte:
 
 <img src="docs/assets/screenshots/mobile.jpg" alt="Mobiele SchoolBrug-interface met school, klas, kind en navigatie" width="300">
 
-Dit zijn screenshots van de werkende v0.15-webinterface met uitsluitend fictieve gegevens. De mobiele afbeelding is een browserweergave op 390 × 844; het is geen native app en geen bewijs van pushbezorging op een telefoon.
+Dit zijn screenshots van de werkende v0.175-webinterface met uitsluitend fictieve gegevens. De mobiele afbeelding is een browserweergave op 390 × 844; het is geen native app en geen bewijs van pushbezorging op een telefoon.
 
 ## Wat kun je ermee?
 
@@ -139,11 +139,11 @@ Demoaccounts zoals `beheerder / Welkom123` zijn uitsluitend voor lokale fictieve
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-Voor v0.16: **267 PostgreSQL-tests geslaagd**, twee Git-tests overgeslagen in de applicatiecontainer. De Git-updatertests zijn afzonderlijk op Windows geslaagd. Daarnaast is de eerste-installatieflow via echte HTTP-formulieren getest. Dit bewijst geen fysieke pushontvangst, echte SMTP-aflevering of volledige toegankelijkheid. Zie [teststatus](KWALITEIT-EN-TESTSTATUS.md) en [mobiel testplan](TESTPLAN-MOBIEL.md).
+De v0.175-controles omvatten regressietests op PostgreSQL en SQLite, de Git-updater op Windows, echte HTTP-formulieren, versie-upgrades en browserweergaven op desktop- en telefoonbreedte. De exacte resultaten staan in de [teststatus](KWALITEIT-EN-TESTSTATUS.md). Echte Google/Microsoft-aanmelding vereist nog een acceptatietest met de schoolregistratie; fysieke pushontvangst, echte SMTP-aflevering en volledige toegankelijkheid zijn niet hiermee bewezen. Zie ook het [mobiele testplan](TESTPLAN-MOBIEL.md).
 
 ## Wat staat nog open?
 
-Een compleet toestemmingsregister per gebruiksdoel, volledige schooljaarovergang en archivering, bewaarbeleid/privacyprocessen, sterkere beheer-MFA en onafhankelijke beveiligingsreview. E-mailcodes zijn geen phishingbestendige MFA. Google/Microsoft-login, sms-login, automatische vertaling en native apps zijn nog niet gebouwd. Betalingen vallen buiten de communicatiebasis.
+Een compleet toestemmingsregister per gebruiksdoel, automatische schooljaarovergang, volledig uitgewerkte bewaarbeleid-/verwijderprocessen, sterkere beheer-MFA en onafhankelijke beveiligingsreview. Het expliciete leesarchief en de aanvraagroute voor accountsluiting zijn beschikbaar; zij vervangen die bredere processen niet. Google/Microsoft-aanmelding is optioneel toegevoegd en vereist eigen schoolconfiguratie en praktijkacceptatie. E-mailcodes zijn geen phishingbestendige MFA. Sms-login, automatische vertaling en native apps zijn niet gebouwd. Betalingen vallen buiten de communicatiebasis.
 
 Zie [productstatus](PRODUCTSTATUS.md). De projectcode is AGPL-3.0-only; afhankelijkheden behouden hun eigen licenties. Zie [LICENSE](LICENSE), [DEPENDENCIES.md](DEPENDENCIES.md) en [SECURITY.md](SECURITY.md). De broncodedownload in de app bevat geen lokale configuratie, database, uploads of Git-geschiedenis.
 
@@ -156,7 +156,7 @@ De beheerder stelt per leraar de afzonderlijke rechten **Gezondheid bekijken**, 
 
 Innametijden zijn vastgelegde afspraken: er is geen medicatiealarm of registratie dat een middel daadwerkelijk is toegediend. Een ouderverzoek en een door school bevestigde uitvoeringsafspraak zijn verschillende gegevens. De school blijft verantwoordelijk voor noodzaak, grondslag, toepasselijke uitzondering, medische protocollen, personeelsafspraken en bewaartermijnen. Geen behandeladvies of automatische doseringsberekening.
 
-Zie [Gezondheid en afspraken](docs/nl/gezondheid.md). Normale uitbreidingen staan gepland voor v0.17; verbeteringen met lage prioriteit voor v0.175. Zie [ontwikkelplanning](ROADMAP.md).
+Zie [Gezondheid en afspraken](docs/nl/gezondheid.md). De portaaluitbreidingen van v0.17 en gemaksfuncties van v0.175 zijn opgenomen. Zie [ontwikkelplanning](ROADMAP.md).
 
 
 ## Nieuw in v0.17
@@ -171,4 +171,17 @@ Zie [Gezondheid en afspraken](docs/nl/gezondheid.md). Normale uitbreidingen staa
 - Mededelingen corrigeren met versiecontrole en correctiehistorie. Een eerdere expliciete ontvangstbevestiging wordt bewaard in de historie en niet automatisch overgenomen voor de nieuwe tekst.
 - Bewust afgesloten schooljaararchief met gecontroleerde historische ouder-kind-groepskoppelingen en intrekbare toegang. Nieuwe deelnemers krijgen geen oude gesprekken; medische dossiers worden niet via dit archief toegankelijk.
 
-Zie [v0.17 gebruiken](docs/nl/portaal-v017.md). Verbeteringen met lage prioriteit volgen in v0.175.
+Zie [v0.17 gebruiken](docs/nl/portaal-v017.md). Zie ook de gemaksfuncties hieronder.
+
+
+## Nieuw in v0.175
+
+- Alle toegankelijke gesprekken als gelezen markeren, zonder ontvangstbevestigingen of formulierantwoorden over te nemen.
+- Optionele persoonlijke pushherinneringen (uit/uur/dag), met respect voor huidige toegang, meldingsvoorkeuren en stiltemodus.
+- Gecontroleerde ZIP-download uit de groepsbibliotheek: maximaal 100 bestanden en 100 MB, zonder kinddossiers of gezondheidsgegevens.
+- Bedankjes bij mededelingen, lange nieuwsberichten inklappen, compactere gesprekken met datumverdelers en uitgelegde leesstatus.
+- Eigen privé-accountfoto, wachtwoord tonen/verbergen en optionele pincode na inactiviteit; leerlingfoto’s blijven alleen door bevoegde medewerkers aanpasbaar.
+- Optionele Google/Microsoft-codeflow met PKCE en gecontroleerde koppeling aan bestaande accounts; geen automatische registratie of koppeling op e-mailadres.
+- Hulp, wat is nieuw, feedback aan eigen school en een beoordeelde aanvraagroute voor accountsluiting/verwijdering.
+
+Zie [eenvoudige én technische uitleg](docs/nl/gemak-v0175.md). ICT-beheerders, ouders met codeerervaring en andere vrijwilligers zijn welkom om met fictieve gegevens te testen, fouten te melden, documentatie te verbeteren en mee te ontwikkelen. Begin bij [Bijdragen](CONTRIBUTING.md) en deel nooit gegevens van echte kinderen in openbare issues.

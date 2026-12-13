@@ -108,6 +108,11 @@ class AppUser(AbstractUser):
     plaats = models.CharField('Plaats', max_length=100, blank=True)
     theme = models.CharField(max_length=12,choices=[('system','Systeem'),('light','Licht'),('dark','Donker'),('contrast','Hoog contrast')],default='system')
     notification_options = models.JSONField(default=dict, blank=True)
+    personal_reminder_minutes = models.PositiveIntegerField(default=0)
+    next_personal_reminder_at = models.DateTimeField(null=True, blank=True)
+    photo = models.ImageField(upload_to=private_upload, blank=True)
+    app_pin_hash = models.CharField(max_length=256, blank=True)
+    app_pin_minutes = models.PositiveSmallIntegerField(default=5)
     taalpref = models.CharField(max_length=10, default='nl')
     stiltemodus = models.JSONField(default=dict, blank=True)  # {quiet_start, quiet_end, dagen}
     actief = models.BooleanField(default=True)
@@ -236,3 +241,6 @@ class SchoolUpdate(models.Model):
 
     @property
     def after_display(self):return self.display(self.after)
+
+
+from .selfservice_models import FeedbackReport, ClosureRequest, ExternalIdentity  # noqa: E402,F401

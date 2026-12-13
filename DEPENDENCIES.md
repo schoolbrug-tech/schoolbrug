@@ -29,6 +29,7 @@ Inventaris van de gecontroleerde Python-omgeving. De exacte versies staan in req
 | psycopg2-binary | 2.9.13 | LGPL with exceptions |
 | py-vapid | 1.9.6 | MPL-2.0 |
 | pycparser | 3.12 | BSD-3-Clause |
+| PyJWT | 2.15.1 | MIT |
 | python-dateutil | 4.0.0 | BSD-3-Clause |
 | pywebpush | 2.5.0 | MPL-2.0 |
 | requests | 2.34.2 | Apache-2.0 |

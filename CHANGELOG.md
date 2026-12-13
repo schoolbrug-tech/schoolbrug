@@ -1,5 +1,16 @@
 # Wijzigingen / Changelog
 
+## v0.175 — 2026-12-13
+
+- Includes the private health module from v0.16 and the expanded portal, explicit year archive, group library, multi-group activities and preferences from v0.17.
+- Mark all accessible conversations read without confirming receipts; optional personal unread push summaries, disabled by default.
+- Bounded authorized ZIP attachment exports; announcement thank-yous, collapsible long posts and compact date-separated conversations.
+- Private own-account photos, show/hide passwords and optional session inactivity PIN with password recovery and rate limiting.
+- Optional Google/Microsoft OIDC code flow with PKCE, verified pre-bound subjects and existing school email-code enforcement. Real provider acceptance remains school-specific.
+- In-app help/release highlights, school-only feedback and reviewed closure/deletion requests without automatic shared-record erasure.
+- Updated Dutch/English documentation and fictional desktop/mobile screenshots. Pilot status remains; independent security review and physical mobile/provider acceptance are still required.
+
+
 ## v0.17 — uitgebreid portaal / expanded portal
 
 - Emergency contacts and scoped child navigation; ordinary change handling remains separate from health.

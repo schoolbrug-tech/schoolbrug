@@ -1,4 +1,4 @@
-# SchoolBrug v0.17
+# SchoolBrug v0.175
 
 [Nederlands](README.md) · **English**
 
@@ -10,7 +10,7 @@ SchoolBrug brings school messages, the calendar and information about your child
 
 The school manages accounts, groups, guardian-child links and data. There is no mandatory external school administration system, payment provider or central SchoolBrug cloud. The software is **AGPL-3.0-only**, with no SchoolBrug subscription or software licence fees. Hosting, electricity, storage, email and maintenance can still cost time or money.
 
-**Status: v0.17 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
+**Status: v0.175 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
 
 ## Install and update
 
@@ -40,11 +40,11 @@ The school portal on a computer:
 
 ![SchoolBrug desktop portal showing groups, parent contact and teacher actions](docs/assets/screenshots/desktop.jpg)
 
-The child record for parents at a mobile screen width:
+The child portal for parents at a mobile screen width:
 
 <img src="docs/assets/screenshots/mobile.jpg" alt="Mobile SchoolBrug interface showing school, group, child and navigation" width="300">
 
-These are screenshots of the working v0.15 web interface using fictional data only. The mobile image uses a 390 × 844 browser viewport. It is not a native app screenshot and does not demonstrate notification delivery to a phone. The application interface is currently Dutch.
+These are screenshots of the working v0.175 web interface using fictional data only. The mobile image uses a 390 × 844 browser viewport. It is not a native app screenshot and does not demonstrate notification delivery to a phone. The application interface is currently Dutch.
 
 ## What can it do?
 
@@ -139,11 +139,11 @@ Demonstration credentials such as `beheerder / Welkom123` are for fictional loca
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-For v0.16, **267 PostgreSQL tests passed**; two Git tests were skipped in the application container. The Git updater tests passed separately on Windows. Initial setup was also exercised through real HTTP forms. These checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [test status](KWALITEIT-EN-TESTSTATUS.md) and [mobile test plan](TESTPLAN-MOBIEL.md), currently in Dutch.
+v0.175 validation covers PostgreSQL and SQLite regression tests, the Git updater on Windows, real HTTP forms, version upgrades and desktop/mobile browser views. Exact results are recorded in the [test status](KWALITEIT-EN-TESTSTATUS.md). Real Google/Microsoft login still needs acceptance testing with the school registration; these checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [mobile test plan](TESTPLAN-MOBIEL.md).
 
 ## What remains?
 
-Complete per-purpose consent records, school-year rollover and archiving, retention/privacy processes, stronger administrator MFA and independent security review. Email codes are not phishing-resistant MFA. Google/Microsoft sign-in, SMS login, automatic translation and native apps are not implemented. Payments are outside the communication scope.
+Complete per-purpose consent, automatic school-year rollover, comprehensive retention/deletion processes, stronger administrator MFA and independent security review remain open. Explicit read-only archives and account-closure requests are available but do not replace these wider processes. Optional Google/Microsoft login requires school configuration and real acceptance testing. Email codes are not phishing-resistant MFA. SMS login, automatic translation and native apps are not built. Payments are outside the communication scope.
 
 See the [product status](PRODUCTSTATUS.md). Project code is AGPL-3.0-only; dependencies retain their own licences. See [LICENSE](LICENSE), [DEPENDENCIES.md](DEPENDENCIES.md) and [SECURITY.md](SECURITY.md). The in-app source download excludes local configuration, databases, uploads and Git history.
 
@@ -156,7 +156,7 @@ Administrators grant separate view, submit and review permissions within assigne
 
 Medication times are recorded arrangements, not alarms or a medication administration record. A parental request and a confirmed school arrangement are separate. Schools remain responsible for necessity, lawful processing, applicable health-data exceptions, medical protocols, staff arrangements and retention. The software supplies no treatment advice or dose calculations.
 
-See [Health information](docs/en/health.md). Normal improvements are reserved for v0.17; low-priority improvements for v0.175. See [roadmap](ROADMAP.md).
+See [Health information](docs/en/health.md). The v0.17 portal and v0.175 convenience improvements are included. See [roadmap](ROADMAP.md).
 
 
 ## New in v0.17
@@ -171,4 +171,17 @@ See [Health information](docs/en/health.md). Normal improvements are reserved fo
 - Versioned announcement corrections and history. Earlier explicit confirmations remain in the correction history and do not silently confirm revised text.
 - Explicit school-year sealing, verified historical guardian/child/group mappings and revocable archive access. New entrants receive no old conversations. Archive grants do not unlock health records.
 
-See [using v0.17](docs/en/portal-v017.md). Low-priority improvements are reserved for v0.175.
+See [using v0.17](docs/en/portal-v017.md). See the convenience features below.
+
+
+## New in v0.175
+
+- Mark accessible conversations read without confirming receipts or answering forms.
+- Optional personal push reminders (off/hour/day), honoring current access, notification preferences and quiet hours.
+- Authorized group-library ZIP downloads: up to 100 files and 100 MB; no private child records or health data.
+- Announcement thank-yous, expandable long posts, compact conversations with date dividers and explained read status.
+- Private own-account photo, show/hide password and optional inactivity PIN; pupil photos retain staff-only editing permissions.
+- Optional Google/Microsoft code flow with PKCE and verified binding to existing users; no automatic registration or email-based account linking.
+- Help, release highlights, school-only feedback and a reviewed account-closure/deletion request workflow.
+
+See the [plain-language and technical guide](docs/en/comfort-v0175.md). School IT administrators, parents with programming experience and other volunteers are invited to test using fictional data, report bugs, improve documentation and contribute code. Start with [Contributing](CONTRIBUTING.md); never disclose real children's data in public issues.

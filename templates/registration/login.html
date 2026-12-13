@@ -7,5 +7,5 @@
     {{ form.as_p }}
     <button class="btn" type="submit">Inloggen</button>
   </form><p><a href="{% url 'password_reset' %}">Wachtwoord vergeten?</a></p>
-{% if show_first_setup %}<p><a href="{% url 'first_setup' %}">Nieuwe schoolinstallatie inrichten</a></p>{% endif %}</div>
+{% for provider in external_providers %}<form method="post" action="{% url 'external_start' provider %}">{% csrf_token %}<p><button class="btn btn-secondary">Aanmelden met {{ provider|title }}</button></p></form>{% endfor %}{% if show_first_setup %}<p><a href="{% url 'first_setup' %}">Nieuwe schoolinstallatie inrichten</a></p>{% endif %}</div>
 {% endblock %}

@@ -23,6 +23,7 @@ propcache==0.5.4
 psycopg2-binary==2.9.13
 py-vapid==1.9.6
 pycparser==3.12
+PyJWT==2.15.1
 python-dateutil==4.0.0
 pywebpush==2.5.0
 requests==2.34.2

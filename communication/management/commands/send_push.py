@@ -3,6 +3,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import close_old_connections
 from communication.push import dispatch
+from communication.comfort import personal_reminders
 
 class Command(BaseCommand):
     help = 'Verstuur klaarstaande webpushmeldingen; --loop voor de workercontainer.'
@@ -14,5 +15,6 @@ class Command(BaseCommand):
         while True:
             close_old_connections()
             self.stdout.write(f'{dispatch()} meldingen verwerkt.')
+            self.stdout.write(f'{personal_reminders()} persoonlijke herinneringen verwerkt.')
             if not options['loop']: break
             time.sleep(15)

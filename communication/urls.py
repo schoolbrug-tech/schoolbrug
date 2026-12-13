@@ -1,10 +1,13 @@
 from django.urls import path
 
-from . import portal_features
+from . import portal_features, comfort
 from . import views, parent_chat_admin, followup_views, questionnaire_views
 from .push_test import test_notification
 
 urlpatterns = [
+    path('alles-gelezen/',comfort.read_all,name='read_all'),
+    path('bericht/<int:message_id>/bedankt/',comfort.thanks,name='message_thanks'),
+    path('groepen/<int:group_id>/bundel/',comfort.bundle,name='group_bundle'),
     path('kindgesprek/<int:student_id>/',portal_features.child_conversation,name='child_conversation'),
     path('groepen/<int:group_id>/bibliotheek/',portal_features.library,name='group_library'),
     path('bericht/<int:message_id>/corrigeren/',portal_features.correct_announcement,name='correct_announcement'),

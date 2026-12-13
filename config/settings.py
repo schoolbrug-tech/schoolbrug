@@ -53,6 +53,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'accounts.middleware.AuthenticationRateLimitMiddleware',
     'accounts.middleware.AuditAndPolicyMiddleware',
+    'accounts.selfservice.AppLockMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -167,3 +168,10 @@ SECURE_REDIRECT_EXEMPT = [r'^healthz/$']
 
 # Vertalen is uitgesteld totdat de basisfunctionaliteit is afgerond.
 TRANSLATION_ENABLED = False
+
+# Optional OIDC. Empty credentials keep all external sign-in routes disabled.
+OIDC_PUBLIC_ORIGIN=os.environ.get('OIDC_PUBLIC_ORIGIN','')
+OIDC_PROVIDERS={
+    'google':{'client_id':os.environ.get('OIDC_GOOGLE_CLIENT_ID',''),'client_secret':os.environ.get('OIDC_GOOGLE_CLIENT_SECRET','')},
+    'microsoft':{'client_id':os.environ.get('OIDC_MICROSOFT_CLIENT_ID',''),'client_secret':os.environ.get('OIDC_MICROSOFT_CLIENT_SECRET',''),'tenant':os.environ.get('OIDC_MICROSOFT_TENANT','')},
+}

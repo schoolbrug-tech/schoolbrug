@@ -1,5 +1,17 @@
 # SchoolBrug — kwaliteit en teststatus
 
+## v0.175 — 13 december 2026
+
+- PostgreSQL: volledige reeks met 317 gevonden tests, 315 geslaagd en twee Git-integratietests overgeslagen in de applicatiecontainer. Na één extra aanmeldgrens en kleine weergavecorrecties zijn 28 gerichte PostgreSQL-tests geslaagd; de uiteindelijke reeks bevat 318 tests.
+- Windows/SQLite: 318 gevonden tests, 312 geslaagd en zes overgeslagen (vier PostgreSQL-concurrentietests en twee Git-integratietests). Alle tien Git-updatertests zijn afzonderlijk met expliciet Git-pad geslaagd, inclusief beide echte Git-integratietests.
+- Nieuwe controles omvatten bulk-leesstatus zonder ontvangstbevestiging, bedankjes, ZIP-toegang/grootte/padnamen, opt-in herinneringen, foto-metadata, PIN-vergrendeling/herstel/begrenzing, schoolgebonden feedback en accountverzoeken, OIDC-state/PKCE/signatuur/claims/gekoppelde identiteit en behoud van verplichte e-mailcodes.
+- Echte HTTP-proef met CSRF: hulppagina’s, feedback, bedankjes, bulk-lezen, ZIP-download, vergrendeling van een tweede sessie en herstel met wachtwoord. Uitsluitend fictieve previewaccounts; geen nieuwe PIN of externe provider op echte lokale gebruikers ingesteld.
+- Upgrade van v0.17 naar v0.175 op een tijdelijke PostgreSQL-database: gezondheid, noodcontacten, ouder-kindkoppelingen, berichten en voorkeuren behouden; nieuwe opties standaard uit, geen externe identiteiten afgeleid.
+- Browser: desktop 1280 × 1000 en mobiel 390 × 844; kindtabs, weergavekeuze, wachtwoord tonen/verbergen, bulk-lezen met open ontvangstbevestiging en bedankknop gecontroleerd. README-afbeeldingen zijn nieuwe fictieve v0.175-screenshots.
+- Documentatie gebouwd; relatieve links en screenshots gecontroleerd. Publicatiecontrole zoekt naar bekende lokale identiteitsgegevens, geheime sleutels en ongewenste productverwijzingen. Dit bewijst geen volledige anonimiteit tegenover GitHub zelf.
+- Google/Microsoft-protocol met ondertekende fictieve tokens getest; echte provideracceptatie vereist schoolcredentials. Fysieke iPhone/Android-push, echte SMTP-aflevering, onafhankelijke beveiligingsreview en volledige toegankelijkheid blijven praktijkacceptatiepunten.
+
+
 ## Doel van de controles
 
 Controleer de eigen producteisen: bevoegde communicatie, juiste ouder-kindkoppelingen, privacy van bestanden, betrouwbare boekingen, leesstatus en zelfstandig beheer.

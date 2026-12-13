@@ -56,3 +56,18 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;max-widt
 .child-navigation .toolbar,.page-content>form.toolbar{align-items:flex-end}
 :root[data-theme="dark"] :is(label,.main-nav a:not([aria-current]),.nav-label,.section-tabs a:not(.selected),.eyebrow){color:#c9bcc7}
 @media(prefers-color-scheme:dark){:root[data-theme="system"] :is(label,.main-nav a:not([aria-current]),.nav-label,.section-tabs a:not(.selected),.eyebrow){color:#c9bcc7}:root[data-theme="system"] .user-avatar{background:var(--rose);color:var(--accent)}}
+
+/* Account comfort and compact conversations. */
+.account-avatar{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.password-toggle{margin-top:.4rem;margin-left:.4rem;padding:.45rem .8rem}
+.read-all-form{margin:1rem 0 1.5rem}.long-message summary{color:var(--primary);cursor:pointer}
+.conversation-date{text-align:center;font-size:.85rem;color:var(--muted);margin:1.5rem 0 .75rem}
+.message-card{padding:1.1rem 1.35rem;margin-bottom:.75rem;max-width:90%}
+.message-card.own-message{margin-left:auto;background:var(--pink-light,#fff0f5)}
+.message-card .post-author{margin-bottom:.55rem}.message-card .post-author .avatar{width:2rem;height:2rem}
+.thanks-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+.thanks-bar small{flex-basis:100%}.thanks-bar .btn{padding:.4rem .7rem}
+[data-theme="dark"] .message-card.own-message{background:#332331}
+[data-theme="contrast"] .message-card.own-message{background:#151515}
+@media(prefers-color-scheme:dark){[data-theme="system"] .message-card.own-message{background:#332331}}
+@media(max-width:600px){.message-card{max-width:100%;padding:1rem}.message-card.own-message{margin-left:.5rem}}

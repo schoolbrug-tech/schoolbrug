@@ -5,9 +5,20 @@ from . import views, planning, portal_features, year_archive
 from .login_codes import SchoolLoginView,verify_code
 from .enrollment import enrollment
 from .school_info import school_information, school_information_edit, school_logo
-from . import onboarding
+from . import onboarding, selfservice, external_login
 
 urlpatterns = [
+    path('login/extern/<str:provider>/',external_login.start,name='external_start'),
+    path('login/extern/<str:provider>/callback/',external_login.callback,name='external_callback'),
+    path('inrichten/aanmelding/',external_login.identities,name='external_identities'),
+    path('hulp/',selfservice.help_page,name='help'),
+    path('hulp/feedback/',selfservice.feedback,name='feedback'),
+    path('account/sluiten/',selfservice.closure,name='account_closure'),
+    path('inrichten/verzoeken/',selfservice.request_queue,name='request_queue'),
+    path('account/foto/',selfservice.account_photo,name='account_photo'),
+    path('account/foto/bekijken/',selfservice.own_photo,name='own_photo'),
+    path('account/pincode/',selfservice.app_pin,name='app_pin'),
+    path('account/ontgrendelen/',selfservice.app_unlock,name='app_unlock'),
     path('kind/<int:student_id>/',portal_features.child_portal,name='child_portal'),
     path('kind/<int:student_id>/noodcontact/nieuw/',portal_features.emergency_edit,name='emergency_create'),
     path('kind/<int:student_id>/noodcontact/<int:contact_id>/',portal_features.emergency_edit,name='emergency_edit'),

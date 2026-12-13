@@ -303,3 +303,8 @@ Controleer healthcheck, aanmelden, media en meldingen. Migraties draaien automat
 - Stel bewaarbeleid en privacyprocessen afzonderlijk vast. Per-doeltoestemmingen, volledige jaarovergang, sterke beheer-MFA en onafhankelijke beveiligingsreview blijven open releasecriteria.
 
 Zie ook [Kinddossier en resultaten](kinddossier.md).
+
+
+## v0.175
+
+[Gemak, accounts en optionele externe aanmelding](gemak-v0175.md)

@@ -35,6 +35,8 @@ class SchoolLoginView(LoginView):
     def get_context_data(self, **kwargs):
         from .models import InstallationSetup, School
         context = super().get_context_data(**kwargs)
+        from .external_login import available
+        context['external_providers']=available()
         context['show_first_setup'] = (
             not School.objects.exists() and not AppUser.objects.exists()
             and InstallationSetup.objects.filter(pk=1, school__isnull=True,
