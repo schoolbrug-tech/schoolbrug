@@ -1,9 +1,14 @@
 from django.urls import path
 
+from . import portal_features
 from . import views, parent_chat_admin, followup_views, questionnaire_views
 from .push_test import test_notification
 
 urlpatterns = [
+    path('kindgesprek/<int:student_id>/',portal_features.child_conversation,name='child_conversation'),
+    path('groepen/<int:group_id>/bibliotheek/',portal_features.library,name='group_library'),
+    path('bericht/<int:message_id>/corrigeren/',portal_features.correct_announcement,name='correct_announcement'),
+    path('bericht/<int:message_id>/correcties/',portal_features.correction_history,name='correction_history'),
     path('push/test/', test_notification, name='push_test'),
     path('formulieren/', questionnaire_views.form_list, name='questionnaire_list'),
     path('formulieren/nieuw/',questionnaire_views.create,name='questionnaire_create'),

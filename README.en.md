@@ -1,4 +1,4 @@
-# SchoolBrug v0.15
+# SchoolBrug v0.17
 
 [Nederlands](README.md) · **English**
 
@@ -10,7 +10,7 @@ SchoolBrug brings school messages, the calendar and information about your child
 
 The school manages accounts, groups, guardian-child links and data. There is no mandatory external school administration system, payment provider or central SchoolBrug cloud. The software is **AGPL-3.0-only**, with no SchoolBrug subscription or software licence fees. Hosting, electricity, storage, email and maintenance can still cost time or money.
 
-**Status: v0.15 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
+**Status: v0.17 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
 
 ## Install and update
 
@@ -139,10 +139,36 @@ Demonstration credentials such as `beheerder / Welkom123` are for fictional loca
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-For v0.15, **237 tests passed locally on PostgreSQL**. SQLite skips four PostgreSQL-specific tests. Initial setup was also exercised through real HTTP forms. These checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [test status](KWALITEIT-EN-TESTSTATUS.md) and [mobile test plan](TESTPLAN-MOBIEL.md), currently in Dutch.
+For v0.16, **267 PostgreSQL tests passed**; two Git tests were skipped in the application container. The Git updater tests passed separately on Windows. Initial setup was also exercised through real HTTP forms. These checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [test status](KWALITEIT-EN-TESTSTATUS.md) and [mobile test plan](TESTPLAN-MOBIEL.md), currently in Dutch.
 
 ## What remains?
 
 Complete per-purpose consent records, school-year rollover and archiving, retention/privacy processes, stronger administrator MFA and independent security review. Email codes are not phishing-resistant MFA. Google/Microsoft sign-in, SMS login, automatic translation and native apps are not implemented. Payments are outside the communication scope.
 
 See the [product status](PRODUCTSTATUS.md). Project code is AGPL-3.0-only; dependencies retain their own licences. See [LICENSE](LICENSE), [DEPENDENCIES.md](DEPENDENCIES.md) and [SECURITY.md](SECURITY.md). The in-app source download excludes local configuration, databases, uploads and Git history.
+
+
+## Health information and arrangements — v0.16
+
+Open **Pupil profile → Gezondheid en afspraken** to submit necessary allergy information, relevant health needs and medication arrangements for a linked child. New submissions are immediately visible as awaiting school review inside the private module. Existing arrangements change only after an authorized staff member processes the proposal. Previous values, source, decisions and the current version remain distinguishable; concurrent edits cannot silently overwrite one another.
+
+Administrators grant separate view, submit and review permissions within assigned classes. Medical permissions default to off for new teachers. Pupil access and an appropriate class assignment are also required. Leadership has no automatic medical permissions. Linked parents can submit and read, but cannot approve on behalf of school.
+
+Medication times are recorded arrangements, not alarms or a medication administration record. A parental request and a confirmed school arrangement are separate. Schools remain responsible for necessity, lawful processing, applicable health-data exceptions, medical protocols, staff arrangements and retention. The software supplies no treatment advice or dose calculations.
+
+See [Health information](docs/en/health.md). Normal improvements are reserved for v0.17; low-priority improvements for v0.175. See [roadmap](ROADMAP.md).
+
+
+## New in v0.17
+
+- Child portal with emergency contacts, tabs and a scoped child switcher. Emergency contacts receive no account access.
+- A separate ordinary contact/profile change overview; health submissions retain their own protected workflow.
+- New shared child conversations with explicitly selected guardians and assigned co-teachers, without merging existing private conversations.
+- Message search and unread/type/child/group/year filters; a central library of authorized group attachments.
+- Notification preferences by category and group, rechecked by the push worker, alongside optional quiet hours.
+- Week/day navigation and Today in the calendar; one activity form with multiple groups, whole days, RSVP and volunteer/material requests.
+- Light/dark/system/high-contrast themes, visible keyboard focus and reduced-motion support.
+- Versioned announcement corrections and history. Earlier explicit confirmations remain in the correction history and do not silently confirm revised text.
+- Explicit school-year sealing, verified historical guardian/child/group mappings and revocable archive access. New entrants receive no old conversations. Archive grants do not unlock health records.
+
+See [using v0.17](docs/en/portal-v017.md). Low-priority improvements are reserved for v0.175.

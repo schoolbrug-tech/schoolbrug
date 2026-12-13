@@ -1,13 +1,22 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
 
-from . import views, planning
+from . import views, planning, portal_features, year_archive
 from .login_codes import SchoolLoginView,verify_code
 from .enrollment import enrollment
 from .school_info import school_information, school_information_edit, school_logo
 from . import onboarding
 
 urlpatterns = [
+    path('kind/<int:student_id>/',portal_features.child_portal,name='child_portal'),
+    path('kind/<int:student_id>/noodcontact/nieuw/',portal_features.emergency_edit,name='emergency_create'),
+    path('kind/<int:student_id>/noodcontact/<int:contact_id>/',portal_features.emergency_edit,name='emergency_edit'),
+    path('wijzigingen/',portal_features.update_list,name='school_updates'),
+    path('wijzigingen/<int:update_id>/gezien/',portal_features.update_seen,name='school_update_seen'),
+    path('inrichten/portaal/',portal_features.portal_settings,name='portal_settings'),
+    path('inrichten/jaar/<int:year_id>/koppeling/',year_archive.enrollment,name='year_archive_enrollment'),
+    path('inrichten/jaar/<int:year_id>/archiveren/',year_archive.manage,name='year_archive_manage'),
+    path('inrichten/archieftoegang/<int:grant_id>/intrekken/',year_archive.revoke,name='archive_revoke'),
     path('setup/', onboarding.first_setup, name='first_setup'),
     path('inrichten/', onboarding.dashboard, name='setup_dashboard'),
     path('inrichten/groepen/', onboarding.groups_manage, name='setup_groups'),

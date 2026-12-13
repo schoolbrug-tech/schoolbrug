@@ -10,6 +10,7 @@ from .models import MessageThread,MessageRecipient,MessageReminder,PendingPush
 
 
 def require_manager(user,thread):
+    if thread.sealed_at:raise PermissionDenied('Een schooljaararchief is alleen-lezen.')
     if not is_staff(user):raise PermissionDenied
     require_action(user,'communicate_personal' if thread.kind=='bericht' else 'communicate_groups')
     admin_form = (user.role == 'beheerder' or user.is_superuser) and user.school_id == thread.school_id and hasattr(thread, 'school_form')

@@ -32,6 +32,8 @@ def quiet_now(user, now=None):
 def enqueue(message):
     users = message.thread.ontvangers.filter(user__school=message.thread.school,
         user__is_active=True, user__actief=True, muted=False).exclude(user=message.sender)
+    from .notification_preferences import enabled
+    users=[r for r in users if enabled(r.user,message.thread)]
     PendingPush.objects.bulk_create([PendingPush(user_id=r.user_id, message=message, due_at=timezone.now())
                                     for r in users], ignore_conflicts=True)
 
@@ -60,6 +62,8 @@ def dispatch(limit=100):
             needed=pending(member,candidate.reminder.purpose)
         else:
             needed=member.read_at is None
+        from .notification_preferences import enabled
+        if not enabled(user,candidate.message.thread):needed=False
         if not needed:
             PendingPush.objects.filter(pk=candidate.pk).update(sent_at=now)
             continue

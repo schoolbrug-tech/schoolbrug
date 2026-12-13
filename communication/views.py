@@ -7,7 +7,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 from accounts.models import UserRoleAssignment
 from accounts.permissions import can, require_action
-from accounts.access import children_for, is_staff, groups_for
+from accounts.access import children_for, is_staff, groups_for, students_for_staff
 from .push import enqueue
 from .models import Message, MessageRecipient, MessageThread
 
@@ -23,13 +23,27 @@ def inbox(request):
         last_message=Max('berichten__sent_at')).filter(in_mailbox=True).order_by('-urgent','-last_message', '-created_at')
     schoolwide = request.GET.get('schoolbreed') == '1'
     if schoolwide: threads = threads.filter(groep__isnull=True, kind__in=['mededeling','nieuwsbrief'])
+    query=request.GET.get('q','').strip()[:150]
+    if query:threads=threads.filter(Q(title__icontains=query)|Q(berichten__body__icontains=query)).distinct()
+    if request.GET.get('unread')=='1':threads=threads.filter(is_unread=True)
+    if request.GET.get('kind') in dict(MessageThread.KIND_CHOICES):threads=threads.filter(kind=request.GET['kind'])
+    if request.GET.get('kind')=='kindgesprek':threads=threads.filter(child_conversation=True)
+    for key,field in [('child','student_id'),('group','groep_id'),('year','schoolyear_id')]:
+        if request.GET.get(key,'').isdigit():threads=threads.filter(**{field:int(request.GET[key])})
+    from django.core.paginator import Paginator
+    threads=Paginator(threads,30).get_page(request.GET.get('page'))
+    params=request.GET.copy();params.pop('page',None)
+    from .portal_features import filter_children
     return render(request, 'communication/inbox.html', {'threads': threads, 'archived': archived, 'schoolwide': schoolwide,
+        'preserved_filters':params.urlencode(),
+        'filter_children':filter_children(request.user),
+        'filter_groups':groups_for(request.user),'filter_years':request.user.school.jaren.all(),'query':query,
         'ongelezen': MessageRecipient.objects.filter(user=request.user, thread__in=user_threads(request.user), read_at=None).count()})
 
 @login_required
 def thread_detail(request, thread_id):
     thread = get_object_or_404(user_threads(request.user), pk=thread_id)
-    if thread.kind=='ouderchat':
+    if thread.kind=='ouderchat' and not thread.sealed_at:
         from .class_chats import sync_members
         sync_members(thread.class_parent_chat)
     thread.ontvangers.filter(user=request.user).update(read_at=timezone.now(),last_opened_at=timezone.now())
@@ -44,6 +58,11 @@ def thread_detail(request, thread_id):
             return redirect('thread_detail', thread_id=thread.pk)
         if form.is_valid():
             with transaction.atomic():
+                thread=get_object_or_404(MessageThread.objects.select_for_update(),pk=thread.pk)
+                get_object_or_404(user_threads(request.user),pk=thread.pk)
+                if thread.closed or thread.sealed_at or (thread.replies_paused and not is_staff(request.user)):
+                    messages.error(request,'Dit gesprek is inmiddels afgesloten of gepauzeerd.')
+                    return redirect('thread_detail',thread_id=thread.pk)
                 bericht = Message.objects.create(thread=thread, sender=request.user, body=form.cleaned_data['body'] or 'Bijlage')
                 save_attachments(bericht, form.cleaned_data['file'])
                 thread.ontvangers.exclude(user=request.user).update(read_at=None, archived=False)
@@ -54,7 +73,7 @@ def thread_detail(request, thread_id):
 
 @login_required
 def bericht_sturen(request, student_id):
-    student = get_object_or_404(children_for(request.user), pk=student_id)
+    student = get_object_or_404(children_for(request.user).filter(groep__in=groups_for(request.user)), pk=student_id)
     assignment = UserRoleAssignment.objects.filter(group=student.groep,
         user__school=request.user.school, user__is_active=True, user__actief=True,
         role__in=['mentor', 'leerkracht']).select_related('user').order_by('role').first()
@@ -69,7 +88,7 @@ def bericht_sturen(request, student_id):
             with transaction.atomic():
                 # Separate private conversation per initiating guardian and teacher.
                 thread = MessageThread.objects.filter(school=request.user.school, kind='bericht',
-                    student=student, created_by=request.user, ontvangers__user=assignment.user).first()
+                    student=student, sealed_at=None, created_by=request.user, ontvangers__user=assignment.user).first()
                 if thread is None:
                     thread = MessageThread.objects.create(school=request.user.school, kind='bericht',
                         student=student, created_by=request.user,
@@ -210,7 +229,7 @@ def thread_action(request, thread_id):
     action=request.POST.get('action')
     if action=='archive': member.archived=not member.archived; member.save(update_fields=['archived'])
     elif action=='mute': member.muted=not member.muted; member.save(update_fields=['muted'])
-    elif action in ('pause','close') and is_staff(request.user):
+    elif action in ('pause','close') and is_staff(request.user) and not thread.sealed_at:
         require_action(request.user,'communicate_personal' if thread.kind=='bericht' else 'communicate_groups')
         if action=='pause' and not thread.closed: thread.replies_paused=not thread.replies_paused
         if action=='close': thread.closed=True
@@ -236,6 +255,10 @@ def group_feed(request, group_id):
     for thread in threads:
         thread.preview=previews.get(thread.preview_id)
     pupils=[]
+    import string, unicodedata
+    selected_letter=request.GET.get('letter','').upper()
+    if selected_letter not in string.ascii_uppercase and selected_letter!='#': selected_letter=''
+    available_letters=set()
     if is_staff(request.user) and can(request.user,'view_pupils'):
         from accounts.access import students_for_staff
         from students.models import StudentGuardian
@@ -243,7 +266,14 @@ def group_feed(request, group_id):
         links=StudentGuardian.objects.filter(guardian__school=request.user.school,guardian__is_active=True,
             guardian__actief=True,guardian__role__in=['ouder','verzorger']).select_related('guardian')
         pupils=students_for_staff(request.user).filter(groep=group).order_by('achternaam','voornaam').prefetch_related(Prefetch('verzorgers',queryset=links,to_attr='contact_links'))
-    return render(request,'communication/group.html',{'groep':group,'threads':threads,'parent_chat':parent_chat,'pupils':pupils})
+        pupils=list(pupils)
+        def initial(pupil):
+            name=unicodedata.normalize('NFKD',pupil.achternaam.strip()).encode('ascii','ignore').decode().upper()
+            return name[0] if name and name[0] in string.ascii_uppercase else '#'
+        available_letters={initial(pupil) for pupil in pupils}
+        if selected_letter: pupils=[p for p in pupils if initial(p)==selected_letter]
+    return render(request,'communication/group.html',{'groep':group,'threads':threads,'parent_chat':parent_chat,'pupils':pupils,
+        'selected_letter':selected_letter,'alphabet':string.ascii_uppercase+'#','available_letters':available_letters})
 
 
 @login_required

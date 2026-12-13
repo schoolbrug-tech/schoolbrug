@@ -121,7 +121,7 @@ class GroupForm(forms.Form):
 
     def __init__(self, *args, school, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['schoolyear'].queryset = SchoolYear.objects.filter(school=school).order_by('-start_date')
+        self.fields['schoolyear'].queryset = SchoolYear.objects.filter(school=school,sealed_at=None).order_by('-start_date')
 
 
 class YearForm(forms.Form):
@@ -159,7 +159,7 @@ class StaffForm(forms.Form):
     def __init__(self, *args, school, member=None, **kwargs):
         self.member = member
         super().__init__(*args, **kwargs)
-        self.fields['groups'].queryset = LearningGroup.objects.filter(school=school).order_by('naam')
+        self.fields['groups'].queryset = LearningGroup.objects.filter(school=school,schoolyear__sealed_at__isnull=True).order_by('naam')
         if member:
             self.initial.update(email=member.email, first_name=member.voornaam, last_name=member.achternaam,
                 role=member.role, groups=list(member.rollen.filter(group__school=school).values_list('group_id', flat=True)),
@@ -219,8 +219,13 @@ def groups_manage(request):
                 messages.success(request, 'Schooljaar toegevoegd. Koppel groepen aan dit schooljaar voor de jaarlijkse ouderchat.')
                 return redirect('setup_groups')
             if not year_action and form.is_valid():
-                LearningGroup.objects.update_or_create(school=school, naam=form.cleaned_data['name'],
-                    defaults={'schoolyear': form.cleaned_data['schoolyear']})
+                existing=LearningGroup.objects.filter(school=school,naam=form.cleaned_data['name'],schoolyear=form.cleaned_data['schoolyear']).first()
+                legacy=LearningGroup.objects.filter(school=school,naam=form.cleaned_data['name'],schoolyear=None).first()
+                if existing:pass
+                elif legacy and form.cleaned_data['schoolyear']:
+                    legacy.schoolyear=form.cleaned_data['schoolyear'];legacy.save(update_fields=['schoolyear'])
+                else:
+                    LearningGroup.objects.get_or_create(school=school, naam=form.cleaned_data['name'],schoolyear=form.cleaned_data['schoolyear'])
                 messages.success(request, 'Groep opgeslagen. Koppel hieraan een medewerker of importeer leerlingen.')
                 return redirect('setup_groups')
     return render(request, 'accounts/setup_groups.html', {'form': form, 'year_form': year_form,

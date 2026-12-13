@@ -65,3 +65,14 @@ De nieuwe browserwizard begeleidt de school bij de eerste beheerder, schoolgegev
 
 - [Kinddossier](nl/kinddossier.md) / [Child records](en/child-record.md)
 - [Installeren met Git](nl/git-installatie.md) / [Install with Git](en/git-installation.md)
+
+
+## Nieuw in v0.16 / New in v0.16
+
+- [Gezondheid en afspraken](nl/gezondheid.md) / [Health information and arrangements](en/health.md)
+- v0.16: kritisch / critical. v0.17: normale uitbreidingen / normal improvements. v0.175: lage prioriteit / low priority.
+
+
+## Nieuw in v0.17 / New in v0.17
+
+- [Uitgebreid portaal](nl/portaal-v017.md) / [Expanded portal](en/portal-v017.md)

@@ -130,7 +130,7 @@ def validate_rows(school, rows, create_groups=False, update_existing=False):
                 validate_email(row['ouder_email'])
             except ValidationError:
                 raise ValueError('Het e-mailadres is ongeldig.')
-            if not create_groups and not LearningGroup.objects.filter(school=school, naam=row['groep']).exists():
+            if not create_groups and not LearningGroup.objects.filter(school=school, naam=row['groep'],schoolyear__sealed_at__isnull=True).exists():
                 raise ValueError('De groep bestaat niet; schakel groepen aanmaken in of maak de groep eerst aan.')
             parents = AppUser.objects.filter(school=school, email__iexact=row['ouder_email'])
             if parents.count() > 1:
@@ -159,7 +159,11 @@ def apply_roster(school, rows, create_groups=False, update_existing=False):
     counts = {'students_created': 0, 'students_updated': 0, 'parents_created': 0,
               'groups_created': 0, 'links_created': 0}
     for row in rows:
-        group, created = LearningGroup.objects.get_or_create(school=school, naam=row['groep'])
+        candidates=LearningGroup.objects.filter(school=school,naam=row['groep'],schoolyear__sealed_at__isnull=True)
+        if candidates.count()>1:raise ValueError('Meerdere open groepen met deze naam: sluit het oude schooljaar af of gebruik een unieke groepsnaam.')
+        group=candidates.first()
+        created=group is None
+        if group is None:group=LearningGroup.objects.create(school=school,naam=row['groep'])
         counts['groups_created'] += int(created)
         student = existing_student(school, row)
         if student is None:

@@ -39,3 +39,19 @@ Bestanden zijn niet publiek via een mediamap bereikbaar. Elke download en fotowe
 **Intrekken voor ouders** verbergt een onderdeel, met een bevestigingspagina. Een ingetrokken resultaat verbergt ook de eraan gekoppelde bestanden. Bevoegde medewerkers kunnen het blijven zien en opnieuw beschikbaar maken. Intrekken verwijdert geen opgeslagen bestand of back-up; bewaartermijnen moeten afzonderlijk worden beheerd.
 
 Dit is een eenvoudig communicatiegericht kinddossier. Het is geen compleet leerlingvolgsysteem, rapportgenerator of administratie van toetsnormen. Gegevens komen niet uit een extern administratiesysteem en worden daar niet naartoe gestuurd.
+
+
+## Profielen en contactgegevens
+
+Het leerlingprofiel toont de gekoppelde verzorgers aan medewerkers met profielinzage binnen hun eigen groepen. Ouders zien hier alleen hun eigen contactgegevens en kunnen die wijzigen via Instellingen. Adres, postcode, plaats en telefoon zijn optioneel. Het profiel publiceert geen adressen aan klasgenoten of andere verzorgers.
+
+De beheerder kan leraren afzonderlijk **Basisgegevens en profielfoto’s van leerlingen wijzigen** en **Basiscontactgegevens van gekoppelde verzorgers wijzigen** toestaan. Deze schrijfrechten staan standaard uit. Ouders kunnen geen leerlinggegevens of profielfoto wijzigen. Een contactwijziging geldt voor hetzelfde ouderaccount bij alle gekoppelde kinderen. Rollen, wachtwoorden en ouder-kindkoppelingen kunnen hier niet worden gewijzigd. Het inlogadres is voor leraren alleen-lezen; de beheerder kan het wijzigen als extra e-mailcodes uitstaan. Bij verplichte e-mailcodes blijft het adres hier geblokkeerd en moet een wijziging via gecontroleerd accountbeheer verlopen.
+
+Medische gegevens worden niet in het algemene leerlingprofiel of de contactlijst getoond. Bestaande waarden worden niet automatisch gewist. Gezondheidsgegevens zijn bijzondere persoonsgegevens: scholen mogen noodzakelijke informatie voor speciale begeleiding of voorzieningen onder voorwaarden verwerken. De school moet zowel een geldige grondslag als een toepasselijke uitzondering kunnen onderbouwen en toegang en bewaartermijnen beperken. Zie de [AVG-handleiding van de Autoriteit Persoonsgegevens](https://www.autoriteitpersoonsgegevens.nl/uploads/imported/handleiding_avg.pdf). Een gewoon kinddossier is geen toestemming om medische dossiers te verzamelen.
+
+In de klaslijst filtert A–Z op de eerste letter van de opgeslagen achternaam; “De Boer” valt onder D. **Alle** toont iedereen. De rolbadge bij de accountletter geeft de accountrol aan, niet de afzonderlijk toegekende functies.
+
+**Stiltemodus** is vrijwillig en geldt alleen voor pushmeldingen. Berichten blijven binnenkomen en zijn leesbaar. Nog relevante meldingen worden na de stille periode aangeboden door de pushworker; meldingen over inmiddels gelezen berichten vervallen. Beide tijden leeg laten schakelt de periode uit. De tijdzone van de server is bepalend. Er ontstaat geen verplichting om binnen een termijn te antwoorden.
+
+
+v0.16: [Gezondheid en afspraken](gezondheid.md) — apart afgeschermd onderdeel / separately protected section.

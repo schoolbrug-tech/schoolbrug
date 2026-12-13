@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
-from datetime import time
+from datetime import time, timedelta
 from unittest import skipUnless
 from django.db import connection, close_old_connections
 from django.test import TransactionTestCase, Client
@@ -25,7 +25,7 @@ class ConcurrentBookingTests(TransactionTestCase):
             self.parents.append(parent)
             self.children.append(child)
         self.activity=Activity.objects.create(school=school,groep=group,titel='Capaciteit 1',capaciteit=1,start_tijd=timezone.now())
-        self.slot=ConversationSlot.objects.create(groep=group,mentor=self.teacher,datum=timezone.localdate(),start_tijd=time(15),eind_tijd=time(15,10))
+        self.slot=ConversationSlot.objects.create(groep=group,mentor=self.teacher,datum=timezone.localdate()+timedelta(days=1),start_tijd=time(15),eind_tijd=time(15,10))
 
     def compete(self,route,object_id):
         from threading import Barrier

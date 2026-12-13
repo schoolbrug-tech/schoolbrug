@@ -8,6 +8,11 @@ from students.models import Student
 class Activity(models.Model):
     school = models.ForeignKey(School, on_delete=models.CASCADE, related_name='activiteiten')
     groep = models.ForeignKey(LearningGroup, on_delete=models.SET_NULL, null=True, blank=True)
+    groepen = models.ManyToManyField(LearningGroup,blank=True,related_name='multi_activities')
+    all_day = models.BooleanField(default=False)
+    ask_attendance = models.BooleanField(default=False)
+    thread = models.OneToOneField('communication.MessageThread',on_delete=models.SET_NULL,null=True,blank=True,related_name='activity')
+    request_id = models.UUIDField(null=True,blank=True,unique=True)
     titel = models.CharField(max_length=200)
     beschrijving = models.TextField(blank=True)
     locatie = models.CharField(max_length=200, blank=True)
@@ -90,3 +95,13 @@ class PaymentRequest(models.Model):
 
     def __str__(self):
         return f'{self.titel} - {self.bedrag}'
+
+
+class AttendanceResponse(models.Model):
+    activity=models.ForeignKey(Activity,on_delete=models.CASCADE,related_name='attendance')
+    student=models.ForeignKey(Student,on_delete=models.CASCADE)
+    guardian=models.ForeignKey(AppUser,on_delete=models.SET_NULL,null=True)
+    answer=models.CharField(max_length=10,choices=[('yes','Ja'),('no','Nee'),('maybe','Misschien')])
+    updated_at=models.DateTimeField(auto_now=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['activity','student'],name='one_attendance_per_child')]

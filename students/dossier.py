@@ -37,6 +37,7 @@ def staff_students(user, action='view_dossiers'):
 
 def readable_students(user):
     if user.role in ('ouder', 'verzorger') and not user.is_superuser:
+        if not user.school.portal_options.get('records',True):raise PermissionDenied
         return children_for(user).filter(groep__school=user.school)
     return staff_students(user)
 

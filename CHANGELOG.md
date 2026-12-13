@@ -1,5 +1,24 @@
 # Wijzigingen / Changelog
 
+## v0.17 — uitgebreid portaal / expanded portal
+
+- Emergency contacts and scoped child navigation; ordinary change handling remains separate from health.
+- Explicit shared child conversations, message filters, authorized group media library and versioned announcement corrections.
+- Category/group push preferences, week/day calendar, multi-group activities with attendance and volunteer requests.
+- Light/dark/system/contrast themes, keyboard focus and reduced motion.
+- Explicit school-year enrollment snapshots, read-only conversation archives and revocable original-participant grants.
+- Low-priority work reserved for v0.175.
+
+
+## v0.16 — gezondheid en afspraken / health information
+
+- Private per-child allergy, health and medication arrangements, with separate view/submit/review permissions.
+- Pending submissions remain visible without silently replacing current arrangements; optimistic version checks and serialized review prevent lost updates.
+- Source and decisions, access audit, policy-driven history cleanup, existing-data migration and no medical content in ordinary push or class lists.
+- Medication times are arrangements only; no dose calculations, administration log or alarm service.
+- Includes previously prepared profile/contact corrections. Normal work reserved for v0.17; low priority for v0.175.
+
+
 ## v0.15 — 2026-12-12
 
 - Installer/updater kiest de nieuwste gepubliceerde genummerde release (inclusief pilots), slaat actuele gezonde installaties over en bewaart configuratie en schoolgegevens. / Installer/updater selects the latest published numbered release (including pilots), skips healthy current deployments and retains configuration and school data.

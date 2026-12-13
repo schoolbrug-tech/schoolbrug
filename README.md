@@ -1,4 +1,4 @@
-# SchoolBrug v0.15
+# SchoolBrug v0.17
 
 **Nederlands** · [English](README.en.md)
 
@@ -10,7 +10,7 @@ SchoolBrug brengt de berichtenbus, schoolagenda en informatie over je kind samen
 
 De school beheert accounts, groepen, ouder-kindkoppelingen en gegevens zelf. Er is geen verplichte externe schooladministratie, betaalprovider of centrale SchoolBrug-cloud. De software is **AGPL-3.0-only**, zonder SchoolBrug-abonnement of softwarelicentiekosten. Hosting, stroom, opslag, e-mail en onderhoud kunnen wel geld of tijd kosten.
 
-**Status: v0.15 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
+**Status: v0.17 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
 
 ## Installeren en bijwerken
 
@@ -139,10 +139,36 @@ Demoaccounts zoals `beheerder / Welkom123` zijn uitsluitend voor lokale fictieve
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-Voor v0.15 zijn lokaal **237 tests geslaagd op PostgreSQL**; op SQLite zijn vier PostgreSQL-specifieke tests overgeslagen. Daarnaast is de eerste-installatieflow via echte HTTP-formulieren getest. Dit bewijst geen fysieke pushontvangst, echte SMTP-aflevering of volledige toegankelijkheid. Zie [teststatus](KWALITEIT-EN-TESTSTATUS.md) en [mobiel testplan](TESTPLAN-MOBIEL.md).
+Voor v0.16: **267 PostgreSQL-tests geslaagd**, twee Git-tests overgeslagen in de applicatiecontainer. De Git-updatertests zijn afzonderlijk op Windows geslaagd. Daarnaast is de eerste-installatieflow via echte HTTP-formulieren getest. Dit bewijst geen fysieke pushontvangst, echte SMTP-aflevering of volledige toegankelijkheid. Zie [teststatus](KWALITEIT-EN-TESTSTATUS.md) en [mobiel testplan](TESTPLAN-MOBIEL.md).
 
 ## Wat staat nog open?
 
 Een compleet toestemmingsregister per gebruiksdoel, volledige schooljaarovergang en archivering, bewaarbeleid/privacyprocessen, sterkere beheer-MFA en onafhankelijke beveiligingsreview. E-mailcodes zijn geen phishingbestendige MFA. Google/Microsoft-login, sms-login, automatische vertaling en native apps zijn nog niet gebouwd. Betalingen vallen buiten de communicatiebasis.
 
 Zie [productstatus](PRODUCTSTATUS.md). De projectcode is AGPL-3.0-only; afhankelijkheden behouden hun eigen licenties. Zie [LICENSE](LICENSE), [DEPENDENCIES.md](DEPENDENCIES.md) en [SECURITY.md](SECURITY.md). De broncodedownload in de app bevat geen lokale configuratie, database, uploads of Git-geschiedenis.
+
+
+## Gezondheid en afspraken — v0.16
+
+Via **Leerlingprofiel → Gezondheid en afspraken** geven gekoppelde verzorgers noodzakelijke allergie-informatie, relevante medische aandachtspunten en medicatieafspraken door. Nieuwe meldingen staan direct als nog niet doorgenomen in het afgeschermde overzicht. Bestaande afspraken veranderen pas nadat een bevoegde medewerker de wijziging afhandelt. De ingediende gegevens, oude waarden, bron, afhandeling en actuele versie blijven herkenbaar. Gelijktijdige wijzigingen kunnen elkaar niet ongemerkt overschrijven.
+
+De beheerder stelt per leraar de afzonderlijke rechten **Gezondheid bekijken**, **voorstellen** en **afhandelen** in. Medische rechten staan standaard uit voor nieuwe leraren. Een leraar heeft daarnaast profielinzage en een passende groepskoppeling nodig. Leiding krijgt geen automatische medische rechten. Ouders kunnen voor eigen gekoppelde kinderen indienen en lezen, maar niet namens school afhandelen.
+
+Innametijden zijn vastgelegde afspraken: er is geen medicatiealarm of registratie dat een middel daadwerkelijk is toegediend. Een ouderverzoek en een door school bevestigde uitvoeringsafspraak zijn verschillende gegevens. De school blijft verantwoordelijk voor noodzaak, grondslag, toepasselijke uitzondering, medische protocollen, personeelsafspraken en bewaartermijnen. Geen behandeladvies of automatische doseringsberekening.
+
+Zie [Gezondheid en afspraken](docs/nl/gezondheid.md). Normale uitbreidingen staan gepland voor v0.17; verbeteringen met lage prioriteit voor v0.175. Zie [ontwikkelplanning](ROADMAP.md).
+
+
+## Nieuw in v0.17
+
+- Kindportaal met noodcontacten, tabbladen en snel wisselen tussen gekoppelde kinderen. Een noodcontact krijgt geen accounttoegang.
+- Afzonderlijk overzicht van gewone contact-/profielwijzigingen; medische meldingen blijven apart afgeschermd.
+- Nieuwe gedeelde kindgesprekken met bewust gekozen verzorgers en toegewezen duoleraren; bestaande privégesprekken worden niet samengevoegd.
+- Berichten zoeken en filteren op ongelezen, type, kind, groep en schooljaar; centrale groepsbibliotheek voor toegankelijke bijlagen.
+- Meldingsvoorkeuren per categorie en groep, met optionele stilteperiode. De pushworker controleert de actuele voorkeuren opnieuw.
+- Week-/dagstrook en Vandaag in de agenda; geïntegreerde activiteit met meerdere groepen, hele dag, RSVP en vrijwilligers-/materiaalvraag.
+- Licht/donker/systeem en hoog contrast, zichtbare toetsenbordfocus en ondersteuning voor verminderde beweging.
+- Mededelingen corrigeren met versiecontrole en correctiehistorie. Een eerdere expliciete ontvangstbevestiging wordt bewaard in de historie en niet automatisch overgenomen voor de nieuwe tekst.
+- Bewust afgesloten schooljaararchief met gecontroleerde historische ouder-kind-groepskoppelingen en intrekbare toegang. Nieuwe deelnemers krijgen geen oude gesprekken; medische dossiers worden niet via dit archief toegankelijk.
+
+Zie [v0.17 gebruiken](docs/nl/portaal-v017.md). Verbeteringen met lage prioriteit volgen in v0.175.

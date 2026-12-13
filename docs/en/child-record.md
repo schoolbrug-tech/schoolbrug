@@ -37,3 +37,19 @@ Uploads have no public media URL. Every download and photo preview rechecks scho
 **Intrekken voor ouders** hides an item after confirmation. Withdrawing a result also hides its linked files from parents. Authorised staff retain access and can restore visibility. Withdrawal does not delete stored files or backups; retention remains a separate responsibility.
 
 This is a simple communication-oriented child record, not a complete learning-management or pupil-tracking system. There is no automatic report generation, test-norm management or external administration synchronisation.
+
+
+## Profiles and contact details
+
+Staff with pupil access see linked guardians within their assigned classes. Parents see only their own contact details on the profile and can edit them through Settings. Address, postal code, city and phone are optional. These details are not published to classmates or other guardians.
+
+The administrator can separately grant teachers permission to edit pupil basics/photos and guardian contact details. These write permissions are off by default. Parents cannot edit pupil details or the pupil photo. A guardian contact edit applies to the same parent account across all linked children. Roles, passwords and guardian links cannot be changed here. Teachers cannot change the parent's login email. Administrators may change it here only when mandatory email login codes are disabled; otherwise a controlled account administration process is needed.
+
+Health information is absent from general profiles and contact lists. Existing stored values are not automatically deleted. Under Dutch privacy law, schools may process necessary health information for special guidance or provisions under specific conditions. A lawful basis and a valid health-data exception, restricted access and retention rules remain necessary. See the [Dutch Data Protection Authority's GDPR guidance](https://www.autoriteitpersoonsgegevens.nl/uploads/imported/handleiding_avg.pdf). A child record does not authorize collecting full medical histories.
+
+The A–Z filter matches the first letter of the stored surname, including prefixes: “De Boer” is under D. **Alle** shows everyone. The small account badge indicates the account role, not each separately granted capability.
+
+Quiet hours are optional and only defer push notifications. Messages still arrive and remain readable. The push worker delivers still-relevant notifications after the quiet period; notifications for already-read messages are discarded. Leave both times empty to disable quiet hours. Times follow the school server's time zone. This does not impose a response deadline.
+
+
+v0.16: [Health information and arrangements](health.md) — apart afgeschermd onderdeel / separately protected section.

@@ -3,14 +3,25 @@ from django.conf import settings
 from .models import AppUser
 
 class SettingsForm(forms.ModelForm):
+    theme=forms.ChoiceField(label='Weergave',choices=AppUser._meta.get_field('theme').choices,required=False)
+    news=forms.BooleanField(label='Push bij school- en groepsnieuws',required=False)
+    chats=forms.BooleanField(label='Push bij gesprekken',required=False)
+    agenda=forms.BooleanField(label='Push bij activiteiten en agenda',required=False)
     taalpref = forms.ChoiceField(label='Taal voor vertalingen', choices=[('nl','Nederlands'),('en','English'),('ar','العربية'),('pl','Polski'),('tr','Türkçe'),('de','Deutsch'),('fr','Français'),('uk','Українська')])
-    quiet_start = forms.TimeField(required=False, widget=forms.TimeInput(attrs={'type': 'time'}), label='Stil vanaf')
-    quiet_end = forms.TimeField(required=False, widget=forms.TimeInput(attrs={'type': 'time'}), label='Stil tot')
+    quiet_start = forms.TimeField(required=False, widget=forms.TimeInput(attrs={'type': 'time'}), label='Pushmeldingen pauzeren vanaf', help_text='Optioneel. Berichten blijven binnenkomen en zijn gewoon leesbaar. Alleen pushmeldingen worden uitgesteld.')
+    quiet_end = forms.TimeField(required=False, widget=forms.TimeInput(attrs={'type': 'time'}), label='Pushmeldingen hervatten om', help_text='Na deze tijd worden nog relevante, ongelezen meldingen verstuurd. Laat beide tijden leeg om deze optie uit te zetten. De tijden volgen de tijdzone van de schoolserver.')
     class Meta:
         model = AppUser
-        fields = ['voornaam', 'achternaam', 'email', 'telefoon', 'taalpref']
+        fields = ['voornaam', 'achternaam', 'email', 'telefoon', 'adres', 'postcode', 'plaats', 'taalpref']
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
+        self.initial['theme']=self.instance.theme
+        for name in ('news','chats','agenda'):self.initial[name]=self.instance.notification_options.get(name,True)
+        from .access import groups_for
+        from .models import GroupNotificationPreference
+        stored=dict(GroupNotificationPreference.objects.filter(user=self.instance).values_list('group_id','enabled')) if self.instance.pk else {}
+        for group in groups_for(self.instance) if self.instance.pk else []:
+            self.fields['group_'+str(group.pk)]=forms.BooleanField(label='Push voor '+group.naam,required=False,initial=stored.get(group.pk,True))
         if not settings.TRANSLATION_ENABLED:
             self.fields.pop('taalpref', None)
         if self.instance.pk and self.instance.school.login_email_code_required:

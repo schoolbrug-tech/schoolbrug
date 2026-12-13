@@ -19,7 +19,7 @@ class ActivityForm(forms.ModelForm):
 class AgendaForm(forms.ModelForm):
     class Meta:
         model = AgendaItem
-        fields = ['groep', 'title', 'beschrijving', 'locatie', 'start_tijd', 'eind_tijd']
+        fields = ['groep', 'title', 'beschrijving', 'locatie', 'start_tijd', 'eind_tijd','all_day']
         widgets = ActivityForm.Meta.widgets
 
 class SlotForm(forms.ModelForm):
@@ -48,6 +48,9 @@ class VolunteerForm(forms.ModelForm):
 def create(request, kind):
     if not is_staff(request.user):
         raise PermissionDenied
+    if kind=='activiteit':
+        from activities.planning import create as unified_create
+        return unified_create(request)
     from django.http import Http404
     classes = {'activiteit': ActivityForm, 'agenda': AgendaForm, 'tijdvak': SlotForm,
                'document': DocumentForm, 'vrijwilliger': VolunteerForm}

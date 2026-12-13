@@ -18,7 +18,7 @@ class LearningGroupAdmin(admin.ModelAdmin):
 class AppUserAdmin(UserAdmin):
     form = PortalUserChangeForm
     add_form = PortalUserCreationForm
-    fieldsets = UserAdmin.fieldsets + (("SchoolBrug", {"fields": ("school", "role", "voornaam", "achternaam", "telefoon", "taalpref", "actief", "portal_permissions")}),)
+    fieldsets = UserAdmin.fieldsets + (("SchoolBrug", {"fields": ("school", "role", "voornaam", "achternaam", "telefoon", "adres", "postcode", "plaats", "taalpref", "actief", "portal_permissions")}),)
     add_fieldsets = UserAdmin.add_fieldsets + (("SchoolBrug", {"fields": ("school", "role", "voornaam", "achternaam", "email", "portal_permissions")}),)
     list_display = ('username', 'voornaam', 'achternaam', 'role', 'school', 'actief')
     list_filter = ('role', 'school', 'actief')

@@ -6,6 +6,7 @@ from accounts.models import AppUser, LearningGroup
 from accounts.files import private_upload
 from .photos import validate_avatar
 from .dossier_models import StudentResult, DossierFile
+from .medical_models import MedicalRecord, MedicalRevision, MedicalAccessLog
 
 
 class Student(models.Model):
@@ -101,3 +102,15 @@ class PrivacyPreference(models.Model):
 
     def __str__(self):
         return f'Privacy {self.student}'
+
+
+class EmergencyContact(models.Model):
+    student=models.ForeignKey(Student,on_delete=models.CASCADE,related_name='emergency_contacts')
+    name=models.CharField('Naam',max_length=150)
+    relationship=models.CharField('Relatie tot kind',max_length=100)
+    phone=models.CharField('Telefoonnummer',max_length=30)
+    priority=models.PositiveSmallIntegerField('Volgorde',default=1)
+    active=models.BooleanField('Actief',default=True)
+    updated_at=models.DateTimeField(auto_now=True)
+    class Meta:
+        ordering=['priority','name','pk']

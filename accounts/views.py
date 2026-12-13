@@ -63,12 +63,20 @@ def instellingen(request):
     from .forms import SettingsForm
     from django.contrib import messages
     from django.shortcuts import redirect
+    from .portal_features import snapshot,record_change
+    before=snapshot(request.user)
     form = SettingsForm(request.POST or None, instance=request.user, initial=request.user.stiltemodus)
     if request.method == 'POST' and form.is_valid():
         user = form.save(commit=False)
         user.stiltemodus = {key: form.cleaned_data[key].isoformat() if form.cleaned_data.get(key) else ''
                            for key in ['quiet_start', 'quiet_end']}
+        user.theme=form.cleaned_data.get('theme') or user.theme
+        user.notification_options={name:form.cleaned_data[name] for name in ('news','chats','agenda')}
         user.save()
+        from .models import GroupNotificationPreference
+        for group in groups_for(user):
+            GroupNotificationPreference.objects.update_or_create(user=user,group=group,defaults={'enabled':form.cleaned_data.get('group_'+str(group.pk),True)})
+        record_change(request,'Contactgegevens gewijzigd',before,snapshot(user),subject=user)
         messages.success(request, 'Instellingen opgeslagen.')
         return redirect('instellingen')
-    return render(request, 'shared/form.html', {'form': form, 'title': 'Mijn gegevens en stiltemodus'})
+    return render(request, 'shared/form.html', {'form': form, 'title': 'Mijn gegevens, meldingen en weergave'})

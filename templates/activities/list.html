@@ -5,11 +5,11 @@
 {% for a in activiteiten %}
 <div class="card">
   <h3>{{ a.titel }}{% if a.groep %} — {{ a.groep.naam }}{% endif %}</h3>
-  <p>{{ a.beschrijving }}</p>
+  <p>{{ a.beschrijving }}</p>{% if a.all_day %}<p>Hele dag</p>{% endif %}{% if a.thread_id %}<p><a class="btn btn-secondary" href="{% url 'thread_detail' a.thread_id %}">Gesprek / melding bij activiteit</a></p>{% endif %}
   <small>{{ a.start_tijd|date:"d-m-Y H:i" }}{% if a.locatie %} · {{ a.locatie }}{% endif %}</small>
   <p>
     {% for s in a.eligible_children %}
-    {% if s.id in a.signed_children %}
+    {% if a.ask_attendance %}<p>{{ s.voornaam }}: {{ s.activity_response.get_answer_display|default:'Nog geen antwoord' }}</p><form method="post" action="{% url 'activity_attendance' a.id s.id %}">{% csrf_token %}<label>Aanwezigheid {{ s.voornaam }} <select name="answer"><option value="yes">Ja</option><option value="no">Nee</option><option value="maybe">Misschien</option></select></label><button class="btn">Keuze opslaan</button></form>{% elif s.id in a.signed_children %}
       <form method="post" action="{% url 'activity_afmelden' a.id s.id %}">{% csrf_token %}<button class="btn">Afmelden {{ s.voornaam }}</button></form>
     {% else %}
       <form method="post" action="{% url 'activity_aanmelden' a.id s.id %}">{% csrf_token %}<button class="btn">Aanmelden {{ s.voornaam }}</button></form>

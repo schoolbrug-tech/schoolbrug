@@ -70,5 +70,9 @@ class AuditAndPolicyMiddleware:
             targets={key:value for key,value in (match.kwargs.items() if match else []) if key.endswith('_id') and isinstance(value,int)}
             AuditEvent.objects.create(school=actor.school,actor=actor,
                 route=(match.view_name if match else 'unknown')[:150],target_ids=targets,status_code=response.status_code)
+        if request.path.startswith('/privacy/gezondheid/'):
+            response['Cache-Control']='private, no-store, max-age=0'
+            response['Referrer-Policy']='no-referrer'
+            response['X-Robots-Tag']='noindex, nofollow'
         response['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; worker-src 'self'"
         return response

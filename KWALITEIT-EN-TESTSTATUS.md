@@ -6,7 +6,7 @@ Controleer de eigen producteisen: bevoegde communicatie, juiste ouder-kindkoppel
 
 ## Vastgelegde controlebasis
 
-De laatst uitgevoerde volledige regressiereeks bevatte 168 geslaagde PostgreSQL-tests. Daarmee zijn onder meer school-/groepsgrenzen, invoercontrole, gelijktijdige capaciteit, leesstatus, schoolinformatie en logo-upload gecontroleerd. De gewijzigde broncode moet bij iedere volgende oplevering opnieuw passend worden gecontroleerd.
+Een eerdere regressiereeks bevatte 168 geslaagde PostgreSQL-tests; zie de recentere versiecontroles hieronder. Daarmee zijn onder meer school-/groepsgrenzen, invoercontrole, gelijktijdige capaciteit, leesstatus, schoolinformatie en logo-upload gecontroleerd. De gewijzigde broncode moet bij iedere volgende oplevering opnieuw passend worden gecontroleerd.
 
 Aanvullend zijn productiecontainers, healthcheck, statische bestanden, HTTPS, back-up/herstel met fictieve gegevens en verschillende schermen op desktop- en telefoonbreedte gecontroleerd. De gebruiker heeft bereikbaarheid en aanmelden op iPhone en Android bevestigd. Dat bewijst nog niet alle mobiele gebruikspaden of daadwerkelijke pushaflevering.
 
@@ -56,3 +56,27 @@ De volledige installatie-updater is afzonderlijk beproefd: de oorspronkelijke v0
 De automatische broncode-update gebruikt uitsluitend gepubliceerde genummerde projectreleases, inclusief pilots, en weigert lokale wijzigingen en een niet-voorwaartse update. --install-tools is een bewuste optie: pakketbeheer, OS-rechten, Docker Desktop/virtualisatie en eventuele bevestigingen kunnen nog nodig zijn. De pakketinstallaties zijn niet op alle fysieke Windows/macOS/Linux-systemen uitgevoerd; de bestaande hulpmiddelen werden op de test-pc correct overgeslagen. Geen publieke DNS/HTTPS, echte SMTP/push, volledige AVG-beoordeling of productiegeschiktheid wordt door deze tests bewezen.
 
 De v0.15-screenshots zijn van echte browserpagina's met uitsluitend fictieve gegevens. Het mobiele beeld toont de ouderinzage van het eigen kinddossier, zonder schrijfknoppen. Privacy- en documentatielinkcontrole worden vóór publicatie op de definitieve bestanden uitgevoerd.
+
+
+## v0.16 — 13 december 2026
+
+Volledige PostgreSQL-suite: 269 ontdekt, 267 geslaagd, twee Git-integratietests overgeslagen omdat de applicatiecontainer geen Git bevat. De tien Git-updatertests zijn afzonderlijk op Windows geslaagd, inclusief die twee integratietests.
+
+Gecontroleerd: eigen kind/groep/school, ingetrokken ouderkoppeling, afzonderlijke medische rechten, ouder kan niet namens school afhandelen, bron en ontvangst, dubbele formulieren, afwijzen/intrekken, verouderde voorstellen, twee gelijktijdige reviewers op PostgreSQL, afgeschermde historie, inzageregistratie en expliciete bewaartermijnen met controlemodus. De medische module maakt geen gewone berichten of pushmeldingen aan. Het algemene technische leerlingformulier toont het oude medische veld niet.
+
+De complete oudervoorstel–leraarafhandeling–ouderinzage is via echte HTTP-formulieren beproefd in de geïsoleerde demo-omgeving. De medische overzichts- en invoerpagina zijn in de browser op desktop en 390 × 844 bekeken. Dit is geen fysieke iOS-/Android-acceptatietest.
+
+Een tijdelijke PostgreSQL-database is eerst naar het v0.15-schema gebracht, gevuld met uitsluitend fictieve leerling-, verzorger- en gezondheidsgegevens en daarna naar v0.16 gemigreerd. Oorspronkelijke medische waarden en de ouder-kindkoppeling bleven behouden; er ontstond één openstaand voorstel. Herhaald migreren maakte geen duplicaat. De tijdelijke database is daarna opgeruimd.
+
+Geen bewijs van juridische certificering, medische geschiktheid, echte medicatieverstrekking of gegarandeerde meldingsbezorging. Er is geen medicatiealarm, doseringsberekening of toedieningsregistratie in deze release.
+
+
+## v0.17 — 13 december 2026
+
+De volledige PostgreSQL-regressiesuite bevatte 295 tests: 293 geslaagd, twee Git-tests overgeslagen in de applicatiecontainer. De Git-updatertests zijn afzonderlijk op Windows geslaagd. Daarna is de complete v0.17-functiereeks van 27 tests op PostgreSQL uitgevoerd, inclusief de aanvullende gecontroleerde historische koppeling.
+
+De nieuwe controles behandelen noodcontacten zonder accounttoegang, afgeschermde wijzigingen, expliciete deelnemers, zoekgrenzen, versieconflicten, bevestigingen vóór correcties, hercontrole bij downloads, categorische/groepsmeldingen, thema-invoer, weeknavigatie, meergroepsactiviteiten en gelijktijdige RSVP-capaciteit. Het schooljaararchief blijft alleen-lezen en verleent geen medische toegang; latere ouders krijgen geen oude gesprekken en ingetrokken koppelingen/grants beëindigen toegang.
+
+Tien gebruikersroutes zijn met echte HTTP-formulieren in de geïsoleerde demo beproefd: noodcontact, wijzigingenoverzicht, kindgesprek, activiteit, RSVP, bibliotheek, zoeken, correctie, jaarafsluiting en weekagenda. De upgrade van v0.16 is in een tijdelijke PostgreSQL-database gecontroleerd op behoud van medische en contactgegevens, ouderkoppelingen en veilige standaardvoorkeuren; ontbrekende historische toegang wordt niet automatisch ingevuld.
+
+Het kindportaal, noodcontacten, meldingsinstellingen, donker en hoog contrast zijn in de browser bekeken, inclusief 390 × 844. De donkere labels en de uitlijning van de kindkeuze zijn daarop verbeterd. Geen volledige WCAG-audit of fysieke mobiele acceptatietest uitgevoerd.

@@ -17,6 +17,10 @@ def agenda_lijst(request):
     sub, _ = CalendarSubscription.objects.get_or_create(user=request.user)
     from django.urls import reverse
     feed_url = request.build_absolute_uri(reverse('ical_feed', args=[sub.ics_token]))
+    from .week import week_context
+    context.update(week_context(request.GET,items))
+    if request.GET.get('view')=='week':
+        context['view_mode']='week';context['items']=context['day_events']
     context['feed_url'] = feed_url
     # Only the events displayed in this list/day/month count as viewed.
     # Fetching the private iCal feed never clears the in-app badge.
@@ -94,7 +98,7 @@ def calendar_events(user):
     events = [CalendarEvent(f'agenda-{a.pk}', a.title, a.beschrijving, a.start_tijd, a.eind_tijd,
                             a.created_at, 'Agenda-item',location=a.locatie,all_day=a.all_day) for a in visible_group_items(AgendaItem.objects.filter(cancelled=False), user)]
     events += [CalendarEvent(f'activity-{a.pk}', a.titel, a.beschrijving, a.start_tijd, a.eind_tijd,
-                             a.created_at, 'Activiteit',location=a.locatie) for a in visible_group_items(Activity.objects.all(), user)]
+                             a.created_at, 'Activiteit',location=a.locatie,all_day=a.all_day) for a in visible_group_items(Activity.objects.all(), user)]
     bookings = ConversationBooking.objects.exclude(status='geannuleerd').filter(slot__groep__school=user.school)
     if is_staff(user):
         bookings = bookings.filter(slot__mentor=user, slot__groep__in=groups_for(user))

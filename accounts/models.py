@@ -12,6 +12,7 @@ class School(models.Model):
     naam = models.CharField(max_length=200)
     login_email_code_required = models.BooleanField(default=False,verbose_name='Extra e-mailcode bij aanmelden vereist')
     absenties_melden_ouders = models.BooleanField(default=True)
+    portal_options = models.JSONField(default=dict, blank=True)
     privacy_bewerken_ouders = models.BooleanField(default=True)
     kvknummer = models.CharField(max_length=12, blank=True)
     adres = models.TextField(blank=True)
@@ -51,6 +52,7 @@ class InstallationSetup(models.Model):
 
 class SchoolYear(models.Model):
     school = models.ForeignKey(School, on_delete=models.CASCADE, related_name='jaren')
+    sealed_at = models.DateTimeField(null=True, blank=True)
     label = models.CharField(max_length=20)  # bv. 2026-2027
     start_date = models.DateField()
     end_date = models.DateField()
@@ -70,7 +72,7 @@ class LearningGroup(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        unique_together = [('school', 'naam')]
+        constraints = [models.UniqueConstraint(fields=['school','naam','schoolyear'],condition=models.Q(schoolyear__isnull=False),name='group_name_per_year'),models.UniqueConstraint(fields=['school','naam'],condition=models.Q(schoolyear__isnull=True),name='legacy_group_name')]
         verbose_name = 'groep'
         verbose_name_plural = 'groepen'
 
@@ -101,6 +103,11 @@ class AppUser(AbstractUser):
     voornaam = models.CharField(max_length=100)
     achternaam = models.CharField(max_length=100)
     telefoon = models.CharField(max_length=30, blank=True)
+    adres = models.CharField('Adres', max_length=200, blank=True)
+    postcode = models.CharField('Postcode', max_length=12, blank=True)
+    plaats = models.CharField('Plaats', max_length=100, blank=True)
+    theme = models.CharField(max_length=12,choices=[('system','Systeem'),('light','Licht'),('dark','Donker'),('contrast','Hoog contrast')],default='system')
+    notification_options = models.JSONField(default=dict, blank=True)
     taalpref = models.CharField(max_length=10, default='nl')
     stiltemodus = models.JSONField(default=dict, blank=True)  # {quiet_start, quiet_end, dagen}
     actief = models.BooleanField(default=True)
@@ -175,3 +182,57 @@ class LoginEmailChallenge(models.Model):
     auth_signature=models.CharField(max_length=64)
     expires_at=models.DateTimeField()
     attempts=models.PositiveSmallIntegerField(default=0)
+
+
+class YearEnrollment(models.Model):
+    schoolyear=models.ForeignKey(SchoolYear,on_delete=models.PROTECT,related_name='enrollments')
+    student=models.ForeignKey('students.Student',on_delete=models.CASCADE)
+    guardian=models.ForeignKey(AppUser,on_delete=models.CASCADE)
+    group=models.ForeignKey(LearningGroup,on_delete=models.PROTECT)
+    group_name=models.CharField(max_length=100)
+    revoked_at=models.DateTimeField(null=True,blank=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['schoolyear','student','guardian','group'],name='unique_year_enrollment')]
+
+
+class ArchiveGrant(models.Model):
+    thread=models.ForeignKey('communication.MessageThread',on_delete=models.CASCADE,related_name='archive_grants')
+    user=models.ForeignKey(AppUser,on_delete=models.CASCADE)
+    enrollment=models.ForeignKey(YearEnrollment,on_delete=models.CASCADE,null=True,blank=True)
+    staff=models.BooleanField(default=False)
+    revoked_at=models.DateTimeField(null=True,blank=True)
+
+
+class GroupNotificationPreference(models.Model):
+    user=models.ForeignKey(AppUser,on_delete=models.CASCADE)
+    group=models.ForeignKey(LearningGroup,on_delete=models.CASCADE)
+    enabled=models.BooleanField(default=True)
+    class Meta:
+        constraints=[models.UniqueConstraint(fields=['user','group'],name='unique_group_notification_preference')]
+
+
+class SchoolUpdate(models.Model):
+    school=models.ForeignKey(School,on_delete=models.CASCADE)
+    actor=models.ForeignKey(AppUser,on_delete=models.SET_NULL,null=True,related_name='+')
+    subject=models.ForeignKey(AppUser,on_delete=models.CASCADE,null=True,blank=True,related_name='+')
+    student=models.ForeignKey('students.Student',on_delete=models.CASCADE,null=True,blank=True)
+    kind=models.CharField(max_length=40)
+    before=models.JSONField(default=dict,blank=True)
+    after=models.JSONField(default=dict,blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    reviewed_at=models.DateTimeField(null=True,blank=True)
+    reviewed_by=models.ForeignKey(AppUser,on_delete=models.SET_NULL,null=True,blank=True,related_name='+')
+    class Meta:
+        ordering=['-created_at','-pk']
+
+    def display(self,values):
+        labels={'name':'Naam','relationship':'Relatie tot kind','phone':'Telefoonnummer','priority':'Volgorde','active':'Actief',
+                'voornaam':'Voornaam','achternaam':'Achternaam','email':'E-mailadres','telefoon':'Telefoonnummer','adres':'Adres',
+                'postcode':'Postcode','plaats':'Plaats','geboortedatum':'Geboortedatum','leerlingnummer':'Leerlingnummer'}
+        return [(labels.get(key,key),{'True':'Ja','False':'Nee'}.get(str(value),value)) for key,value in values.items()]
+
+    @property
+    def before_display(self):return self.display(self.before)
+
+    @property
+    def after_display(self):return self.display(self.after)

@@ -25,6 +25,10 @@ class MessageThread(models.Model):
     groep = models.ForeignKey(LearningGroup, on_delete=models.SET_NULL, null=True, blank=True)
     student = models.ForeignKey(Student, on_delete=models.SET_NULL, null=True, blank=True)
     created_by = models.ForeignKey(AppUser, on_delete=models.SET_NULL, null=True)
+    schoolyear = models.ForeignKey('accounts.SchoolYear',on_delete=models.PROTECT,null=True,blank=True,related_name='threads')
+    sealed_at = models.DateTimeField(null=True,blank=True)
+    child_conversation = models.BooleanField(default=False)
+    notification_category = models.CharField(max_length=12,blank=True)
     urgent = models.BooleanField(default=False)
     requires_confirmation = models.BooleanField(default=False)
     replies_paused = models.BooleanField(default=False)
@@ -36,6 +40,12 @@ class MessageThread(models.Model):
         verbose_name = 'berichtendraad'
         ordering = ['-created_at']
 
+    def save(self,*args,**kwargs):
+        if self._state.adding and not self.schoolyear_id:
+            if self.groep_id:self.schoolyear_id=self.groep.schoolyear_id
+            elif self.student_id:self.schoolyear_id=self.student.groep.schoolyear_id
+        super().save(*args,**kwargs)
+
     def __str__(self):
         return self.title or f'{self.get_kind_display()} ({self.created_at:%d-%m-%Y})'
 
@@ -44,6 +54,8 @@ class Message(models.Model):
     thread = models.ForeignKey(MessageThread, on_delete=models.CASCADE, related_name='berichten')
     sender = models.ForeignKey(AppUser, on_delete=models.SET_NULL, null=True)
     body = models.TextField()
+    edited_at = models.DateTimeField(null=True,blank=True)
+    edit_version = models.PositiveIntegerField(default=0)
     translated_bodies = models.JSONField(default=dict, blank=True)  # {"en": ..., "tr": ...}
     sent_at = models.DateTimeField(auto_now_add=True)
 
@@ -186,3 +198,14 @@ class FormSubmission(models.Model):
     updated_at=models.DateTimeField(auto_now=True)
     class Meta:
         constraints=[models.UniqueConstraint(fields=['form','user'],name='one_form_submission_per_parent')]
+
+
+class MessageCorrection(models.Model):
+    message=models.ForeignKey(Message,on_delete=models.CASCADE,related_name='corrections')
+    actor=models.ForeignKey(AppUser,on_delete=models.SET_NULL,null=True)
+    before=models.TextField()
+    after=models.TextField()
+    receipt_snapshot=models.JSONField(default=dict,blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    class Meta:
+        ordering=['-created_at','-pk']

@@ -1,8 +1,9 @@
 from django.urls import path
 
-from . import views
+from . import views,planning
 
 urlpatterns = [
+    path('<int:activity_id>/aanwezig/kind/<int:student_id>/',planning.attendance,name='activity_attendance'),
     path('afmelden/<int:activity_id>/kind/<int:student_id>/', views.afmelden, name='activity_afmelden'),
     path('', views.activiteitenlijst, name='activiteitenlijst'),
     path('aanmelden/<int:activity_id>/kind/<int:student_id>/',
