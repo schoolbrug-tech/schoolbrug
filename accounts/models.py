@@ -67,17 +67,27 @@ class SchoolYear(models.Model):
 class LearningGroup(models.Model):
     school = models.ForeignKey(School, on_delete=models.CASCADE, related_name='groepen')
     naam = models.CharField(max_length=100)  # bv. Groep 6A
+    position = models.PositiveIntegerField('Rang',default=100)
+    sort_name = models.CharField(max_length=400,blank=True,default='',editable=False)
     parent_chat_mode = models.CharField(max_length=20, choices=[('off','Uitgeschakeld'),('parents_only','Alleen ouders/verzorgers')], default='parents_only')
     schoolyear = models.ForeignKey(SchoolYear, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
+        ordering=['position','sort_name','naam','pk']
         constraints = [models.UniqueConstraint(fields=['school','naam','schoolyear'],condition=models.Q(schoolyear__isnull=False),name='group_name_per_year'),models.UniqueConstraint(fields=['school','naam'],condition=models.Q(schoolyear__isnull=True),name='legacy_group_name')]
         verbose_name = 'groep'
         verbose_name_plural = 'groepen'
 
     def __str__(self):
         return self.naam
+
+    def save(self,*args,**kwargs):
+        from .group_order import natural_group_name
+        self.sort_name=natural_group_name(self.naam)
+        if kwargs.get('update_fields') is not None and 'naam' in kwargs['update_fields']:
+            kwargs['update_fields']=set(kwargs['update_fields'])|{'sort_name'}
+        super().save(*args,**kwargs)
 
 
 class AppUser(AbstractUser):
@@ -106,7 +116,7 @@ class AppUser(AbstractUser):
     adres = models.CharField('Adres', max_length=200, blank=True)
     postcode = models.CharField('Postcode', max_length=12, blank=True)
     plaats = models.CharField('Plaats', max_length=100, blank=True)
-    theme = models.CharField(max_length=12,choices=[('system','Systeem'),('light','Licht'),('dark','Donker'),('contrast','Hoog contrast')],default='system')
+    theme = models.CharField(max_length=12,choices=[('system','Systeem'),('light','Licht'),('dark','Donker'),('contrast','Hoog contrast')],default='light')
     notification_options = models.JSONField(default=dict, blank=True)
     personal_reminder_minutes = models.PositiveIntegerField(default=0)
     next_personal_reminder_at = models.DateTimeField(null=True, blank=True)

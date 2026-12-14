@@ -43,3 +43,11 @@ De planning volgt de gekozen prioriteiten. Nieuwe normale of lage uitbreidingen 
 Vertalingen blijven uitgesteld. Betalen en een verplichte externe schooladministratie vallen buiten de scope. Bestaande agenda, absenties, oudergesprekken, vrijwilligers, bijlagen, ouderchat, iCal, accountbeheer en push-test hoeven niet opnieuw gebouwd te worden.
 
 Version identifiers are compared numerically by component: 0.175 sorts above 0.18. After 0.175 use a higher component such as 0.176 or a new major/minor series; do not assume decimal-fraction ordering.
+
+
+## v0.176 — correcties en groepsbeheer / corrections and group management
+
+- Natuurlijke groepsvolgorde en beheerdersrangen in menu, dashboard en keuzelijsten.
+- Naam-/leraar-/ouderchatcorrecties en gecontroleerde leerlingverplaatsingen met behoud van kindgegevens; blokkade op stille herschrijving van jaargeschiedenis.
+- Lichte aanmeldpagina, oogicoon in wachtwoordvelden, extra uitlogoptie, donker hovercontrast en afstand tot wachtwoordherstel.
+- Tweetalige uitleg en bijgewerkte screenshots; onafhankelijke praktijk- en beveiligingsacceptatie blijven van toepassing.

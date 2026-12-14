@@ -1,4 +1,4 @@
-# SchoolBrug v0.175
+# SchoolBrug v0.176
 
 [Nederlands](README.md) · **English**
 
@@ -10,7 +10,7 @@ SchoolBrug brings school messages, the calendar and information about your child
 
 The school manages accounts, groups, guardian-child links and data. There is no mandatory external school administration system, payment provider or central SchoolBrug cloud. The software is **AGPL-3.0-only**, with no SchoolBrug subscription or software licence fees. Hosting, electricity, storage, email and maintenance can still cost time or money.
 
-**Status: v0.175 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
+**Status: v0.176 is a pilot release.** Start with fictional data and a small test group. The application has not been independently security-reviewed or approved for broad production deployment.
 
 ## Install and update
 
@@ -36,15 +36,15 @@ Each child's record has results (grades or descriptions), documents and photos. 
 
 ## See the interface
 
-The school portal on a computer:
+Group management for school administrators on a computer:
 
-![SchoolBrug desktop portal showing groups, parent contact and teacher actions](docs/assets/screenshots/desktop.jpg)
+![SchoolBrug group management with natural ordering, editing and pupil placement](docs/assets/screenshots/desktop.jpg)
 
 The child portal for parents at a mobile screen width:
 
 <img src="docs/assets/screenshots/mobile.jpg" alt="Mobile SchoolBrug interface showing school, group, child and navigation" width="300">
 
-These are screenshots of the working v0.175 web interface using fictional data only. The mobile image uses a 390 × 844 browser viewport. It is not a native app screenshot and does not demonstrate notification delivery to a phone. The application interface is currently Dutch.
+These are screenshots of the working v0.176 web interface using fictional data only. The mobile image uses a 390 × 844 browser viewport. It is not a native app screenshot and does not demonstrate notification delivery to a phone. The application interface is currently Dutch.
 
 ## What can it do?
 
@@ -139,7 +139,7 @@ Demonstration credentials such as `beheerder / Welkom123` are for fictional loca
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-v0.175 validation covers PostgreSQL and SQLite regression tests, the Git updater on Windows, real HTTP forms, version upgrades and desktop/mobile browser views. Exact results are recorded in the [test status](KWALITEIT-EN-TESTSTATUS.md). Real Google/Microsoft login still needs acceptance testing with the school registration; these checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [mobile test plan](TESTPLAN-MOBIEL.md).
+v0.176 validation covers PostgreSQL and SQLite regression tests, the Git updater on Windows, real HTTP forms, version upgrades and desktop/mobile browser views. Exact results are recorded in the [test status](KWALITEIT-EN-TESTSTATUS.md). Real Google/Microsoft login still needs acceptance testing with the school registration; these checks do not prove physical push receipt, real SMTP delivery or complete accessibility. See the [mobile test plan](TESTPLAN-MOBIEL.md).
 
 ## What remains?
 
@@ -167,7 +167,7 @@ See [Health information](docs/en/health.md). The v0.17 portal and v0.175 conveni
 - Message search and unread/type/child/group/year filters; a central library of authorized group attachments.
 - Notification preferences by category and group, rechecked by the push worker, alongside optional quiet hours.
 - Week/day navigation and Today in the calendar; one activity form with multiple groups, whole days, RSVP and volunteer/material requests.
-- Light/dark/system/high-contrast themes, visible keyboard focus and reduced-motion support.
+- Light/dark/high-contrast themes, visible keyboard focus and reduced-motion support.
 - Versioned announcement corrections and history. Earlier explicit confirmations remain in the correction history and do not silently confirm revised text.
 - Explicit school-year sealing, verified historical guardian/child/group mappings and revocable archive access. New entrants receive no old conversations. Archive grants do not unlock health records.
 
@@ -185,3 +185,8 @@ See [using v0.17](docs/en/portal-v017.md). See the convenience features below.
 - Help, release highlights, school-only feedback and a reviewed account-closure/deletion request workflow.
 
 See the [plain-language and technical guide](docs/en/comfort-v0175.md). School IT administrators, parents with programming experience and other volunteers are invited to test using fictional data, report bugs, improve documentation and contribute code. Start with [Contributing](CONTRIBUTING.md); never disclose real children's data in public issues.
+
+
+## Group management — v0.176
+
+Groups use natural numeric/letter ordering with administrator ranking overrides. Through **School inrichten → Groepen beheren**, administrators correct names, staff and parent-chat settings and review pupil-placement corrections. Guardian links and child records are retained. See [group management](docs/en/group-management.md).

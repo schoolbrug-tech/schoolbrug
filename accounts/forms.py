@@ -4,7 +4,7 @@ from .models import AppUser
 
 class SettingsForm(forms.ModelForm):
     personal_reminder_minutes=forms.TypedChoiceField(label='Persoonlijke herinnering aan ongelezen berichten',choices=[(0,'Uitgeschakeld'),(60,'Hoogstens eenmaal per uur'),(1440,'Hoogstens eenmaal per dag')],coerce=int,required=False,empty_value=0,help_text='Optioneel, via push op aangemelde apparaten. Alleen nog relevante ongelezen gesprekken; stiltemodus en meldingsvoorkeuren blijven gelden.')
-    theme=forms.ChoiceField(label='Weergave',choices=AppUser._meta.get_field('theme').choices,required=False)
+    theme=forms.ChoiceField(label='Weergave',choices=[('light','Licht'),('dark','Donker'),('contrast','Hoog contrast')],required=False,help_text='Licht is de standaard. Een donkere apparaatinstelling verandert de weergave niet automatisch.')
     news=forms.BooleanField(label='Push bij school- en groepsnieuws',required=False)
     chats=forms.BooleanField(label='Push bij gesprekken',required=False)
     agenda=forms.BooleanField(label='Push bij activiteiten en agenda',required=False)
@@ -16,7 +16,7 @@ class SettingsForm(forms.ModelForm):
         fields = ['voornaam', 'achternaam', 'email', 'telefoon', 'adres', 'postcode', 'plaats', 'taalpref']
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
-        self.initial['theme']=self.instance.theme
+        self.initial['theme']='light' if self.instance.theme=='system' else self.instance.theme
         self.initial['personal_reminder_minutes']=self.instance.personal_reminder_minutes
         for name in ('news','chats','agenda'):self.initial[name]=self.instance.notification_options.get(name,True)
         from .access import groups_for

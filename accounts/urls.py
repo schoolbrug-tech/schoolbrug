@@ -5,9 +5,14 @@ from . import views, planning, portal_features, year_archive
 from .login_codes import SchoolLoginView,verify_code
 from .enrollment import enrollment
 from .school_info import school_information, school_information_edit, school_logo
-from . import onboarding, selfservice, external_login
+from . import onboarding, selfservice, external_login, group_management
 
 urlpatterns = [
+    path('inrichten/groepen/volgorde/',group_management.order,name='setup_group_order'),
+    path('inrichten/groepen/<int:group_id>/',group_management.edit,name='setup_group_edit'),
+    path('inrichten/groepen/<int:group_id>/leerlingen/',group_management.roster,name='setup_group_roster'),
+    path('inrichten/groepen/<int:group_id>/verplaatsen/',group_management.move,name='setup_group_move'),
+    path('inrichten/groepen/<int:group_id>/verwijderen/',group_management.delete,name='setup_group_delete'),
     path('login/extern/<str:provider>/',external_login.start,name='external_start'),
     path('login/extern/<str:provider>/callback/',external_login.callback,name='external_callback'),
     path('inrichten/aanmelding/',external_login.identities,name='external_identities'),

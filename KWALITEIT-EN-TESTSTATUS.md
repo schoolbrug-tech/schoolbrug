@@ -1,5 +1,15 @@
 # SchoolBrug — kwaliteit en teststatus
 
+## v0.176 — 14 december 2026
+
+- Volledige PostgreSQL-reeks: 333 tests gevonden, 331 geslaagd, twee Git-integratietests overgeslagen in de appcontainer. Na gerichte randgevalcorrecties is de groepmodule opnieuw op beide databases gecontroleerd, inclusief gelijktijdige verplaatsingen in PostgreSQL.
+- Controle op natuurlijke sortering in query, dashboard, menu en medewerkerkeuzes; handmatige rang, naamscorrecties, schoolgrenzen, leraarkoppelingen, verouderde formulieren, archiefblokkade en behoud van kind-/ouder-/dossiergegevens.
+- Verplaatsen vereist een getekend, aan beheerder/school gebonden controlevoorbeeld van maximaal 15 minuten. Twee gelijktijdige bevestigingen leiden tot één verplaatsing en één correctieregistratie; de tweede wordt geweigerd.
+- Migratie van bestaande groepen getest op een tijdelijke fictieve PostgreSQL-database: natuurlijke sleutels gevuld en bestaande medische gegevens, contacten, koppelingen en berichten behouden.
+- Browser: numerieke menuvolgorde, bewerkformulier en verplaatsvoorbeeld gecontroleerd. De wachtwoordherstellink heeft 24 pixels afstand onder Inloggen en een klikhoogte van 44 pixels. De onderzochte donkere groepslink heeft bij hover contrast circa 11,29:1; dit is geen volledige toegankelijkheidsaudit.
+- Alleen fictieve gegevens in de geïsoleerde preview gewijzigd. Werkelijke lokale leerlingindelingen worden niet automatisch aangepast.
+
+
 ## v0.175 — 13 december 2026
 
 - PostgreSQL: volledige reeks met 317 gevonden tests, 315 geslaagd en twee Git-integratietests overgeslagen in de applicatiecontainer. Na één extra aanmeldgrens en kleine weergavecorrecties zijn 28 gerichte PostgreSQL-tests geslaagd; de uiteindelijke reeks bevat 318 tests.

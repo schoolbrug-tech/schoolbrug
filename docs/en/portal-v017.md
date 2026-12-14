@@ -27,3 +27,6 @@ Selected conversations become read-only. Original participant grants are explici
 Create new group records for the new year; the same name can occur in different years. Import the new class allocation and review teacher assignments. The archive covers conversations/attachments, not annual copies of results or medical records. Retention and backups remain school policy. Sealing does not delete data.
 
 Keyboard focus, themes and reduced-motion support are included, but this is not a full WCAG-conformance claim. Physical device and assistive-technology tests remain necessary.
+
+
+From v0.176, SchoolBrug defaults to light and does not automatically follow the device theme. Dark or high contrast can be selected explicitly. A legacy System preference is displayed as light.

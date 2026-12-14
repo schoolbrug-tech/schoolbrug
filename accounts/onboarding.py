@@ -13,6 +13,7 @@ from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import PermissionDenied
 from django.core.mail import send_mail
 from django.db import transaction
+from django.db.models import Count
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -120,8 +121,23 @@ class GroupForm(forms.Form):
     schoolyear = forms.ModelChoiceField(label='Schooljaar', queryset=SchoolYear.objects.none(), required=False)
 
     def __init__(self, *args, school, **kwargs):
+        self.school=school
         super().__init__(*args, **kwargs)
         self.fields['schoolyear'].queryset = SchoolYear.objects.filter(school=school,sealed_at=None).order_by('-start_date')
+
+    def clean(self):
+        data=super().clean()
+        if data.get('name') and 'schoolyear' in data:
+            year=data['schoolyear']
+            existing=LearningGroup.objects.filter(school=self.school,naam=data['name'],schoolyear=year).first()
+            if not existing:
+                legacy=LearningGroup.objects.filter(school=self.school,naam=data['name'],schoolyear=None).first()
+                if legacy and year:
+                    from .group_management import validate_year_change
+                    try:validate_year_change(legacy,year)
+                    except forms.ValidationError as exc:self.add_error('schoolyear',exc)
+                if LearningGroup.objects.filter(school=self.school,naam__iexact=data['name'],schoolyear=year).exists():self.add_error('name','Deze groepsnaam bestaat al. Gebruik Bewerken voor een correctie.')
+        return data
 
 
 class YearForm(forms.Form):
@@ -159,7 +175,7 @@ class StaffForm(forms.Form):
     def __init__(self, *args, school, member=None, **kwargs):
         self.member = member
         super().__init__(*args, **kwargs)
-        self.fields['groups'].queryset = LearningGroup.objects.filter(school=school,schoolyear__sealed_at__isnull=True).order_by('naam')
+        self.fields['groups'].queryset = LearningGroup.objects.filter(school=school,schoolyear__sealed_at__isnull=True)
         if member:
             self.initial.update(email=member.email, first_name=member.voornaam, last_name=member.achternaam,
                 role=member.role, groups=list(member.rollen.filter(group__school=school).values_list('group_id', flat=True)),
@@ -224,12 +240,13 @@ def groups_manage(request):
                 if existing:pass
                 elif legacy and form.cleaned_data['schoolyear']:
                     legacy.schoolyear=form.cleaned_data['schoolyear'];legacy.save(update_fields=['schoolyear'])
+                    legacy.leerlingen.filter(schoolyear=None).update(schoolyear=legacy.schoolyear)
                 else:
                     LearningGroup.objects.get_or_create(school=school, naam=form.cleaned_data['name'],schoolyear=form.cleaned_data['schoolyear'])
                 messages.success(request, 'Groep opgeslagen. Koppel hieraan een medewerker of importeer leerlingen.')
                 return redirect('setup_groups')
     return render(request, 'accounts/setup_groups.html', {'form': form, 'year_form': year_form,
-        'groups': school.groepen.select_related('schoolyear').order_by('naam')})
+        'groups': school.groepen.select_related('schoolyear').annotate(pupil_count=Count('leerlingen',distinct=True)).order_by(*LearningGroup._meta.ordering)})
 
 
 @login_required

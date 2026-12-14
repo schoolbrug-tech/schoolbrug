@@ -1,5 +1,19 @@
 # Wijzigingen / Changelog
 
+## v0.176 — 2026-12-14
+
+- Includes all v0.175 functionality. Group sorting migration preserves existing group identities and school records. Reviewed pupil moves retain guardians, results, documents, photos and health arrangements; sealed years remain read-only.
+- Updated Dutch/English README and group-management guides, desktop/mobile screenshots and test status. Pilot status remains unchanged.
+
+
+- Natuurlijke groepsvolgorde (1, 1A, 1B, 2, 10), gedeeld door menu's en keuzelijsten, met beheerdersrangen. / Natural group order across navigation and selectors, with administrator ranking overrides.
+- Groepsnamen en leraarkoppelingen corrigeren; leerlingindelingen herstellen via een gecontroleerd voorbeeld, zonder ouderkoppelingen of dossiers te verliezen. / Edit group names/staff and review pupil-placement corrections while retaining guardian links and records.
+- Donkere hoverkleuren behouden contrast; meer afstand tussen Inloggen en Wachtwoord vergeten. / Dark hover colors retain contrast; increased spacing between sign-in and password recovery.
+
+- Lichte aanmeldpagina en lichte standaardweergave; donker alleen bij een bewuste accountkeuze, zonder automatische overname van de apparaatstand. / Light sign-in page and default; dark mode requires an explicit account choice.
+- Toegankelijk oogicoon binnen het wachtwoordveld, ook op mobiel. / Accessible show/hide eye inside password fields, including mobile layouts.
+- Extra uitlogknop onder Instellingen in het linkermenu, naast de bestaande uitlogopties. / Additional sidebar sign-out button below Settings, retaining existing sign-out options.
+
 ## v0.175 — 2026-12-13
 
 - Includes the private health module from v0.16 and the expanded portal, explicit year archive, group library, multi-group activities and preferences from v0.17.

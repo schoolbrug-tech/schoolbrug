@@ -1,4 +1,4 @@
-# SchoolBrug v0.175
+# SchoolBrug v0.176
 
 **Nederlands** · [English](README.en.md)
 
@@ -10,7 +10,7 @@ SchoolBrug brengt de berichtenbus, schoolagenda en informatie over je kind samen
 
 De school beheert accounts, groepen, ouder-kindkoppelingen en gegevens zelf. Er is geen verplichte externe schooladministratie, betaalprovider of centrale SchoolBrug-cloud. De software is **AGPL-3.0-only**, zonder SchoolBrug-abonnement of softwarelicentiekosten. Hosting, stroom, opslag, e-mail en onderhoud kunnen wel geld of tijd kosten.
 
-**Status: v0.175 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
+**Status: v0.176 is een pilotrelease.** Begin met fictieve gegevens en een kleine testgroep. De toepassing is nog niet onafhankelijk op veiligheid beoordeeld of voor brede productie-uitrol goedgekeurd.
 
 ## Installeren en bijwerken
 
@@ -36,15 +36,15 @@ Een eigen dossier per kind bevat resultaten (cijfers of beschrijvingen), documen
 
 ## Zo ziet het eruit
 
-Het schoolportaal op een computer:
+Groepsbeheer voor de schoolbeheerder op een computer:
 
-![SchoolBrug schoolportaal met groepen, oudercontact en acties voor leraren](docs/assets/screenshots/desktop.jpg)
+![SchoolBrug groepsbeheer met natuurlijke groepsvolgorde, bewerken en leerlingindeling](docs/assets/screenshots/desktop.jpg)
 
 Het kindportaal voor ouders op een mobiele schermbreedte:
 
 <img src="docs/assets/screenshots/mobile.jpg" alt="Mobiele SchoolBrug-interface met school, klas, kind en navigatie" width="300">
 
-Dit zijn screenshots van de werkende v0.175-webinterface met uitsluitend fictieve gegevens. De mobiele afbeelding is een browserweergave op 390 × 844; het is geen native app en geen bewijs van pushbezorging op een telefoon.
+Dit zijn screenshots van de werkende v0.176-webinterface met uitsluitend fictieve gegevens. De mobiele afbeelding is een browserweergave op 390 × 844; het is geen native app en geen bewijs van pushbezorging op een telefoon.
 
 ## Wat kun je ermee?
 
@@ -139,7 +139,7 @@ Demoaccounts zoals `beheerder / Welkom123` zijn uitsluitend voor lokale fictieve
 .\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
 ```
 
-De v0.175-controles omvatten regressietests op PostgreSQL en SQLite, de Git-updater op Windows, echte HTTP-formulieren, versie-upgrades en browserweergaven op desktop- en telefoonbreedte. De exacte resultaten staan in de [teststatus](KWALITEIT-EN-TESTSTATUS.md). Echte Google/Microsoft-aanmelding vereist nog een acceptatietest met de schoolregistratie; fysieke pushontvangst, echte SMTP-aflevering en volledige toegankelijkheid zijn niet hiermee bewezen. Zie ook het [mobiele testplan](TESTPLAN-MOBIEL.md).
+De v0.176-controles omvatten regressietests op PostgreSQL en SQLite, de Git-updater op Windows, echte HTTP-formulieren, versie-upgrades en browserweergaven op desktop- en telefoonbreedte. De exacte resultaten staan in de [teststatus](KWALITEIT-EN-TESTSTATUS.md). Echte Google/Microsoft-aanmelding vereist nog een acceptatietest met de schoolregistratie; fysieke pushontvangst, echte SMTP-aflevering en volledige toegankelijkheid zijn niet hiermee bewezen. Zie ook het [mobiele testplan](TESTPLAN-MOBIEL.md).
 
 ## Wat staat nog open?
 
@@ -167,7 +167,7 @@ Zie [Gezondheid en afspraken](docs/nl/gezondheid.md). De portaaluitbreidingen va
 - Berichten zoeken en filteren op ongelezen, type, kind, groep en schooljaar; centrale groepsbibliotheek voor toegankelijke bijlagen.
 - Meldingsvoorkeuren per categorie en groep, met optionele stilteperiode. De pushworker controleert de actuele voorkeuren opnieuw.
 - Week-/dagstrook en Vandaag in de agenda; geïntegreerde activiteit met meerdere groepen, hele dag, RSVP en vrijwilligers-/materiaalvraag.
-- Licht/donker/systeem en hoog contrast, zichtbare toetsenbordfocus en ondersteuning voor verminderde beweging.
+- Licht/donker en hoog contrast, zichtbare toetsenbordfocus en ondersteuning voor verminderde beweging.
 - Mededelingen corrigeren met versiecontrole en correctiehistorie. Een eerdere expliciete ontvangstbevestiging wordt bewaard in de historie en niet automatisch overgenomen voor de nieuwe tekst.
 - Bewust afgesloten schooljaararchief met gecontroleerde historische ouder-kind-groepskoppelingen en intrekbare toegang. Nieuwe deelnemers krijgen geen oude gesprekken; medische dossiers worden niet via dit archief toegankelijk.
 
@@ -185,3 +185,8 @@ Zie [v0.17 gebruiken](docs/nl/portaal-v017.md). Zie ook de gemaksfuncties hieron
 - Hulp, wat is nieuw, feedback aan eigen school en een beoordeelde aanvraagroute voor accountsluiting/verwijdering.
 
 Zie [eenvoudige én technische uitleg](docs/nl/gemak-v0175.md). ICT-beheerders, ouders met codeerervaring en andere vrijwilligers zijn welkom om met fictieve gegevens te testen, fouten te melden, documentatie te verbeteren en mee te ontwikkelen. Begin bij [Bijdragen](CONTRIBUTING.md) en deel nooit gegevens van echte kinderen in openbare issues.
+
+
+## Groepsbeheer — v0.176
+
+Groepen staan op nummer en letter en kunnen door de schoolbeheerder worden gerangschikt. Via **School inrichten → Groepen beheren** corrigeer je groepsnamen, leraren en ouderchatinstellingen en herstel je leerlingindelingen met een controlevoorbeeld. Ouderkoppelingen en kinddossiers blijven behouden. Zie [groepsbeheer](docs/nl/groepsbeheer.md).

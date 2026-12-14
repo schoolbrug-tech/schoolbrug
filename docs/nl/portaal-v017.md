@@ -37,3 +37,6 @@ Na afsluiten zijn geselecteerde gesprekken alleen-lezen. Archieftoegang wordt pe
 Gebruik nieuwe groepsrecords voor een nieuw jaar; dezelfde groepsnaam mag in verschillende jaren voorkomen. Importeer daarna de nieuwe groepsindeling en controleer de lerarenrechten. Het archief betreft gesprekken en hun bijlagen, geen volledige jaarversie van resultaten of medische dossiers. Bewaartermijnen en back-ups blijven schoolbeleid. Archiveren wist geen gegevens.
 
 De schermen ondersteunen toetsenbordfocus, thema's en verminderde beweging. Dit is geen verklaring van volledige WCAG-conformiteit; fysieke telefoon- en hulptechnologietests blijven nodig.
+
+
+Vanaf v0.176 opent SchoolBrug standaard licht; de apparaatstand wordt niet automatisch overgenomen. Je kunt bewust Donker of Hoog contrast kiezen. Een oude Systeem-voorkeur wordt als licht weergegeven.
